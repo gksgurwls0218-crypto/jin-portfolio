@@ -51,6 +51,20 @@ const JWC = {
  *  research in progress rather than finished tactical terms. */
 const SERIES = [
   {
+    href: "/kpi-lab/lab/longball-possession",
+    code: "LB-1",
+    type: "Theory-derived",
+    status: "draft" as const,
+    added: "2026-12-07",
+    updated: "2026-12-08",
+    basedOn: ["FIFA Pass · Lofted", "Opta possession", "Second ball", "K League events"],
+    name: { en: "Long Ball Possession Retention", ko: "롱볼 소유 유지율" },
+    short: {
+      en: "Score a long ball as a win, draw or loss in the second-ball fight, not by the first contact. On 32,006 K League long balls: accuracy 38.5% → win rate 53.1% (draw 6.4%), and the goalkeepers' gap to forwards nearly closes.",
+      ko: "롱볼을 첫 접촉이 아니라 세컨볼 싸움의 승·무·패로 채점한다. K리그 롱볼 32,006건에서 정확도 38.5% → 승률 53.1%(무 6.4%), 골키퍼와 공격수의 격차는 거의 사라진다.",
+    },
+  },
+  {
     href: "/kpi-lab/lab/structural-zone-covering",
     code: "SZC",
     type: "Theory-derived",

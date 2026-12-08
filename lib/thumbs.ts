@@ -53,6 +53,7 @@ export const THUMBS: Record<string, "webp" | "svg"> = {
  "lab-formation-mutation-frequency": "svg",
  "lab-hovi": "webp",
  "lab-jwc": "webp",
+ "lab-longball-possession": "svg",
  "lab-match-xt-variance": "svg",
  "lab-mutation-sm-buffering": "svg",
  "lab-network-dispersion-trend": "svg",
