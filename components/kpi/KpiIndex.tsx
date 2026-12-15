@@ -13,7 +13,7 @@ export type IndexItem = {
       added/updated date the index is sorted on. */
   meta?: string;
   /** draft / concept / live — picks the badge style. */
-  status?: "draft" | "concept" | "live";
+  status?: "draft" | "concept" | "live" | "retired";
   thumb?: string;
   ghost?: string;
 };

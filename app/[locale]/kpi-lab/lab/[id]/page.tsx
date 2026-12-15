@@ -31,14 +31,18 @@ const WC_CONFIDENCE_LABEL: Record<Locale, Record<"measured" | "approx", string>>
 
 function statusText(locale: Locale, status: string, badgeLabel: string): string {
   if (locale === "ko") {
-    const tail = status === "draft"
+    const tail = status === "retired"
+      ? "실측에서 반응하지 않아 폐기. 대체 지표를 다시 만드는 중."
+      : status === "draft"
       ? "측정 방법은 정의됨. 벤치마크와 검증은 아직 남음."
       : status === "live"
       ? "실제 경기 데이터로 검증됨, 현장에서 사용 가능."
       : "측정 방법이 아직 정립되지 않은 아이디어 단계.";
     return `${badgeLabel} — ${tail}`;
   }
-  const tail = status === "draft"
+  const tail = status === "retired"
+    ? "retired after it failed to respond on real data; a replacement is being rebuilt."
+    : status === "draft"
     ? "measurement method defined; benchmark and validation still to come."
     : status === "live"
     ? "validated on real match data and usable in the field."

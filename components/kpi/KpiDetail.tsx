@@ -47,7 +47,7 @@ export default function KpiDetail({
 }: {
   backHref: string; backLabel: string; kicker: string; title: string; badge?: Badge;
   /** draft / concept / live — badge style */
-  status?: "draft" | "concept" | "live";
+  status?: "draft" | "concept" | "live" | "retired";
   blocks: Block[];
   prev?: { href: string; label: string }; next?: { href: string; label: string };
   locale?: "en" | "ko";

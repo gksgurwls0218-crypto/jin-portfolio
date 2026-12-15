@@ -10,7 +10,7 @@ import Link from "@/components/LocaleLink";
    "in" state (one at a time, like a cursor moving down the list).
    Styles: .adv-* and .ci-* in app/globals.css. */
 
-export type CardBadge = { label: string; tone?: "draft" | "concept" | "live" | "plain" };
+export type CardBadge = { label: string; tone?: "draft" | "concept" | "live" | "retired" | "plain" };
 export type CardItem = {
   href: string;
   /** Small mono label top-left: metric code, report type, episode no. */
