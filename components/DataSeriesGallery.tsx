@@ -33,6 +33,58 @@ type Episode = {
 
 const EPISODES: Episode[] = [
   {
+    slug: "kleague2-2026",
+    no: "30",
+    publishedAt: "2026-12-15",
+    koOnly: true,
+    competition: {
+      en: "K League 2 2026 · all 17 clubs · 272 league matches",
+      ko: "하나은행 K리그2 2026 · 17개 구단 · 정규리그 272경기",
+    },
+    title: {
+      en: "K League 2 2026, Club by Club",
+      ko: "데이터가 말하는 K리그2 2026, 17팀 편",
+    },
+    sub: {
+      en: "All 17 clubs read through the same frame: the season story, in possession, out of possession, set pieces, and as the score changes. 272 league matches, 744 goals (2.74 a match); home sides won 36.4% and 31.3% were drawn. Each club is described by the numbers that set it apart, with a separate measure of the pre-half-space. Goals, assists and starts agree across the league match reports, the portal's player records and the event pipeline.",
+      ko: "17개 구단을 같은 틀 — 시즌 이야기, 공을 가졌을 때, 공이 없을 때, 공이 멈췄을 때, 스코어가 바뀔 때 — 로 읽었다. 정규리그 272경기 744골(경기당 2.74), 홈 승 36.4% · 무승부 31.3%. 팀마다 가장 두드러진 숫자에서 특징과 장단점을 찾았고, 프리 하프스페이스는 따로 쟀다. 선수별 골·도움·선발은 연맹 경기기록부, 포털 부가기록, 이벤트 파이프라인 세 출처가 모두 같다.",
+    },
+    blurb: {
+      en: "Seventeen clubs, one frame. Two promoted, four in the play-offs, one in its first season — each read through the numbers that set it apart.",
+      ko: "17개 구단을 한 틀로 끝까지 읽었다. 직행 승격 두 팀, 플레이오프 네 팀, 첫 시즌을 치른 팀까지 — 팀마다 가장 두드러진 숫자에서 특징과 장단점을 찾았다.",
+    },
+    stats: {
+      en: [["17", "clubs, one report each"], ["2.74", "goals a match across 272 league matches"], ["851", "figures, each with a how-to-read line"]],
+      ko: [["17", "구단 · 팀마다 한 편"], ["2.74", "정규리그 272경기 경기당 골"], ["851", "그림 · 모두 읽는 법 포함"]],
+    },
+  },
+  {
+    slug: "kleague1-2026",
+    no: "29",
+    publishedAt: "2026-12-15",
+    koOnly: true,
+    competition: {
+      en: "K League 1 2026 · all 12 clubs · 228 league matches",
+      ko: "하나은행 K리그1 2026 · 12개 구단 · 정규리그 228경기",
+    },
+    title: {
+      en: "K League 1 2026, Club by Club",
+      ko: "데이터가 말하는 K리그1 2026, 12팀 편",
+    },
+    sub: {
+      en: "All 12 clubs read through the same frame: the season story, in possession, out of possession, set pieces, and as the score changes. 228 matches, 582 goals (2.55 a match, a normal year). Home sides won 33.8%, the lowest share in 14 seasons since 2013, and 32.5% were drawn, the highest. Seoul finished 15 points clear, the widest margin since 2018. Goals, assists and starts agree across the league match reports, the portal's player records and the event pipeline.",
+      ko: "12개 구단을 같은 틀 — 시즌 이야기, 공을 가졌을 때, 공이 없을 때, 공이 멈췄을 때, 스코어가 바뀔 때 — 로 읽었다. 228경기 582골(경기당 2.55, 평년 수준). 홈 승 33.8%는 2013년 이후 14시즌 중 가장 낮고, 무승부 32.5%는 가장 높다. 우승 서울과 2위의 승점 차 15점은 2018년 이후 가장 크다. 선수별 골·도움·선발은 연맹 경기기록부, 포털 부가기록, 이벤트 파이프라인 세 출처가 모두 같다.",
+    },
+    blurb: {
+      en: "Twelve clubs, one frame, in the season home advantage disappeared: home sides won 33.8%, the lowest share in 14 seasons.",
+      ko: "12개 구단을 한 틀로 끝까지 읽었다. 홈팀이 이긴 비율이 14시즌 중 가장 낮았던 시즌 — 팀마다 가장 두드러진 숫자에서 특징과 장단점을 찾았다.",
+    },
+    stats: {
+      en: [["12", "clubs, one report each"], ["33.8%", "home wins, lowest in 14 seasons"], ["612", "figures, each with a how-to-read line"]],
+      ko: [["12", "구단 · 팀마다 한 편"], ["33.8%", "홈 승률, 2013년 이후 14시즌 중 가장 낮음"], ["612", "그림 · 모두 읽는 법 포함"]],
+    },
+  },
+  {
     slug: "gimhae",
     no: "28",
     publishedAt: "2026-10-15",

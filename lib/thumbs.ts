@@ -20,6 +20,8 @@ export const THUMBS: Record<string, "webp" | "svg"> = {
  "ds-gimcheon-club": "webp",
  "ds-gimcheon-scouting": "webp",
  "ds-gimhae": "webp",
+ "ds-kleague1-2026": "webp",
+ "ds-kleague2-2026": "webp",
  "ds-gimpo": "webp",
  "ds-gwangju": "webp",
  "ds-gwangju-end": "webp",
