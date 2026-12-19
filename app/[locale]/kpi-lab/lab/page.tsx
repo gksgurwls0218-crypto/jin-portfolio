@@ -51,6 +51,20 @@ const JWC = {
  *  research in progress rather than finished tactical terms. */
 const SERIES = [
   {
+    href: "/kpi-lab/lab/setpiece-kleague",
+    code: "SP-1",
+    type: "Research",
+    status: "draft" as const,
+    added: "2026-12-19",
+    updated: "2026-12-19",
+    basedOn: ["FIFA WC2026 PTA", "UEFA EURO 2024", "Set-piece chain", "K League events"],
+    name: { en: "Set Pieces from the Ground Up", ko: "세트피스, 처음부터" },
+    short: {
+      en: "World set-piece trends against six K League seasons (2,794 matches). Set-piece share stays at 18–19%, nearer the World Cup than the Premier League; only goal kicks have changed fast (GK share of short goal kicks 100% → 49%). Long throws make shots but rarely reach the goal area (7%).",
+      ko: "세계 세트피스 흐름과 K리그 6시즌(2,794경기)을 비교한다. 세트피스 골 비중은 18~19%로 프리미어리그보다 월드컵에 가깝고, 빠르게 바뀐 건 골킥뿐이다(짧은 골킥을 GK가 찬 비율 100% → 49%). 롱스로인은 슈팅은 만들지만 골 에어리어 도착은 7%다.",
+    },
+  },
+  {
     href: "/kpi-lab/lab/longball-possession",
     code: "LB-1",
     type: "Theory-derived",
