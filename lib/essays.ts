@@ -104,7 +104,7 @@ export const ESSAYS: Essay[] = [
         visualComponent: "midblock-evolution",
         visualCaption: "Illustrative periodization — jin's own framing of the trend, not a sourced academic timeline.",
       },
-      { label: "Why the high block broke", text: "Liverpool 2020–21 is the case study: van Dijk, Gomez and Matip all lost to injury, Fabinho and Henderson were pushed into central defence, the midfield was overused, and injuries cascaded. The causes were structural — more matches, international duty (AFCON, qualifiers), long-haul travel for non-European players — layered on top of a system that exposes space behind the centre-backs and expands their roles into build-up and attack. The injury risk grows geometrically." },
+      { label: "Why the high block broke", text: "Liverpool 2020–21 is the case study: van Dijk, Gomez and Matip all lost to injury, Fabinho and Henderson were pushed into central defence, the midfield was overused, and injuries cascaded. The causes were structural — more matches, international duty (AFCON qualifiers and others), long-haul travel for non-European players — layered on top of a system that exposes space behind the centre-backs and expands their roles into build-up and attack. The injury risk grows geometrically." },
       {
         label: "The Qatar 2022 data",
         text: "By FIFA's official numbers, the teams that ran the most (USA, Iran, Canada, Germany, Belgium) went out by the last 16. The semi-finalists (Argentina, France, Croatia, Morocco) had below-average team distance; the finalists ran close to the least of all. From the last 16 on, the team that ran less advanced. Their common thread: one ace freed from defensive pressing to conserve energy — Messi, Mbappé, Modrić, Ziyech.",

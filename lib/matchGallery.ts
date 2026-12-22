@@ -103,9 +103,9 @@ export const MATCHES: GalleryMatch[] = [
     home: { name: "Korea", score: 2 },
     away: { name: "Czech Republic", score: 1 },
     goals: [
+      { team: "away", scorer: "Krejčí", minute: 59 },
       { team: "home", scorer: "Hwang In-beom", minute: 67 },
       { team: "home", scorer: "Oh Hyun-gyu", minute: 80 },
-      // Czechia's goal — confirm scorer/minute
     ],
     lineups: {
       home: {
@@ -132,7 +132,7 @@ export const MATCHES: GalleryMatch[] = [
     goals: [
       { team: "home", scorer: "Cunha", minute: 23 },
       { team: "home", scorer: "Cunha", minute: 36 },
-      { team: "home", scorer: "Vinícius Jr", minute: 45 },
+      { team: "home", scorer: "Vinícius Jr", minute: 45, plus: 3 },
     ],
     lineups: {
       home: {
@@ -158,13 +158,13 @@ export const MATCHES: GalleryMatch[] = [
     away: { name: "Curaçao", score: 1 },
     goals: [
       { team: "home", scorer: "Nmecha", minute: 6 },
-      { team: "home", scorer: "Schlotterbeck", minute: 37 },
-      { team: "home", scorer: "Musiala", minute: 46 },
-      { team: "home", scorer: "Havertz", minute: 49, pen: true },
-      { team: "home", scorer: "Brown", minute: 67 },
-      { team: "home", scorer: "Undav", minute: 77 },
-      { team: "home", scorer: "Havertz", minute: 87 },
       { team: "away", scorer: "Comenencia", minute: 21 },
+      { team: "home", scorer: "Schlotterbeck", minute: 38 },
+      { team: "home", scorer: "Havertz", minute: 45, plus: 5, pen: true },
+      { team: "home", scorer: "Musiala", minute: 47 },
+      { team: "home", scorer: "Brown", minute: 68 },
+      { team: "home", scorer: "Undav", minute: 78 },
+      { team: "home", scorer: "Havertz", minute: 88 },
     ],
     lineups: {
       home: {

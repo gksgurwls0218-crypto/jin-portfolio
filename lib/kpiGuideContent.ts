@@ -690,7 +690,7 @@ export const METRIC_GUIDE: Record<string, { ko: MetricGuide; en: MetricGuide }> 
  "dlb": {
   "ko": {
    "calc": "FIFA 경기 리포트의 정의: 상대의 수비 라인(공격·미드필드·수비 라인)을 패스나 드리블로 통과·우회·넘어서 간 행동. 2026 월드컵 팀-경기 중앙값 9회(사분위 6~13).",
-   "read": "승부 난 경기에서 앞선 팀의 승률 72.7% — 9개 예측 변수 중 4위로, 볼 지표 중에서는 강한 편이다. 하지만 사분위별 승률은 16.4 → 47.5 → 40.8 → 57.7%로 계단이 고르지 않다. 가장 크게 갈리는 건 ‘거의 못 깬 팀’(경기당 4회 안팎)이다. 2026 결승에서 스페인은 22회, 아르헨티나는 5회였다.",
+   "read": "승부 난 경기에서 앞선 팀의 승률 72.7% — 9개 예측 변수 중 5위로, 볼 지표 중에서는 강한 편이다. 하지만 사분위별 승률은 16.4 → 47.5 → 40.8 → 57.7%로 계단이 고르지 않다. 가장 크게 갈리는 건 ‘거의 못 깬 팀’(경기당 4회 안팎)이다. 2026 결승에서 스페인은 22회, 아르헨티나는 5회였다.",
    "pair": [
     [
      "어느 라인을 깼나",
@@ -723,7 +723,7 @@ export const METRIC_GUIDE: Record<string, { ko: MetricGuide; en: MetricGuide }> 
   },
   "en": {
    "calc": "FIFA post-match report definition: an action that plays through, around or over one of the opponent's lines (front, midfield or defensive line) by pass or carry. Median per team-match at the 2026 World Cup: 9 (interquartile 6–13).",
-   "read": "In decided matches the side ahead won 72.7% — fourth of nine predictors, strong for a ball metric. But by quartile the steps are uneven: 16.4 → 47.5 → 40.8 → 57.7%. The big split is the team that barely broke a line at all (around four a match). In the 2026 final Spain made 22, Argentina 5.",
+   "read": "In decided matches the side ahead won 72.7% — fifth of nine predictors, strong for a ball metric. But by quartile the steps are uneven: 16.4 → 47.5 → 40.8 → 57.7%. The big split is the team that barely broke a line at all (around four a match). In the 2026 final Spain made 22, Argentina 5.",
    "pair": [
     [
      "Which line",
@@ -857,7 +857,7 @@ export const GUIDE_PAGE: Record<"ko" | "en", GuidePage> = {
    {
     "n": "04",
     "h": "무엇과 비교하나",
-    "p": "숫자에는 기준이 있어야 한다. 리그 평균, 상대, 우리 팀의 과거, 그리고 기대값. 2022 월드컵에서 브라질은 xG보다 3.6골을 덜 넣었고 포르투갈은 4.7골을 더 넣었다. 득점만 보면 포르투갈의 공격이 더 좋아 보이지만, 기회를 만든 양(xG)은 브라질이 13.6으로 포르투갈(7.3)의 거의 두 배였다.",
+    "p": "숫자에는 기준이 있어야 한다. 리그 평균, 상대, 우리 팀의 과거, 그리고 기대값. 2022 월드컵에서 브라질은 xG보다 3.6골을 덜 넣었고 포르투갈은 4.7골을 더 넣었다. 득점만 보면 포르투갈의 공격이 더 좋아 보이지만, 기회를 만든 양(xG)은 브라질이 11.6으로 포르투갈(7.3)의 1.6배였다.",
     "v": "guide_xg_goals",
     "check": "리그 평균 · 상대 · 자기 과거 · 기대값(xG, xGA) 중 최소 두 개와 비교한다."
    },
@@ -990,7 +990,7 @@ export const GUIDE_PAGE: Record<"ko" | "en", GuidePage> = {
    {
     "n": "04",
     "h": "Compared with what?",
-    "p": "A number needs a baseline: the league average, the opponent, the team's own past, and the expected value. At the 2022 World Cup Brazil scored 3.6 goals fewer than their xG and Portugal 4.7 more. By goals Portugal's attack looks better; by chances created Brazil (13.6 xG) produced almost twice Portugal's (7.3).",
+    "p": "A number needs a baseline: the league average, the opponent, the team's own past, and the expected value. At the 2022 World Cup Brazil scored 3.6 goals fewer than their xG and Portugal 4.7 more. By goals Portugal's attack looks better; by chances created Brazil (11.6 xG) produced 1.6 times Portugal's (7.3).",
     "v": "guide_xg_goals",
     "check": "Compare with at least two of: league average, opponent, own history, expected value (xG, xGA)."
    },

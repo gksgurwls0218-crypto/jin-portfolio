@@ -97,8 +97,8 @@ const EPISODES: Episode[] = [
       ko: "집에서, 0-0일 때",
     },
     sub: {
-      en: "Gimhae FC have taken 12 points from matches worth 22.1 — a shortfall of 10.1, the largest in K League 2. Almost all of it was lost at home: 2 points from the 11 analysed home matches against an expected 11.2, a 0.3% outcome, while 13 away matches returned 10 against 10.9. The mechanism is the level-score minutes, 46% of the season. There they allow 1.51 xG per 90, the highest in the league, and create 0.57; they score the next goal from level 17.2% of the time against 27.5% implied by their shots. So they concede first, have led for 206 minutes (fewest in the league) and have not scored once while ahead. By phase: own third to final third 26.9% (16th), open-play goals minus xG −0.25 (17th), regains 52.1 per 90 (4th) but 78.7% of them in their own third, opponents' 15-second transition xG 0.451 (1st), 0 goals from corners, one penalty won against six conceded. Of their non-penalty concessions, 38% arrive after 75 minutes.",
-      ko: "김해FC는 승점 12, 같은 경기들의 기대승점은 22.1이다. 미달 10.1은 K리그2에서 가장 크다. 그 미달은 거의 전부 집에서 생겼다 — 분석 대상 홈 11경기 승점 2에 기대 11.2(그 이하로 떨어질 확률 0.3%), 원정 13경기는 승점 10에 기대 10.9로 기대대로다. 메커니즘은 전체의 46%를 차지하는 동점 구간이다. 그 구간에서 허용 xG 1.51/90은 리그 1위, 같은 시간 자기 xG는 0.57이다. 동점에서 다음 골을 넣는 비율 17.2%는 슛의 질로 계산한 27.5%보다 10.3%p 낮다. 그래서 먼저 실점하고, 앞선 시간 206분은 리그 최소이며 앞선 동안 득점은 0이다. 국면별로는 자기 진영→파이널서드 도달 26.9%(16위), 오픈플레이 골−xG −0.25(17위), 탈취 52.1회/90(4위)인데 그 78.7%가 자기 진영, 상대 15초 전환 xG 0.451(1위), 코너킥 득점 0, PK 1개 획득에 6개 허용이다. 비PK 실점의 38%가 75분 이후에 나왔다.",
+      en: "In the 24 matches with event data Gimhae FC took 12 points (14 from 26 in all) from chances worth 22.1 — a shortfall of 10.1, the largest in K League 2. Almost all of it was lost at home: 2 points from the 11 analysed home matches against an expected 11.2, a 0.3% outcome, while 13 away matches returned 10 against 10.9. The mechanism is the level-score minutes, 46% of the season. There they allow 1.51 xG per 90, the highest in the league, and create 0.57; they score the next goal from level 17.2% of the time against 27.5% implied by their shots. So they concede first, have led for 206 minutes (fewest in the league) and have not scored once while ahead. By phase: own third to final third 26.9% (16th), open-play goals minus xG −0.25 (17th), regains 52.1 per 90 (4th) but 78.7% of them in their own third, opponents' 15-second transition xG 0.451 (1st), 0 goals from corners, one penalty won against six conceded. Of their non-penalty concessions, 38% arrive after 75 minutes.",
+      ko: "이벤트 기록이 있는 24경기에서 김해FC는 승점 12를 땄고(시즌 26경기 14점), 같은 경기들의 기대승점은 22.1이다. 미달 10.1은 K리그2에서 가장 크다. 그 미달은 거의 전부 집에서 생겼다 — 분석 대상 홈 11경기 승점 2에 기대 11.2(그 이하로 떨어질 확률 0.3%), 원정 13경기는 승점 10에 기대 10.9로 기대대로다. 메커니즘은 전체의 46%를 차지하는 동점 구간이다. 그 구간에서 허용 xG 1.51/90은 리그 1위, 같은 시간 자기 xG는 0.57이다. 동점에서 다음 골을 넣는 비율 17.2%는 슛의 질로 계산한 27.5%보다 10.3%p 낮다. 그래서 먼저 실점하고, 앞선 시간 206분은 리그 최소이며 앞선 동안 득점은 0이다. 국면별로는 자기 진영→파이널서드 도달 26.9%(16위), 오픈플레이 골−xG −0.25(17위), 탈취 52.1회/90(4위)인데 그 78.7%가 자기 진영, 상대 15초 전환 xG 0.451(1위), 코너킥 득점 0, PK 1개 획득에 6개 허용이다. 비PK 실점의 38%가 75분 이후에 나왔다.",
     },
     blurb: {
       en: "The largest points shortfall in the league, and all of it at home. While the score is level they allow more than anyone and create almost nothing — so they concede first, and have led for fewer minutes than any team.",
@@ -581,8 +581,8 @@ const EPISODES: Episode[] = [
       ko: "같은 데이터를 김천을 상대할 팀의 경기 전 브리핑으로 다시 썼다. 공략 지점 다섯 개, 그리고 기각된 계획 네 개. 내가 낸 것 하나를 포함해서.",
     },
     stats: {
-      en: [["2.58 vs 1.42", "conceded vs expected per 90 while leading"], ["6 / 0", "penalties conceded / won, worst in the league"], ["39.1%", "aerial win rate in the attacking third"], ["45\u201375\u2032", "17 of 36 goals conceded"]],
-      ko: [["2.58 vs 1.42", "리드 중 90분당 실점과 기대실점"], ["6 / 0", "피PK와 획득PK, 리그 최악"], ["39.1%", "공격 진영 공중볼 승률"], ["45\u201375\ubd84", "36실점 중 17실점"]],
+      en: [["2.58 vs 1.42", "conceded vs expected per 90 while leading"], ["6 / 0", "penalties conceded / won, worst in the league"], ["39.1%", "aerial win rate in the attacking third"], ["60\u2032+", "17 of 36 goals conceded"]],
+      ko: [["2.58 vs 1.42", "리드 중 90분당 실점과 기대실점"], ["6 / 0", "피PK와 획득PK, 리그 최악"], ["39.1%", "공격 진영 공중볼 승률"], ["60\ubd84 이후", "36실점 중 17실점"]],
     },
   },
   {
@@ -748,16 +748,16 @@ const EPISODES: Episode[] = [
       ko: "울산은 가장 많이 만들고, 가장 늦게 만든다.",
     },
     sub: {
-      en: "A team second on points has a goal difference of +4. That single number started this. Ulsan lead K League 1 for key passes and shots on target, they take half their shots within three passes of winning the ball, and they create 1.7× as much after the break as before it — whatever the half-time score. Yet they have never won from behind at half-time: 0 wins in 7. They score at 0.95 of expected and concede at 1.09, and the leak is at the edge of the box. The first two answers this piece found — “they win with less of the ball”, “fewer entries, more shots” — both turned out to be artefacts of the scoreline, and the wrong turns are left in.",
-      ko: "승점 2위 팀의 득실차가 +4다. 그 숫자 하나에서 시작했다. 키패스와 유효슈팅이 리그 1위이고, 슛의 절반이 공을 되찾은 뒤 3패스 안에 나오며, 하프타임 스코어와 무관하게 후반에 전반의 1.7배를 만든다. 그런데 전반에 뒤진 7경기에서 한 번도 이기지 못했다. 골은 기대의 0.95배, 실점은 1.09배 — 새는 곳은 페널티 박스 언저리다. 이 글이 처음 찾은 두 개의 답, “점유율이 낮을 때 이긴다”와 “적게 들어가고 많이 쏜다”는 둘 다 스코어보드가 만든 착시였고, 틀린 과정을 지우지 않고 그대로 남겼다.",
+      en: "A team second on points has a goal difference of +4. That single number started this. Ulsan lead K League 1 for key passes and shots on target, they take half their shots within three passes of winning the ball, and they create 1.7× as much after the break as before it — double when they go in without a lead. Yet they have never won from behind at half-time: 0 wins in 8. They score at 0.95 of expected and concede at 1.09, and the leak is at the edge of the box. The first two answers this piece found — “they win with less of the ball”, “fewer entries, more shots” — both turned out to be artefacts of the scoreline, and the wrong turns are left in.",
+      ko: "승점 2위 팀의 득실차가 +4다. 그 숫자 하나에서 시작했다. 키패스와 유효슈팅이 리그 1위이고, 슛의 절반이 공을 되찾은 뒤 3패스 안에 나오며, 후반에 전반의 1.7배를 만든다 — 앞서지 못한 채 들어온 후반에는 두 배다. 그런데 전반에 뒤진 8경기에서 한 번도 이기지 못했다. 골은 기대의 0.95배, 실점은 1.09배 — 새는 곳은 페널티 박스 언저리다. 이 글이 처음 찾은 두 개의 답, “점유율이 낮을 때 이긴다”와 “적게 들어가고 많이 쏜다”는 둘 다 스코어보드가 만든 착시였고, 틀린 과정을 지우지 않고 그대로 남겼다.",
     },
     blurb: {
-      en: "First in the league for key passes and shots on target, with a goal difference of +4. Seven matches behind at half-time, zero wins.",
-      ko: "키패스와 유효슈팅이 리그 1위인데 득실차는 +4다. 전반에 뒤진 7경기에서 한 번도 이기지 못했다.",
+      en: "First in the league for key passes and shots on target, with a goal difference of +4. Eight matches behind at half-time, zero wins.",
+      ko: "키패스와 유효슈팅이 리그 1위인데 득실차는 +4다. 전반에 뒤진 8경기에서 한 번도 이기지 못했다.",
     },
     stats: {
-      en: [["1st / 1st", "key passes / shots on target"], ["1.7×", "second-half xG vs first"], ["0 in 7", "wins from behind at half-time"], ["1.45×", "conceded vs xG at the box edge"]],
-      ko: [["1위 / 1위", "키패스 / 유효슈팅"], ["1.7배", "전반 대비 후반 xG"], ["7경기 0승", "전반에 뒤진 경기"], ["1.45배", "박스 언저리 실점/피xG"]],
+      en: [["1st / 1st", "key passes / shots on target"], ["1.7×", "second-half xG vs first"], ["0 in 8", "wins from behind at half-time"], ["1.45×", "conceded vs xG at the box edge"]],
+      ko: [["1위 / 1위", "키패스 / 유효슈팅"], ["1.7배", "전반 대비 후반 xG"], ["8경기 0승", "전반에 뒤진 경기"], ["1.45배", "박스 언저리 실점/피xG"]],
     },
   },
   {
@@ -798,16 +798,16 @@ const EPISODES: Episode[] = [
       ko: "화성은 공을 갖는 팀이 아니라 공을 쓰는 팀이다",
     },
     sub: {
-      en: "They attempt the second-fewest passes in the league and get more box shots out of each one than anybody. Their long-pass share is third-highest while their duel count is the lowest and their offside count the highest — the ball goes behind the line, not into a body. And the football only completes itself after the break: 86 shots in first halves become 154 in second halves, with possession unchanged at 45%. Nine figures, and the four matches that show it best.",
-      ko: "리그에서 두 번째로 패스를 적게 하면서 패스 한 번당 박스 안 슈팅은 가장 많이 만든다. 긴 패스는 리그 3위인데 몸싸움은 리그에서 가장 적고 오프사이드는 가장 많다 — 사람에게 붙이지 않고 뒷공간으로 보낸다는 뜻이다. 그리고 이 축구는 후반에 완성된다. 점유율은 45%로 그대로인 채 전반 슈팅 86개가 후반 154개가 된다. 그림 9종과, 그것을 가장 잘 보여주는 4경기.",
+      en: "They attempt the second-fewest passes in the league and get more box shots out of each one than anybody. Their long-pass share is third-highest while their duel count is the lowest and their offside count the highest — the ball goes behind the line, not into a body. And the football only completes itself after the break: 99 shots in first halves become 169 in second halves, with possession unchanged at 45%. Nine figures, and the four matches that show it best.",
+      ko: "리그에서 두 번째로 패스를 적게 하면서 패스 한 번당 박스 안 슈팅은 가장 많이 만든다. 긴 패스는 리그 3위인데 몸싸움은 리그에서 가장 적고 오프사이드는 가장 많다 — 사람에게 붙이지 않고 뒷공간으로 보낸다는 뜻이다. 그리고 이 축구는 후반에 완성된다. 점유율은 45%로 그대로인 채 전반 슈팅 99개가 후반 169개가 된다. 그림 9종과, 그것을 가장 잘 보여주는 4경기.",
     },
     blurb: {
       en: "Second-fewest passes in the league, most box shots per pass. And the football only completes itself after the break.",
       ko: "패스는 리그에서 두 번째로 적은데 패스당 박스 안 슛은 가장 많다. 그리고 이 축구는 후반에 완성된다.",
     },
     stats: {
-      en: [["16th / 1st", "passes / box shots per pass"], ["last / 1st", "duels / offsides"], ["86 → 154", "shots, 1st half → 2nd"], ["−0.05", "possession vs points"]],
-      ko: [["16위 / 1위", "패스량 / 패스당 박스슛"], ["최하위 / 1위", "경합 / 오프사이드"], ["86 → 154", "전반 → 후반 슈팅"], ["−0.05", "점유율과 승점 상관"]],
+      en: [["16th / 1st", "passes / box shots per pass"], ["last / 1st", "duels / offsides"], ["99 → 169", "shots, 1st half → 2nd"], ["−0.05", "possession vs points"]],
+      ko: [["16위 / 1위", "패스량 / 패스당 박스슛"], ["최하위 / 1위", "경합 / 오프사이드"], ["99 → 169", "전반 → 후반 슈팅"], ["−0.05", "점유율과 승점 상관"]],
     },
   },
 ];
