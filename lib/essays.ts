@@ -66,10 +66,14 @@ export const ESSAYS: Essay[] = [
     blocks: [
       {
         label: "Thesis",
-        text: "The way to break a compact modern deep block is chained post-play: activate a first and a second pivot simultaneously so that whatever the defence chooses, it loses. The quality of the target player's simple one-touch lateral pass decides the speed and accuracy of the whole attack — three touches can be enough to reach the final third — and a team where any player can fill any role (the Gwangju FC model) builds a sustainable, injury-proof attack. This is multi-positionality proven in the field.",
+        text: "Chained post-play activates a first and a second pivot simultaneously, so that whatever the defence chooses, it loses. As long as the pattern is agreed beforehand, it works in two situations: when the opponent presses, and when he sits in a compact deep block. The quality of the target player's simple one-touch lateral pass decides the speed and accuracy of the whole attack — three touches can be enough to reach the final third — and a team where any player can fill any role (the Gwangju FC model) builds a sustainable, injury-proof attack. This is multi-positionality proven in the field.",
         visualSrc: "/anim/chained-post-play.html",
         visualCaption: "Variation Theory diagram — step through the sequence with Next. Source: /approach (Variation Theory).",
         visualHeight: 420,
+      },
+      {
+        label: "Two situations, one agreement",
+        text: "Under a press, the centre-back or the goalkeeper holds the ball and waits. The moment an opponent jumps, a crack opens in their shape and both pivots drop into it. The centre-back picks the better one, the pivot lays it off first time, and the holding midfielder receives facing forward without ever turning. Against a deep block nobody jumps, so the pivots' movement has to open the crack. When the striker drops in front of the block, the centre-back must choose: follow him and leave the space behind, or stay and let him receive. The starting point differs; the agreement is the same. That is why I train the agreement, not the situation.",
       },
       {
         label: "The chained dilemma",

@@ -1,0 +1,524 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>The Jump Pass: playing over a man-to-man press | Jin</title><meta name="description" content="The jump pass, a way out of a man-to-man high press. Force the centre-back to choose, then play the opposite."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"><style>:root{color-scheme:light;--stage:#fff;--stage-2:#f5f7f6;--ink:#14181a;--ink-2:rgba(20,24,26,.76);--ink-3:rgba(20,24,26,.6);--ink-4:rgba(20,24,26,.40);--edge:rgba(20,24,26,.09);--edge-2:rgba(20,24,26,.16);--char:#171512;--void:#d2462b;--void-t:#b93a21;--void-soft:rgba(210,70,43,.13);--opp:#5f6f7e;--pitch:#f2f5f3;--pitch-line:rgba(20,24,26,.20);
+--f-display:"Space Grotesk","Noto Sans KR",-apple-system,sans-serif;--f-body:"Inter","Noto Sans KR",-apple-system,"Apple SD Gothic Neo",sans-serif;--f-mono:"JetBrains Mono","Noto Sans KR",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+body{background:var(--stage);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.78;margin:0;word-break:keep-all;overflow-wrap:break-word}
+.band{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.band.raised{background:var(--stage-2)}.band.signal{background:var(--char);color:#fff}
+.inner{max-width:1080px;margin:0 auto;padding-block:72px}
+.col{max-width:680px}
+h1,h2,h3{font-family:var(--f-display);font-weight:600;letter-spacing:-.022em;line-height:1.24;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.3rem,6.2vw,4.1rem);font-weight:700}
+h2{font-size:clamp(1.55rem,3.4vw,2.15rem);margin-bottom:18px}
+h3{font-size:1.15rem;margin:0 0 6px}
+p{margin:0 0 14px;color:var(--ink-2)}p strong,td strong,li strong{color:var(--ink);font-weight:600}
+.kicker,.secno,.back,.meta,.k{font-family:var(--f-mono)}
+.kicker{font-size:.76rem;color:var(--ink-3);margin-bottom:18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.draft{font-size:.72rem;color:var(--void-t);border:1px solid var(--void);border-radius:3px;padding:1px 7px}
+.back{font-size:.76rem;color:var(--ink-3);text-decoration:none;display:inline-block;margin-bottom:28px}.back:hover{color:var(--ink)}
+.en{font-family:var(--f-mono);color:var(--ink-3);margin-top:12px;font-size:.96rem}
+.thesis{font-family:var(--f-display);font-size:clamp(1.15rem,2.5vw,1.5rem);font-weight:500;color:var(--ink);line-height:1.55;margin:26px 0 0;max-width:760px}
+.meta{font-size:.8rem;color:var(--ink-3);margin-top:18px}
+.secno{font-size:.8rem;color:var(--ink-3);display:block;margin-bottom:8px}
+.signal p{color:rgba(255,255,255,.84)}.signal strong{color:#fff}.signal .secno{color:rgba(255,255,255,.66)}
+.note{font-size:.86rem;color:var(--ink-3)}
+.fig{margin:34px 0 0}
+.fig>figcaption{font-size:.88rem;color:var(--ink-3);margin-top:10px;max-width:680px}
+figure{margin:34px 0 0}
+/* player */
+.tp{background:var(--stage);border:1px solid var(--edge-2);border-radius:6px;overflow:hidden}
+.tp-tabs{display:flex;border-bottom:1px solid var(--edge-2)}
+.tp-tabs button{flex:1 1 0;font:500 .86rem var(--f-body);background:transparent;border:0;border-right:1px solid var(--edge);padding:12px 8px;color:var(--ink-3);cursor:pointer;min-height:44px}
+.tp-tabs button:last-child{border-right:0}
+.tp-tabs button[aria-selected=true]{color:var(--ink);background:var(--stage-2);box-shadow:inset 0 -2px 0 var(--char);font-weight:600}
+.tp-stage{background:var(--pitch);padding:8px}.tp-stage svg{width:100%;height:auto;display:block}
+.tp-bar{display:flex;align-items:center;gap:12px;padding:8px 14px;border-top:1px solid var(--edge-2)}
+.tp-bar button{font:500 .8rem var(--f-body);border:1px solid var(--edge-2);background:var(--stage);border-radius:4px;cursor:pointer;color:var(--ink);min-height:36px;padding:0 12px}
+.tp-bar button:hover{border-color:var(--ink-3)}
+.tp-steps{display:flex;gap:4px}.tp-steps button{padding:0;width:32px;font-family:var(--f-mono)}
+.tp-steps button[aria-current=true]{background:var(--char);color:#fff;border-color:var(--char)}
+.tp-prog{flex:1;height:20px;position:relative;cursor:pointer;min-width:30px}
+.tp-prog::before{content:"";position:absolute;left:0;right:0;top:9px;height:3px;background:var(--edge-2);border-radius:2px}
+.tp-prog i{position:absolute;left:0;top:9px;height:3px;background:var(--char);border-radius:2px}
+.tp-cap{padding:14px 18px 16px;font-size:.98rem;line-height:1.6;color:var(--ink-2);min-height:5em;border-top:1px solid var(--edge)}
+.tp-cap b{color:var(--ink)}.tp-cap .n{font-family:var(--f-mono);font-size:.76rem;color:var(--ink-3);margin-right:10px}
+[data-still] .tp-cap{min-height:0}
+/* svg */
+svg .ln{fill:none;stroke:var(--pitch-line);stroke-width:1.6}svg .lane{stroke:var(--pitch-line);stroke-width:1.4;stroke-dasharray:3 6}
+svg .us{fill:var(--char)}svg .us.hi{stroke:var(--void);stroke-width:4}
+svg .us-t{fill:#fff;font:600 16px var(--f-mono);text-anchor:middle;dominant-baseline:central}
+svg .opp{fill:#fff;stroke:var(--opp);stroke-width:3.4}svg .op-t{fill:var(--opp);font:600 12px var(--f-mono);text-anchor:middle;dominant-baseline:central}
+svg .ball{fill:#fff;stroke:var(--ink);stroke-width:3}
+svg rect.void,svg circle.void{fill:var(--void-soft);stroke:var(--void);stroke-width:2;stroke-dasharray:7 6}
+svg rect.safe{fill:rgba(20,24,26,.07);stroke:var(--ink-4);stroke-width:2;stroke-dasharray:7 6}
+svg rect.core{fill:none;stroke:var(--char);stroke-width:2;stroke-dasharray:4 5}
+svg .mk{fill:none;stroke-width:3.4}svg .dash-v{stroke:var(--void);stroke-dasharray:9 7}svg .dash-g{stroke:var(--opp);stroke-dasharray:9 7}svg .dash-k{stroke:var(--char);stroke-dasharray:9 7}
+svg .solid-v{stroke:var(--void);stroke-width:4.5}svg .solid-k{stroke:var(--char);stroke-width:3.6}svg .thick{stroke-width:6}svg .thin{stroke:var(--ink-4);stroke-width:1.6;stroke-dasharray:3 5}
+svg .xx{fill:none;stroke:var(--opp);stroke-width:5;stroke-linecap:round}
+svg .trail{fill:none;stroke-width:3;stroke-dasharray:3 8;stroke-linecap:round}svg .tu{stroke:var(--char)}svg .to{stroke:var(--opp)}
+svg .pass{fill:none;stroke:var(--char);stroke-width:3.4}svg .pass.jump{stroke:var(--void);stroke-width:5.5}
+svg .tt,svg .tag-t{font:600 19px var(--f-body);fill:var(--ink);paint-order:stroke;stroke:var(--pitch);stroke-width:6;stroke-linejoin:round}
+svg .tt.v{fill:var(--void-t)}svg .tt.mut{fill:var(--opp)}svg .tt.big{font-size:23px;font-weight:700}
+svg .tag-t{font-size:17px}
+svg.port .tt{font-size:25px}svg.port .tt.big{font-size:30px}svg.port .tag-t{font-size:23px}svg.port .us-t{font-size:18px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:.84rem;color:var(--ink-3);margin-top:12px}.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--char)}.legend i.o{background:#fff;border:2.5px solid var(--opp)}.legend i.p{height:0;width:22px;border-radius:0;background:none;border-top:4px solid var(--void)}.legend i.r{height:0;width:22px;border-radius:0;background:none;border-top:3px dotted var(--char)}
+/* tables */
+.tbl{overflow-x:auto;margin:30px 0 0}table{border-collapse:collapse;width:100%;font-size:.93rem;min-width:600px;line-height:1.6}
+th,td{text-align:left;vertical-align:top;padding:12px 14px 12px 0;border-bottom:1px solid var(--edge-2);color:var(--ink-2)}
+th{font-weight:600;font-size:.84rem;color:var(--ink);border-bottom:1px solid var(--ink)}td:first-child{color:var(--ink);font-weight:600;white-space:nowrap}
+td.hl,th.hl{background:var(--void-soft);padding-left:14px}
+/* gantt */
+.gantt{margin-top:32px;border-top:1px solid var(--ink)}
+.gr{display:grid;grid-template-columns:104px repeat(5,minmax(0,1fr));align-items:stretch;border-bottom:1px solid var(--edge-2)}
+.gr>div{padding:10px 4px;min-width:0}.gr .who{font-weight:600;font-size:.92rem;align-self:center}
+.gr.head>div{font-size:.84rem;color:var(--ink-3);text-align:center}.gr.head>.jp{color:var(--void-t);font-weight:700}
+.gb{border-radius:4px;font-size:.84rem;line-height:1.35;padding:9px 8px!important;margin:8px 2px;text-align:center;background:var(--char);color:#fff;align-self:center}
+.gb.v{background:var(--void-t)}.gb.g{background:#dfe4e2;color:var(--ink)}
+@media(max-width:640px){.gr{grid-template-columns:62px repeat(5,minmax(0,1fr))}.gr .who{font-size:.8rem}.gb{font-size:.74rem;padding:7px 3px!important;margin:6px 1px}.gr.head>div{font-size:.72rem}.gr>div{padding:8px 1px}}
+/* roles */
+.roles{list-style:none;padding:0;margin:30px 0 0;border-top:1px solid var(--ink)}
+.roles li{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1fr);gap:8px 24px;padding:16px 0;border-bottom:1px solid var(--edge-2);font-size:.95rem;line-height:1.6;color:var(--ink-2)}
+.roles b{color:var(--ink)}.roles .q{color:var(--ink)}
+@media(max-width:700px){.roles li{grid-template-columns:1fr}}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}@media(max-width:860px){.two{grid-template-columns:1fr;gap:20px}.inner{padding-block:52px}}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:28px;border-top:1px solid var(--ink)}
+.stats div{padding-top:14px}.stats .v{font-family:var(--f-display);font-size:clamp(1.5rem,4vw,2.1rem);font-weight:700;line-height:1.2}.stats p{font-size:.88rem;margin:4px 0 0;line-height:1.55}
+@media(max-width:560px){.stats{gap:14px}.stats p{font-size:.8rem}}
+.src{font-size:.86rem;color:var(--ink-3)}.src li{color:var(--ink-3);margin-bottom:6px}.src a{color:var(--ink-2)}
+:focus-visible{outline:2px solid var(--char);outline-offset:2px}
+
+td.hl+td,th.hl+th{padding-left:14px}
+.tbl.fit table{min-width:0}@media(max-width:560px){.tbl.fit td:first-child{white-space:normal}.tbl.fit table{font-size:.86rem}.tbl.fit th,.tbl.fit td{padding-right:8px}}
+.bars{margin-top:32px;max-width:760px;border-top:1px solid var(--ink);padding-top:14px}.bt{font-weight:600;font-size:.98rem;margin-bottom:12px;line-height:1.5}
+.br{display:grid;grid-template-columns:150px minmax(0,1fr) 48px;gap:12px;align-items:center;margin-bottom:8px;font-size:.94rem}.bw{height:22px;background:var(--edge);display:block}.bw i{display:block;height:100%}.bw .k{background:var(--char)}.bw .v{background:var(--void)}.br b{font-family:var(--f-display);font-size:1.1rem}
+.bars .note{margin:10px 0 0}@media(max-width:560px){.br{grid-template-columns:112px minmax(0,1fr) 44px;gap:8px;font-size:.86rem}}
+
+svg .cone{fill:var(--char);opacity:.085}svg .blink{fill:none;stroke:var(--char);stroke-width:5;stroke-linecap:round}
+.bars .so{font-weight:600;color:var(--ink);margin:12px 0 0;font-size:1.02rem;line-height:1.55}.so2{font-weight:600;color:var(--ink);margin-top:14px;max-width:680px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:32px}@media(max-width:760px){.pair{grid-template-columns:1fr}}
+.pair h4{font-family:var(--f-display);font-size:1.1rem;margin:0 0 10px;font-weight:600}.pair .bad h4{color:var(--ink-3)}.pair .tp-cap{min-height:5.4em}
+.syncbtn{font:500 .84rem var(--f-body);border:1px solid var(--edge-2);background:var(--stage);border-radius:4px;cursor:pointer;color:var(--ink);min-height:40px;padding:0 16px;margin-top:12px}
+.opp{margin-top:30px;border-top:1px solid var(--ink)}
+.opp>div{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--edge-2);line-height:1.5}
+.opp .h{font-size:.86rem;color:var(--ink-3);padding:9px 0}.opp .a{color:var(--ink-2)}.opp .r{color:var(--void-t);font-weight:600}.opp svg{width:34px;height:12px;display:block}
+.signal .thx{font-family:var(--f-display);font-size:1.15rem;color:#fff}
+
+.sum{list-style:none;counter-reset:s;padding:0;margin:28px 0 30px;border-top:1px solid rgba(255,255,255,.4)}
+.sum li{display:grid;grid-template-columns:170px minmax(0,1fr);gap:6px 24px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.84);margin:0}
+.sum b{font-family:var(--f-display);font-size:1.2rem;color:#fff;font-weight:600}.sum span{max-width:640px}@media(max-width:640px){.sum li{grid-template-columns:1fr}}
+</style></head><body><section class="band"><div class="inner">
+<a class="back" href="/en/kpi-lab/methods" target="_top">← New Approach to the Game</a>
+<div class="kicker">Beating the high press</div>
+<h1>The Jump Pass</h1>
+<div class="en">Playing over a man-to-man press</div>
+<p class="thesis">A man-to-man press shuts every short passing lane. So we skip the nearest line and find the striker. That gets us out of the press and, in the same moment, forces their centre-back to choose. Then we play the opposite of what he chooses.</p>
+<figure class="fig"><div data-scenes="full"></div>
+<div class="legend"><span><i></i>Us (role numbers)</span><span><i class="o"></i>Opponents</span><span><i class="p"></i>Jump pass</span><span><i class="r"></i>Run without the ball</span></div></figure>
+<p class="meta">The animations explain the principle and are not tracked data. Real match coordinates appear only in section 09.</p>
+</div></section>
+<section class="band raised"><div class="inner"><div class="col">
+<span class="secno">01 The problem</span>
+<h2>The short pass hands the press on. It does not beat it</h2>
+<p>The opponent pushes right up to our box and takes us man for man. When the ball reaches the full-back, the nearest option is the 6. But the 6 has his back to their goal, and his marker is already behind him.</p>
+<p>I call the short pass here a <strong>buck-passing pass</strong>. The pressure stays the same; only the player about to lose the ball changes. The ball gains no ground either, and it goes into the centre, the most dangerous place to lose it.</p>
+</div>
+<figure class="fig"><div data-scenes="trap,jump"></div><figcaption>Two choices from the same position under the same press. Use the tabs to compare.</figcaption></figure>
+<p class="col" style="margin-top:28px">This holds <strong>when the receiver is under pressure too</strong>. Across 1,899 matches of open data, full-backs' short inside passes were lost within 7 seconds 15% of the time when the receiver was pressured, and 8% when he was not. If the 6 is free, the short pass is the right one.</p>
+</div></section>
+<section class="band"><div class="inner"><div class="col">
+<span class="secno">02 Definition</span>
+<h2>Skip a line, but keep it shorter than a long ball</h2>
+<p>A <strong>jump pass</strong> skips the nearest line and finds the next one. It goes past the 6's line and straight to the front line. It has to arrive at the receiver's feet, so it is shorter and lower than a long ball.</p>
+<p>The striker and the wingers share that front line. They stand at the same height, so a direct pass to a winger is a jump pass too. This piece uses the pass to the striker as its base case.</p>
+</div>
+<figure class="fig"><div data-scenes="three" data-still></div></figure>
+<div class="tbl"><table><thead><tr><th></th><th>Short pass</th><th class="hl">Jump pass</th><th>Long ball</th></tr></thead><tbody><tr><td>Receiver</td><td>The nearby 6</td><td class="hl">The striker or a winger, one line further on</td><td>The last line or the space behind it</td></tr><tr><td>Pressers bypassed</td><td>Hardly any</td><td class="hl">The first and middle waves</td><td>Most of them</td></tr><tr><td>After receiving</td><td>Trapped, back to goal</td><td class="hl">Lays it off to a teammate facing forward</td><td>A duel and a second ball</td></tr><tr><td>What it needs</td><td>Individual press resistance</td><td class="hl">Agreed movement and timing</td><td>Height and pace</td></tr></tbody></table></div>
+<p class="note" style="margin-top:14px">Coaches also say a defender "jumps" when he steps out to press. In this piece, the jump is the pass.</p>
+</div></section>
+<section class="band raised"><div class="inner"><div class="col">
+<span class="secno">03 The shape</span>
+<h2>Spread out to lengthen their runs</h2>
+<p>The goalkeeper steps up a little and joins the build-up, and the two centre-backs split wide. The 6 sits one step ahead of them. Both full-backs hold the touchline at roughly the 6's height.</p>
+<p>If they mark us man for man, they spread as far as we do. That is what opens the lane for the jump pass.</p>
+</div>
+<figure class="fig"><div data-scenes="shape" data-still></div></figure>
+</div></section>
+<section class="band"><div class="inner"><div class="col">
+<span class="secno">04 The core</span>
+<h2>Make the centre-back choose, then play the opposite</h2>
+<p>The striker starts in the middle and drops diagonally into the left half-space. At that moment the centre-back has to choose: follow him, or stay.</p>
+<p>We do not fix our answer in advance. We read his and play the opposite. So <strong>he loses if he follows, and he loses if he stays.</strong></p>
+</div>
+<figure class="fig"><div data-scenes="follow,stay"></div></figure>
+<div class="opp"><div class="h"><span>What they choose</span><span></span><span>The opposite we play</span></div><div><span class="a">He follows all the way</span><svg viewBox="0 0 34 12" aria-hidden="true"><path d="M0 6H28M23 1l6 5-6 5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="r">Lay it off and run into the space he left</span></div><div><span class="a">He stays in the line</span><svg viewBox="0 0 34 12" aria-hidden="true"><path d="M0 6H28M23 1l6 5-6 5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="r">Turn and drive at him</span></div><div><span class="a">He backs off</span><svg viewBox="0 0 34 12" aria-hidden="true"><path d="M0 6H28M23 1l6 5-6 5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="r">Keep going</span></div><div><span class="a">He steps out to the 10</span><svg viewBox="0 0 34 12" aria-hidden="true"><path d="M0 6H28M23 1l6 5-6 5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="r">The striker runs into the gap he leaves</span></div><div><span class="a">They all squeeze to the ball</span><svg viewBox="0 0 34 12" aria-hidden="true"><path d="M0 6H28M23 1l6 5-6 5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="r">Open up the far side</span></div></div>
+<div class="col" style="margin-top:40px"><h3 style="font-size:1.4rem;margin-bottom:12px">Repetition hardens his answer</h3>
+<p>As the same movement comes again and again, the centre-back leans towards one answer. If he settles on following, we attack the space behind him. If he settles on staying, we turn. The signal to switch is not a number of repetitions. It is <strong>his reaction</strong>.</p>
+<p>This is what I mean by variable and mutation. The striker who leaves his position becomes a variable himself (mutation), and he now holds several answers: lay it off, turn, or run again (variable). When a hardened expectation breaks, the centre-back hesitates. That short buffering is the time we use.</p></div>
+<div class="bars"><div class="bt">He followed: how often the ball was lost within 7 seconds by a forward receiving under pressure</div><div class="br"><span class="bl">Laid it back</span><span class="bw"><i class="k" style="width:21%"></i></span><b>21%</b></div><div class="br"><span class="bl">Played it forward first</span><span class="bw"><i class="v" style="width:38%"></i></span><b>38%</b></div><p class="so">With a defender on his back, laying it off kept the ball better.</p><p class="note">Forwards receiving a full-back's jump pass. 264 and 314 cases.</p></div><div class="col" style="margin-top:56px"><h3 style="font-size:1.4rem;margin-bottom:12px">Received alone: three choices</h3>
+<p>If the centre-back stays, the striker can face forward, so there is no need to lay it off with his back to goal. He can drive at the line himself, give it to the 10 and run in behind, or use the runs of both wingers.</p></div>
+<figure class="fig"><div data-scenes="drive,onetwo,wings"></div></figure>
+<div class="tbl fit"><table><thead><tr><th>Choice</th><th>Cue</th><th>Target</th></tr></thead><tbody><tr><td>1 Drive</td><td>The centre-back backs off</td><td>The open space in front of the line</td></tr><tr><td>2 Give and go</td><td>The centre-back steps out to the 10</td><td>Behind that centre-back</td></tr><tr><td>3 Winger runs</td><td>The back line holds its position</td><td>Between full-back and centre-back</td></tr></tbody></table></div>
+<div class="bars"><div class="bt">He stayed: how often the team reached the final third within 15 seconds of a forward receiving unpressured</div><div class="br"><span class="bl">Drove with the ball</span><span class="bw"><i class="v" style="width:60%"></i></span><b>60%</b></div><div class="br"><span class="bl">Laid it back</span><span class="bw"><i class="k" style="width:39%"></i></span><b>39%</b></div><p class="so">Received alone, the forward who drove got his team further, more often.</p><p class="note">208 and 338 cases. All of these are associations and do not prove a cause. He may have driven because the space was already there.</p></div>
+</div></section>
+<section class="band raised"><div class="inner"><div class="col">
+<span class="secno">05 Timing</span>
+<h2>The 10 leaves when the ball leaves the foot</h2>
+<p>Same pass, same movement. The only difference is the moment the 10 sets off.</p>
+</div>
+<div class="pair">
+<div><h4>He leaves with the pass</h4><div data-scenes="early" data-sync></div></div>
+<div class="bad"><h4>He leaves after it arrives</h4><div data-scenes="late" data-sync></div></div>
+</div>
+<button type="button" class="syncbtn" data-syncbtn>Pause</button>
+<p class="so2">The 1–2 seconds the ball is in the air belong to the 10. Use them and he receives facing forward. Waste them and the striker is trapped.</p>
+<div class="col"><p style="margin-top:14px">The third man's cue comes next. As the striker lays the ball off, he runs into the space the centre-back has left.</p></div>
+</div></section>
+<section class="band"><div class="inner"><div class="col">
+<span class="secno">06 The finish</span>
+<h2>Three ways to attack the space</h2>
+<p>Once the ball is forward, there is more than one way on. Run into the space the centre-back left, use the far side while the defence is drawn across, or skip the striker and go straight to the winger.</p>
+</div>
+<figure class="fig"><div data-scenes="third,iso,behind"></div></figure>
+<div class="tbl fit"><table><thead><tr><th>Route</th><th>Who</th><th>When to choose it</th></tr></thead><tbody><tr><td>A Third-man run</td><td>Left winger, the 8, or the striker running again</td><td>The centre-back has followed all the way</td></tr><tr><td>B Far-side isolation</td><td>A right winger who is strong 1v1</td><td>The defence has shifted heavily to the ball</td></tr><tr><td>C Straight in behind</td><td>The left winger, starting from the touchline</td><td>The centre-back is dragged out and the space behind the full-back is open</td></tr></tbody></table></div>
+</div></section>
+<section class="band raised"><div class="inner"><div class="col">
+<span class="secno">07 The starting point</span>
+<h2>Why start wide and not in the centre?</h2>
+<p>The price of failure is different. Lose it in the centre and they are looking straight at goal. Out wide, the touchline takes away part of their route. About 35% of balls lost near the touchline restarted with a throw-in, which also gives us time to reorganise.</p>
+</div>
+<figure class="fig"><div data-scenes="loss" data-still></div></figure>
+<div class="bars"><div class="bt">How often a shot was conceded within 15 seconds of losing the ball inside 35 m of our own goal</div><div class="br"><span class="bl">Lost in the centre</span><span class="bw"><i class="v" style="width:20%"></i></span><b>20%</b></div><div class="br"><span class="bl">Lost out wide</span><span class="bw"><i class="k" style="width:8%"></i></span><b>8%</b></div><p class="so">The same mistake was 2.5 times as costly in the centre. That is why we start wide.</p><p class="note">Pitch width split into thirds. The centre was higher in all 12 competitions.</p></div>
+<div class="col" style="margin-top:56px"><h3 style="font-size:1.4rem;margin-bottom:12px">A right foot on the left is a choice about ball flight</h3>
+<p>A ball struck with the inside of the right foot bends from in to out and meets the striker as he drops to the left. Struck with the inside of the left foot, it bends into the centre, away from him, so it has to be more precise.</p></div>
+<figure class="fig"><div data-scenes="foot" data-still></div><figcaption>Flight of an inside-foot pass. On the right side, a left foot plays the same role. This is design logic based on ball flight. Under pressure, left-backs completed 45% of their inside jump passes with the right foot (112) and 41% with the left (313), not a big enough gap to claim a difference.</figcaption></figure>
+</div></section>
+<section class="band"><div class="inner"><div class="col">
+<span class="secno">08 When it is cut out</span>
+<h2>A lost jump is not the end. Gather to win it back, scatter to get out</h2>
+<p>Jump passes often fail. Full-backs completed 46% of their inside jumps, and 40% when they were under pressure. So we put players where the ball will land before it gets there. The 10, already on his way to support, is first to the second ball. The 6, the full-back and the winger close the other directions.</p>
+</div>
+<figure class="fig"><div data-scenes="net" data-still></div></figure>
+<div class="col" style="margin-top:56px"><h3 style="font-size:1.4rem;margin-bottom:12px">Win it back and the job is done</h3>
+<p>Counter-pressing the ball where it was cut out is progress too. We have stopped their attack, and their high press is already behind the ball. We have also won it higher than where we were building from. The ball took a detour, but the result is the same: we are past the press.</p></div>
+<div class="stats"><div><div class="v">32%</div><p>of failed jump passes were won back within 7 seconds (3,621)</p></div><div><div class="v">90%</div><p>of those regains were further forward than where the pass began</p></div><div><div class="v">+15m</div><p>gained from the start of the pass to the regain (median)</p></div></div>
+<p class="so2">About one failed jump in three came straight back, and nearly always further forward.</p>
+<div class="col" style="margin-top:56px"><h3 style="font-size:1.4rem;margin-bottom:12px">What comes after the regain matters more</h3>
+<p>Because we gathered, we have more players around the ball. A few short passes can use that numerical edge in a tight space to escape the pressure.</p>
+<p>The edge does not last, because they have squeezed in as well. So the moment we win it, <strong>we have to make the narrowed pitch big again.</strong> Someone runs in behind; someone pulls wide and drags his marker with him. That gives the man on the ball space to drive into or a lane in behind. If everyone comes to receive, we lock ourselves in again.</p></div>
+<figure class="fig"><div data-scenes="cpgood,cpbad"></div></figure>
+<div class="bars"><div class="bt">Kept the ball for 5 seconds after the regain: how often the team then reached the final third</div><div class="br"><span class="bl">Moved more than 15 m away</span><span class="bw"><i class="v" style="width:44%"></i></span><b>44%</b></div><div class="br"><span class="bl">Stayed within 15 m</span><span class="bw"><i class="k" style="width:36%"></i></span><b>36%</b></div><p class="so">Teams that left the tight area got forward a little more often.</p><p class="note">Ball position 5 seconds after the regain, 344 and 323 cases, outcome within 15 seconds. Loss rates were similar, 23% and 27%. Quick losses are left out, because the ball had no time to travel.</p></div>
+<div class="opp"><div class="h"><span>What they choose</span><span></span><span>The opposite we play</span></div><div><span class="a">They win it and look to break</span><svg viewBox="0 0 34 12" aria-hidden="true"><path d="M0 6H28M23 1l6 5-6 5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="r">The nearest man goes at once, and we gather</span></div><div><span class="a">They squeeze in to win it back</span><svg viewBox="0 0 34 12" aria-hidden="true"><path d="M0 6H28M23 1l6 5-6 5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="r">We scatter and stretch the pitch</span></div></div>
+<p class="so2">Gathering and scattering are both the opposite of what they choose.</p>
+</div></section>
+<section class="band raised"><div class="inner"><div class="col">
+<span class="secno">09 Cases</span>
+<h2>The actors change. The sequence stays</h2>
+<p>This piece began with Barcelona v Celta Vigo on 5 December 2026. From his own half, left-back João Cancelo played nine forward passes of jump-pass length and completed six. One of them became Anthony Gordon's goal on 57 minutes: a ball that had gone back to the goalkeeper was in the net five passes later.</p>
+</div>
+<figure class="fig"><div data-scenes="celta" data-still></div>
+<div class="legend"><span><i class="p"></i>Assist</span><span><i class="p" style="border-top-color:var(--char)"></i>Complete</span><span><i class="p" style="border-top:3px dashed var(--opp)"></i>Incomplete</span></div>
+<figcaption>Cancelo's passes from his own half that travelled at least 18 m and gained at least 12 m. Crosses excluded. Data: Sofascore coordinates.</figcaption></figure>
+<p class="so2">Four of the nine went to almost the same place: inside left, in Celta's half.</p>
+<div class="stats"><div><div class="v">6 / 9</div><p>Cancelo's jump-length passes completed</p></div><div><div class="v">1st</div><p>of 25 Barcelona matches for jumps from the left touchline to the inside (9 by the team; next most, 5)</p></div><div><div class="v">44m</div><p>length of Cancelo's pass for the 57th-minute goal</p></div></div>
+<figure class="fig"><div data-scenes="c57,city"></div><figcaption>For Celta, the pass order and the positions of the players on the ball are real coordinates. The striker, the opponents and the whole Manchester City scene are reconstructed.</figcaption></figure>
+<div class="tbl"><table><thead><tr><th>Role</th><th>Model</th><th>v Manchester City (8 Dec 2026)</th><th>v Newcastle, last season (18 Mar 2026)</th></tr></thead><tbody><tr><td>Plays the jump</td><td>Left-back</td><td>Gerard Martín, left-back</td><td>Gerard Martín, centre-back</td></tr><tr><td>Drops</td><td>Striker</td><td>Gordon, winger</td><td>Robert Lewandowski, then at Barcelona (the pass went to Raphinha)</td></tr><tr><td>Dragged out</td><td>Centre-back</td><td>Marc Guéhi</td><td>Dan Burn</td></tr><tr><td>Runs forward</td><td>The 10</td><td>Dani Olmo</td><td>Fermín López (scored, 51')</td></tr></tbody></table></div>
+<p class="note col" style="margin-top:14px">Celta did not press high all match. Spanish reports describe a back five that closed the inside. This piece looks only at the moments when a high press was on.</p>
+</div></section>
+<section class="band"><div class="inner"><div class="col">
+<span class="secno">10 On the pitch</span>
+<h2>What each player agrees to</h2>
+<p>Three things matter most: the striker's diagonal movement, the timing and speed of the 10's support, and an agreement everyone knows. Each player has one thing to watch: what the opponent chooses.</p>
+</div>
+<ul class="roles">
+<li><b>Goalkeeper, centre-backs</b><span>Move the ball wide and draw them in.</span><span class="q">Are they marking us man for man?</span></li>
+<li><b>Full-back</b><span>See the striker before the first touch. Do not fall for the short lane.</span><span class="q">Has the drop started?</span></li>
+<li><b>Striker</b><span>Wait in the middle, then drop diagonally. Lay it off and run again.</span><span class="q">Is the centre-back on my back or not?</span></li>
+<li><b>The 10</b><span>Leave when the pass leaves. Do not stop to receive.</span><span class="q">Am I arriving at a speed that lets me face forward?</span></li>
+<li><b>Wingers, the 8</b><span>Run into the space the centre-back left, or wait wide on the far side.</span><span class="q">Is the space in front or on the far side?</span></li>
+<li><b>Everyone</b><span>Gather when it is cut out. Scatter when we win it back.</span><span class="q">Is this a moment to squeeze or to stretch?</span></li>
+</ul>
+</div></section>
+<section class="band raised"><div class="inner"><div class="col">
+<span class="secno">11 Connection</span>
+<h2>How it differs from chained post-play</h2>
+<p>The principle is shared: a player with his back to goal lays it off first time, and a player facing forward receives. In chained post-play, the centre-back picks one of two pivots so that the holding midfielder can face forward. The jump pass starts on the touchline, and its target is the space the centre-back leaves.</p>
+</div>
+<div class="tbl fit"><table><thead><tr><th></th><th>Chained post-play</th><th class="hl">Jump pass</th></tr></thead><tbody><tr><td>Starts from</td><td>Centre-back</td><td class="hl">Full-back on the touchline</td></tr><tr><td>Back to goal</td><td>One of two pivots</td><td class="hl">The striker who drops</td></tr><tr><td>Facing forward</td><td>The holding midfielder</td><td class="hl">The 10 running on</td></tr><tr><td>Aims for</td><td>The effect of a turn without turning</td><td class="hl">Behind the centre-back who was dragged out</td></tr></tbody></table></div>
+</div></section>
+<section class="band signal"><div class="inner"><div class="col">
+<span class="secno">In short</span>
+<h2>Move the man, and you are out of the man-to-man press</h2>
+<p>Man-marking follows people, not space. So instead of surviving on short passes, we move people and skip a line.</p>
+</div>
+<ol class="sum">
+<li><b>Escape</b><span>Take the ball wide and draw them in. Skip the 6's line, find the front line, and lay it off to the 10 on the run. Two passes leave the pressers behind the ball.</span></li>
+<li><b>Force the choice</b><span>The striker drops and the centre-back has to choose. If he follows, we go behind him. If he stays, we go at him. If they squeeze, we go wide.</span></li>
+<li><b>Keep it going</b><span>If it is cut out, we gather and win it back. Once we have it, we scatter. The ball is already past their first wave.</span></li>
+</ol>
+<div class="col"><p>Who does it can differ from team to team. <strong>When to move, and what to read before choosing, must be the same for the whole team.</strong></p>
+</div></div></section>
+
+<section class="band"><div class="inner"><div class="col src">
+<h3 style="color:var(--ink)">Data and definitions</h3>
+<ul>
+<li>Match coordinates: <a href="https://www.sofascore.com/football/team/barcelona/2817">Sofascore</a>, Barcelona's 25 competitive matches of 2026/27. Single source, my own count.</li>
+<li>Regains in 08: one of our players plays the ball again within 7 seconds of a failed inside jump. Counting only cases where the opponent had played it first, the figure is 28%.</li>
+<li>Rates in 01, 04, 07 and 08: my own count from <a href="https://github.com/statsbomb/open-data">StatsBomb Open Data</a>, 1,899 men's matches (Europe's top five leagues 2015/16, Leverkusen 2023/24, and 6 international tournaments including World Cups and Euros). The sample is not limited to man-to-man pressing.</li>
+<li>Jump pass, as counted: played by a full-back from a wide area within 42 m of his own goal to the inside, gaining at least 12 m and travelling 18–45 m. Crosses and set pieces excluded.</li>
+<li>First place in 09: passes of the same length from the left wide lane into an inside lane. It ranked first under all four definitions I tried, and joint first under one more with wider lanes.</li>
+<li>Manchester City: <a href="https://thetacticsb0ard.substack.com/p/how-barcelona-picked-apart-manchester">The Tactics Board</a>. Newcastle: <a href="https://jmftbl.substack.com/p/barcelona-unravel-newcastles-man">JMftbl</a>.</li>
+<li>Celta's defending: <a href="https://es-us.noticias.yahoo.com/deportes/4-1-barcelona-vence-celta-220350593.html">Yahoo Noticias</a>.</li>
+</ul></div></div></section><script>
+const US={'1':[9,34],'5':[20,22],'4':[20,46],'3':[29,5],'2':[29,63],'6':[31,35],'8':[42,48],'10':[43,38],'9':[64,34],'11':[66,7],'7':[68,61]};
+const OP={o9:[24,25],o10:[24,42],o7:[36,9],o6:[34,36],o8:[45,46],o5:[45.5,41.5],o2:[70,6.5],o4:[67,33],o3:[72,61.5],oB:[71,40],oGK:[99,34]};
+const ALL={...US,...OP};
+const TG={'3':["Full-back",-1,1],'9':["Striker",-1,1],'10':["The 10",1,-1]};
+const base=(o)=>Object.assign({P:ALL,ball:{at:'5',passes:[]},crop:[0,100]},o);
+
+const SCENES={};
+SCENES.full=base({tab:"Full sequence",alt:"The full jump-pass sequence",T:13,hi:['3','9','10'],tags:TG,
+ moves:[['o7',.8,2.4,32.6,3.4],['o9',.8,2.6,25,18],['o6',1,2.6,34,30],['6',1,2.6,31,29],
+  ['9',3.2,5.4,53,20,1],['o4',3.4,5.6,56,21.5,1],
+  ['10',5.0,7.2,51,30,1],['o5',5.6,7.6,47,33],
+  ['10',7.6,9.2,58,29],['o5',7.8,9.4,52,33],['oB',7.4,9.2,80,35],
+  ['11',7.4,10.6,81,21,1],['o2',7.8,10.8,79,15],['9',8,10.5,62,24],['o4',8,10.5,63,26],
+  ['8',7.4,10.6,64,44,1],['o8',7.8,10.8,62,46],['7',7.6,10.6,79,62],['o3',7.8,10.8,79,56],['11',10.6,12.4,90,27],['o2',10.8,12.4,86,22]],
+ ball:{at:'5',passes:[{t:[.6,1.6],to:'3'},{t:[5.0,6.2],to:'9',q:.1,c:'jump'},{t:[6.5,7.3],to:'10'},{t:[9.4,10.6],to:'11'}]},
+ marks:[{k:'line',a:'3',b:'6',c:'dash-g',h:'g',t:[1.9,3.2]},
+  {k:'text',p:[43,23],pp:[38,30],s:"Marker behind him",t:[1.9,3.2],c:'mut'},
+  {k:'zone',r:[60,17,20,20],t:[5.8,10.8]},{k:'text',p:[70,15],pp:[82,27],s:"The gap",c:'v',t:[5.8,7.6]},
+  {k:'text',p:[39,20],pp:[44,20],s:"Jump",c:'v big',t:[5.3,7.4]},{k:'cone',id:'10',t:[7.1,9.9]}],
+ cap:[[0,"<b>Move it wide.</b> The press follows the ball across."],[1.9,"<b>The short lane is shut.</b> Give it to the 6 and his marker is waiting behind him."],[3.2,"<b>The striker drops diagonally</b> from the centre to the left half-space. The centre-back follows."],[5.0,"<b>The jump pass.</b> As it leaves the foot, the 10 starts his run."],[6.5,"<b>Back to goal, lay it off.</b> The 10 receives at full speed, facing forward. The attack starts here."],[7.6,"<b>Attack the gap.</b> The winger runs into the space the centre-back left."]]});
+
+SCENES.trap=base({cropY:[0,54],tab:"Short pass",alt:"The buck-passing pass",T:6.5,crop:[0,100],tags:{'3':["Full-back",-1,1],'6':["The 6",1,1]},hi:['3','6'],
+ moves:[['o7',.4,1.7,32.6,3.4],['6',.6,2.6,31,24,1],['o6',.8,2.9,33.6,25.4,1],['o9',2.2,3.7,27.4,25.2,1],['o6',3.6,4.3,30.5,26.6],['o6',4.6,6.3,19,31,1],['6',4.6,6.3,23.5,28],['o9',4.6,6.3,18,24],['5',4.6,6.3,14,26]],
+ ball:{at:'3',passes:[{t:[2.2,3.1],to:'6'},{t:[3.9,4.4],to:'o6'}]},
+ marks:[{k:'circ',p:[30.5,25],r:7.5,t:[3.1,5]},{k:'cone',id:'6',dir:162,w:26,len:18,t:[2.9,4.4]},{k:'text',p:[45,17.5],pp:[42,27],s:"Trapped,\nback to goal",c:'v',t:[3.1,5]},{k:'line',a:'o6',b:[8,34],c:'dash-g',h:'g',t:[4.8]}],
+ cap:[[0,"From the touchline, a short pass to the nearby 6."],[2.2,"The 6 receives facing his own goal. His marker is already behind him, and another man closes in from the front."],[3.9,"<b>The press was handed on, not beaten.</b> And now the ball is lost in the centre, right in front of our goal."]]});
+SCENES.jump=base({cropY:[0,54],tab:"Jump pass",alt:"Jump pass",T:8.4,tags:{'3':["Full-back",-1,1],'9':["Striker",-1,1],'10':["The 10",1,1]},hi:['3','9','10'],
+ moves:[['o7',.5,1.8,32.6,3.4],['o6',.5,2,34,29],['6',.5,2,31,28],['9',1,2.9,53,20,1],['o4',1.2,3.1,56,21.5,1],['10',2.5,4.6,51,30,1],['o5',3.2,5,46,35],['10',5.2,7.6,55.5,29.5],['o5',5.3,7.7,50,34],['11',5.0,7.8,73,14,1],['o2',5.2,7.9,75.5,12],['oB',5.2,7.8,76,38]],
+ ball:{at:'3',passes:[{t:[2.5,3.6],to:'9',q:.1,c:'jump'},{t:[3.9,4.7],to:'10'}]},
+ marks:[{k:'zone',r:[60,17,20,20],t:[3.2,5.2]},{k:'text',p:[70,15],pp:[82,27],s:"The gap",c:'v',t:[3.2,5.2]},
+  {k:'cone',id:'10',w:26,len:40,t:[4.7]},{k:'text',p:[80,30.5],pp:[82,30],s:"Clear view",c:'big',t:[5.4]}],
+ cap:[[0,"Same position, same press."],[2.5,"Skip the 6's line and find the striker. The ball goes straight forward."],[3.9,"<b>Two passes leave six pressers behind the ball.</b>"],[5.0,"<b>The pitch opens up for the 10.</b> He is already running and facing forward, with four defenders and the goalkeeper left."]]});
+
+SCENES.three=base({alt:"Short pass, jump pass and long ball compared",crop:[0,100],P:{...ALL,'9':[53,20],o4:[56,21.5],o7:[32.8,3.2],o6:[34,29],'6':[31,28],},ball:null,hi:['3','9'],
+ marks:[{k:'line',a:[29,5],b:[31,26],c:'dash-g',h:'g'},{k:'line',a:[29,5],b:[51.2,19],c:'solid-v',q:.16},{k:'line',a:[29,5],b:[90,21],c:'solid-k',h:'k',q:-.12},
+ {k:'text',p:[24.5,16],s:"Short pass",c:'mut'},{k:'text',p:[43,21],s:"Jump",c:'v big'},{k:'text',p:[80,8.5],pp:[80,25],s:"Long ball",c:'big'}]});
+
+SCENES.shape=base({alt:"Starting shape",lanes:1,crop:[0,85],P:{...ALL,oGK:[99,34],'5':[18,17],'4':[18,51],'1':[12,34],o9:[23,21],o10:[23,45],'3':[31,4.5],'2':[31,63.5],o7:[37,8],'6':[31,34],o6:[35,35]},ball:null,hi:['1','6','3','2'],
+ marks:[{k:'line',a:[18,34],b:[18,20],c:'dash-k',h:'k'},{k:'line',a:[18,34],b:[18,48],c:'dash-k',h:'k'},{k:'line',a:[5,34],b:[10,34],c:'dash-k',h:'k'},{k:'line',a:[31,7.5],b:[31,60.5],c:'thin',noarrow:1},
+ {k:'text',p:[11,14],s:"Wide",c:''},{k:'text',p:[11,56],s:"Wide",c:''},{k:'text',p:[12,40],pp:[11,44],s:"One step up",c:''},{k:'text',p:[31,29.6],pp:[35,27],s:"One step ahead",c:''},{k:'text',p:[31,11],pp:[26.5,10],s:"Level with the 6",c:''},{k:'text',p:[31,58.5],pp:[27,57],s:"Level with the 6",c:''}]});
+
+SCENES.follow=base({tab:"He follows",alt:"If the centre-back follows",T:7,tags:{'9':["Striker",-1,1],o4:["Centre-back",1,-1]},hi:['9','10','11'],
+ P:{...ALL,o7:[32.6,3.4],o6:[34,29],'6':[31,28]},
+ moves:[['9',.4,2.4,53,20,1],['o4',.6,2.6,56,21.5,1],['10',2.2,4.2,51,30,1],['o5',3,4.8,46,34],['11',4,6.6,82,22,1],['o2',4.4,6.8,77,17],['oB',3.8,5.2,78,36]],
+ ball:{at:'3',passes:[{t:[2.2,3.2],to:'9',q:.1,c:'jump'},{t:[3.5,4.3],to:'10'},{t:[5.2,6.6],to:'11'}]},
+ marks:[{k:'zone',r:[60,17,22,20],t:[2]},{k:'text',p:[71,14.8],pp:[84,27],s:"The space he left",c:'v',t:[2,5]},{k:'cone',id:'10',t:[4.3]}],
+ cap:[[0,"The centre-back sticks to his back and follows all the way."],[2.2,"One touch, and the centre-back is stranded far in front of his line."],[4.6,"<b>The space he left becomes the target.</b> It opens just when the defender seems to have won."]]});
+const ST={...ALL,o7:[32.6,3.4],o6:[34,29],'6':[31,28]};
+SCENES.stay=base({tab:"He stays",alt:"If the centre-back stays",T:9,tags:{'9':["Striker",-1,1],o4:["Centre-back",1,-1]},hi:['9','10','11','7'],P:ST,
+ moves:[['9',.4,2.4,53,20,1],['o4',.8,2.6,66,28],['10',2.2,4.2,51,31,1],['o5',2.8,4.6,46,34.5]],
+ ball:{at:'3',passes:[{t:[2.2,3.2],to:'9',q:.1,c:'jump'}]},
+ marks:[{k:'circ',p:[53,20],r:7.5,t:[1.6,4]},{k:'text',p:[53,10.5],pp:[62,16],s:"He receives alone",c:'v',t:[1.6,4]},
+  {k:'line',a:[55.3,20.4],b:[64,22.5],c:'solid-v',t:[4.4]},{k:'text',p:[63.5,17.4],pp:[61,13],s:"1 Drive",c:'v',t:[4.4]},
+  {k:'line',a:[52.6,22.5],b:[51.3,28.6],c:'solid-k',h:'k',t:[5.2]},{k:'line',a:[54.5,22.2],b:[79,33],c:'dash-k',h:'k',q:-.22,t:[5.2]},{k:'text',p:[60.5,38.5],pp:[57,43],s:"2 Give and go",t:[5.2]},
+  {k:'line',a:[68.3,7.6],b:[84,17],c:'dash-k',h:'k',q:-.1,t:[6]},{k:'line',a:[70.3,60.4],b:[84,50],c:'dash-k',h:'k',q:.1,t:[6]},{k:'text',p:[83,10.5],pp:[88,13],s:"3 Winger runs",t:[6]},{k:'text',p:[86,57.5],pp:[88,54],s:"3 Winger runs",t:[6]}],
+ cap:[[0,"The centre-back holds the line and does not follow."],[2.2,"The striker receives unmarked and turns at once."],[4.4,"<b>Now he faces forward and picks.</b> Drive, give it to the 10 and go, or use the wingers' runs."]]});
+
+const OP2={...ST,'9':[53,20],o4:[66,28],'10':[51,31],o5:[46,34.5]};delete OP2.o9;delete OP2.o10;
+const TM={cropY:[0,46],crop:[22,82],T:6.4,P:(({'1':a,'2':b,'4':c,oGK:d,o10:e,...r})=>r)({...ST,'5':[24,24],o9:[27,27]}),hi:['3','9','10'],tags:{'3':["Full-back",1,1],'9':["Striker",-1,1],'10':["The 10",1,1]}};
+delete TM.P['7'];delete TM.P.o3;delete TM.P['8'];delete TM.P.o8;TM.P['9']=[58,27];TM.P.o4=[60.5,28];
+SCENES.early=base({...TM,alt:"Leaving with the pass",moves:[['9',.2,1.6,53,20],['o4',.3,1.8,55.6,21.8],['10',1.6,3.9,52,30.5,1],['o5',2.2,4.4,47.5,36],['10',4.3,6.2,57,30],['o5',4.4,6.3,51,35]],
+ ball:{at:'3',passes:[{t:[1.6,3.0],to:'9',q:.1,c:'jump'},{t:[3.2,3.9],to:'10'}]},
+ marks:[{k:'ring',id:'10',t:[1.6,2.5]},{k:'text',p:[34,40.5],pp:[34,37],s:"Go now",c:'v big',t:[1.6,2.9]},{k:'cone',id:'10',w:26,len:26,t:[3.9]}],
+ cap:[[0,"The full-back still has the ball."],[1.6,"<b>The ball leaves. So does the 10.</b>"],[3.0,"When the striker lays it off, the 10 is already there."],[3.9,"<b>He receives on the run, facing forward.</b>"]]});
+SCENES.late=base({...TM,alt:"Leaving after the pass arrives",moves:[['9',.2,1.6,53,20],['o4',.3,1.8,55.6,21.8],['o6',1.6,3.8,50.3,23],['10',3.0,4.4,45.5,35,1],['o5',3.0,4.4,48.5,33],['o4',3.8,4.2,54.6,20.6],['o4',4.5,6.2,45,19],['9',4.6,6.2,50,18]],
+ ball:{at:'3',passes:[{t:[1.6,3.0],to:'9',q:.1,c:'jump'},{t:[4.0,4.4],to:'o4'}]},
+ marks:[{k:'text',p:[34,40.5],pp:[34,37],s:"Waiting",c:'mut big',t:[1.6,2.9]},{k:'text',p:[34,40.5],pp:[34,37],s:"Only now",c:'mut big',t:[3.0,4.2]},{k:'circ',p:[53,21],r:5.5,t:[3.4,4.8]}],
+ cap:[[0,"The full-back still has the ball."],[1.6,"The ball leaves. The 10 watches."],[3.0,"<b>He runs only once it arrives.</b> There is no one to give it to."],[4.0,"<b>The striker is trapped and loses it.</b>"]]});
+
+SCENES.drive=base({tab:"1 Drive",alt:"Turn and drive",T:6.5,crop:[25,105],P:OP2,hi:['9','11','7'],tags:{'9':["Striker",-1,1],o4:["Centre-back",1,-1]},
+ moves:[['9',.6,3.4,68,23.5,1],['o4',.6,2.2,71,28],['o4',2.6,3.9,71.5,25.5],['11',.8,3.6,73,8.5,1],['o2',.8,3.6,75,12],['oB',.8,3.4,75,37],['o3',.8,3.4,76,53],['7',.8,3.4,74.5,61,1],['11',4.1,5.8,86,13.5,1],['o2',4.4,6,82,14.5]],
+ ball:{at:'9',passes:[{t:[4.2,5.6],to:'11',q:-.05}]},
+ marks:[{k:'line',a:[55.5,20.6],b:[70,23.8],c:'solid-v',t:[0,1.4]},{k:'line',a:'9',b:[82,30],c:'solid-v',t:[3.0,4.3]},{k:'line',a:'9',b:[83,13],c:'dash-k',h:'k',t:[3.0,4.3]},{k:'text',p:[84,33],pp:[85,34],s:"He backs off:\nkeep going",c:'v',t:[3.0,4.3]},{k:'text',p:[88,9.5],pp:[87,14],s:"He steps out:\nslip it wide",t:[3.0,4.3]}],
+ cap:[[0,"<b>Drive into the open space.</b> The centre-back is forced to choose again."],[3,"If he backs off, keep going. If he steps out, the winger is free."]]});
+SCENES.onetwo=base({tab:"2 Give and go",alt:"Give to the 10 and run in behind",T:6.2,crop:[25,105],P:OP2,hi:['9','10'],tags:{'9':["Striker",-1,1],'10':["The 10",1,1],o4:["Centre-back",1,-1]},
+ moves:[['10',.3,1.5,53,30.5],['9',1.3,4.4,79,24,1],['o4',1.4,3.2,61,33,1],['10',1.7,2.9,56,30.5,1],['o5',.6,2.6,51,35],['oB',1.6,4.4,76,33],['o2',1.6,4.4,75,14],['9',4.4,5.8,89,28]],
+ ball:{at:'9',passes:[{t:[.5,1.3],to:'10'},{t:[2.9,4.3],to:'9',q:-.06}]},
+ marks:[{k:'line',a:[54.8,18.8],b:[80,23],c:'dash-k',h:'k',q:-.12,t:[0,2.2]},{k:'text',p:[68,13.5],pp:[82,24],s:"Give it, then go in behind",t:[0,2.6]},{k:'line',a:'10',b:[78,24.5],c:'solid-v',q:-.06,t:[2.0,3.4]}],
+ cap:[[0,"<b>Give it to the 10 and go.</b>"],[1.4,"If the centre-back is drawn out to the 10, the space behind him opens."],[2.9,"The 10, facing forward, plays the striker back in."]]});
+SCENES.wings=base({tab:"3 Winger runs",alt:"Runs from both wingers",T:6.2,crop:[25,105],P:OP2,hi:['9','11','7'],tags:{'9':["Striker",-1,1],'11':["Winger",-1,1],'7':["Winger",1,1]},
+ moves:[['9',.4,2.2,58,22.5,1],['o4',.4,2.2,67,27],['11',1.5,4.3,85,18,1],['7',1.5,4.3,85,49,1],['o2',1.9,4.6,79,14],['o3',1.9,4.6,79,53],['oB',1.6,4.2,74,38],['11',4.3,5.8,92,25]],
+ ball:{at:'9',passes:[{t:[2.3,4.2],to:'11',q:-.1,c:'jump'}]},
+ marks:[{k:'line',a:[67.5,8.2],b:[84,17],c:'dash-k',h:'k',t:[.4,2.6]},{k:'line',a:[70,60],b:[84,50],c:'dash-k',h:'k',t:[.4,2.6]},{k:'line',a:'9',b:[83,47],c:'dash-g',h:'g',t:[1.6]},{k:'text',p:[62,49],pp:[62,51],s:"Same on\nthe far side",c:'mut',t:[1.6]}],
+ cap:[[0,"<b>When the striker faces forward, both wingers go.</b>"],[2.3,"They run between full-back and centre-back. The striker picks the side with more room."]]});
+
+const NO=o=>{const p={...o};delete p.o9;delete p.o10;return p};
+const LAY={P:{...NO(ALL),'9':[53,20],o4:[56,21.5],'10':[51,30],o5:[46,34],o7:[32.8,3.2],o6:[34,29],'6':[31,28],'3':[29,5]},hi:['10','11','8','7'],crop:[25,105]};
+SCENES.third=base({...LAY,tab:"A Third-man run",alt:"Third-man run",T:6,
+ moves:[['10',.4,2.2,58,29,1],['o5',.6,2.4,52,33],['11',.4,3.6,82,21,1],['o2',.8,3.8,78,16],['8',.4,3.8,71,41,1],['o8',.8,4,66,47],['oB',.4,2.2,79,36],['11',3.6,5.4,91,27]],
+ ball:{at:'10',passes:[{t:[2.2,3.6],to:'11'}]},marks:[{k:'zone',r:[60,17,22,20],t:[0,3.8]},{k:'text',p:[71,14.8],pp:[84,27],s:"The space he left",c:'v',t:[0,1.6]}],
+ cap:[[0,"As the 10 drives on, the other centre-back must choose between the ball and the space."],[2.2,"<b>A player who has not touched the ball runs into the gap.</b> It can be the left winger or the 8."]]});
+SCENES.iso=base({...LAY,tab:"B Far-side isolation",alt:"Far-side isolation",T:6.4,tags:{'7':["Winger",1]},
+ moves:[['10',.4,2.2,58,31,1],['o5',.6,2.4,52,34],['11',.4,3.2,80,21,1],['o2',.8,3.4,77,17],['oB',.6,2.8,70,30],['8',.4,3,54,46],['o8',.8,3.2,56,48],['7',.4,2.6,75,64.5],['o3',.2,2.2,79,54],['7',4.0,6,88,58,1],['o3',4.2,6.1,85.5,54.5]],
+ ball:{at:'10',passes:[{t:[2.3,3.8],to:'7',q:.05}]},marks:[{k:'zone',r:[70,45,26,23],t:[2.2]},{k:'text',p:[83,43],pp:[98,54],s:"1v1",c:'v big',t:[3.4]}],
+ cap:[[0,"The defence shifts left and central."],[2.3,"The 10 finds the far winger."],[3.9,"<b>1v1 with no cover.</b> The route for a team with a strong dribbler out wide."]]});
+SCENES.behind=base({tab:"C Straight in behind",alt:"Winger in behind",T:6,crop:[25,105],P:{...NO(ALL),o7:[36,8],o6:[35,29],'6':[33,28],'3':[33,4],'11':[64,7],o2:[66,9]},tags:{'3':["Full-back",-1,1],'11':["Winger"],'9':["Striker",1]},hi:['3','9','11'],
+ moves:[['9',.3,2.3,53,20,1],['o4',.5,2.5,56,21.5,1],['11',1.6,4.2,84,10,1],['o2',2.1,4.5,79,12],['oB',2.2,4.6,79,27],['11',4.2,5.6,90,20]],
+ ball:{at:'3',passes:[{t:[2.3,4.1],to:'11',q:-.07,c:'jump'}]},marks:[{k:'zone',r:[70,3,22,22],t:[1.4]}],
+ cap:[[0,"It starts the same way. The striker drops and drags the centre-back out."],[2.3,"<b>This time we do not use the striker.</b> The winger runs behind a full-back who has lost his cover."]]});
+
+SCENES.foot=base({alt:"Flight of right-foot and left-foot passes",crop:[18,80],cropY:[0,40],P:{'3':[29,5],o7:[34,7],'9':[64,34],o4:[67,31.5],o6:[36,28],'6':[33,27]},ball:null,hi:['3','9'],tags:{'3':["Full-back",-1,1],'9':["Striker",1,-1]},
+ marks:[{k:'circ',p:[53,20],r:2.6},{k:'line',a:[62.5,32],b:[55,22.6],c:'dash-k',h:'k'},{k:'line',a:[29,5],b:[50.2,19.2],c:'solid-v',q:.24},{k:'line',a:[29,5],b:[54,31],c:'dash-g',h:'g',q:-.24},
+ {k:'text',p:[35,17],pp:[37,21],s:"Right foot",c:'v big'},{k:'text',p:[51,10],pp:[48.5,10],s:"Left foot",c:'mut big'},{k:'text',p:[60,19],pp:[61.5,17],s:"Meeting point",c:'v'},{k:'text',p:[65.5,26],pp:[57,34],s:"Diagonal\ndrop",c:''},{k:'text',p:[51,35],pp:[48,33],s:"Bends to\nthe centre",c:'mut'}]});
+
+SCENES.loss=base({alt:"Losing it wide and losing it in the centre",crop:[0,80],P:{'1':[9,34],'5':[20,20],'4':[20,46],'3':[29,5],'2':[29,63],'6':[31,35],'8':[42,48],'10':[45,33]},ball:null,hi:[],
+ marks:[{k:'zone',r:[24,0,26,13.84],c:'safe'},{k:'zone',r:[24,24.84,26,18.32]},{k:'x',p:[42,6]},{k:'x',p:[37,34]},
+ {k:'line',a:[35,34],b:[12.5,34],c:'solid-v'},{k:'line',a:[40.5,7],b:[23.5,15],c:'dash-g',h:'g'},
+ {k:'text',p:[62,4],pp:[59,1],pa:'start',s:"Lost out wide:\nthe line helps,\ntime to recover",c:'',an:'middle'},{k:'text',p:[64,32],pp:[59,42],s:"Lost in the centre:\nstraight to goal",c:'v'}]});
+
+SCENES.net=base({cropY:[0,52],alt:"Second-ball net",crop:[15,85],P:{...ALL,'9':[53,20],o4:[55.5,21.5],'10':[49,29],'6':[43,20],'3':[36,8],'11':[62,10],o2:[65,12],o7:[40,12],o6:[45,24],o5:[47,32],'5':[27,19],o9:[30,24]},ball:null,hi:['10','6','3','11'],
+ marks:[{k:'circ',p:[53,20],r:13},{k:'line',a:[43,20],b:[49,21],c:'dash-k',h:'k'},{k:'line',a:[49,29],b:[51.5,24],c:'dash-k',h:'k'},{k:'line',a:[62,10],b:[57,16],c:'dash-k',h:'k'},{k:'line',a:[36,8],b:[45,14],c:'dash-k',h:'k'},{k:'text',p:[53,37],pp:[68.5,24],s:"Four directions on the second ball",c:'v'}]});
+
+const CPP={'1':[10,34],'5':[30,20],'4':[26,43],'2':[42,60],'3':[38,8],'6':[43,23],'8':[44,42],'10':[48,30],'9':[52,18.5],'11':[62,9],'7':[68,60],o4:[55,21],o2:[65,13],o5:[48.5,35],o6:[46.5,26.5],o7:[42,13],o8:[47,45],oB:[71,38],o3:[72,57],o9:[33,25],o10:[31,42],oGK:[99,34]};
+const GATHER=[['9',.4,1.8,53,17.5,1],['10',.4,1.9,51.5,25,1],['11',.4,2.0,59.5,16.5,1],['6',.4,2.0,47.5,21,1],['3',.4,2.1,48,14,1],['o5',.6,2.2,51,30.5],['o6',.6,2.2,46.5,26.5],['o7',.8,2.2,46,17.5],['8',.4,2.2,49.5,37],['o8',.6,2.4,50.5,41]];
+SCENES.cpgood=base({tab:"Gather, then scatter",alt:"After the counter-press: scattering",T:10,crop:[22,105],P:CPP,hi:['3','6','9','10','11'],tags:{},
+ moves:[...GATHER,['10',2.0,2.6,53.5,22.5],['6',2.8,3.6,49.5,24.5],['10',3.2,4.6,55,29.5],
+  ['11',3.4,6.0,80,12,1],['o2',3.7,6.3,79,16],['3',3.4,5.6,59,4,1],['o7',3.7,5.8,56,8],['7',3.4,5.8,79,63,1],['o3',3.7,6.0,79,55],['9',3.6,5.8,69,24.5,1],['o4',3.9,6.0,68,28],['8',3.4,5.8,60,47,1],['o8',3.7,6.0,60,43.5],['oB',3.8,6.4,84,35],['o5',3.4,5.2,53,34],
+  ['10',4.8,7.2,65,33,1],['o5',5.2,7.4,58,35],['11',7.0,9.0,92,21,1],['o2',7.3,9.2,86,19]],
+ ball:{at:'o4',passes:[{t:[2.2,2.6],to:'10'},{t:[2.9,3.4],to:'6'},{t:[3.8,4.5],to:'10'},{t:[7.4,8.8],to:'11',q:-.06,c:'jump'}]},
+ marks:[{k:'text',p:[65,22],pp:[60,28],s:"Opponent wins it",c:'mut',t:[-1,1.8]},{k:'circ',p:[52.5,20.5],r:9.5,t:[1.4,3.6]},{k:'text',p:[52.5,8.2],pp:[65,20],s:"5 v 3",c:'v big',t:[1.9,3.6]},
+  {k:'cone',id:'10',w:26,len:30,t:[4.6,7.6]},{k:'text',p:[67,8],np:1,s:"Run in behind",t:[4.6,6.8]},{k:'text',p:[72,65.5],np:1,s:"Pull wide",t:[4.6,6.8]},{k:'text',p:[50.5,3.5],np:1,s:"Pull wide",t:[4.6,6.8]}],
+ cap:[[0,"The jump pass is cut out. But the ball is already up at the halfway line."],[.9,"<b>Gather.</b> The nearest man presses at once and the others close the lanes."],[2.6,"<b>Five against three in a tight space.</b> Two short passes and we are out."],[3.6,"<b>The moment we win it, we scatter.</b> Someone runs in behind, someone pulls wide. The opponents spread as they follow."],[6.4,"<b>The 10 now has space to drive into and a lane in behind.</b>"]]});
+SCENES.cpbad=base({tab:"Everyone comes to receive",alt:"After the counter-press: everyone stays close",T:7.4,crop:[22,105],P:CPP,hi:['3','6','9','10','11'],tags:{},
+ moves:[...GATHER,['10',2.0,2.6,53.5,22.5],['11',2.8,4.2,57.5,19.5,1],['3',2.8,4.2,50.5,17.5,1],['6',2.8,4.2,50,23.5,1],['8',2.8,4.4,52,29.5,1],['9',2.8,4.2,54,16.8],['o2',2.8,4.4,60.5,21.5],['o4',2.8,4.4,57,24.5],['o5',2.8,4.4,54.5,27],['o6',2.8,4.4,49.5,27.5],['o7',2.8,4.4,47,16.5],['oB',3,4.6,64,28],['o4',5.4,7,46,29]],
+ ball:{at:'o4',passes:[{t:[2.2,2.6],to:'10'},{t:[4.8,5.2],to:'o4'}]},
+ marks:[{k:'text',p:[65,22],pp:[60,28],s:"Opponent wins it",c:'mut',t:[-1,1.8]},{k:'circ',p:[52.5,20.5],r:9.5,t:[1.4]},{k:'text',p:[66,12],pp:[66,20],s:"Nowhere to pass",c:'v big',t:[4.0]}],
+ cap:[[0,"The same scene. The jump pass is cut out."],[.9,"Up to the regain, nothing is different."],[2.8,"But then everyone comes to receive, and the opponents follow them in."],[4.4,"<b>We lock ourselves in.</b> The ball we won is lost again."]]});
+
+
+const CAN=[[14,94,34,87,1],[24,93,42,77,1],[29,88,67,82,0],[10,90,48,53,1],[20,92,42,70,1],[32,91,67,75,1],[40,96,81,85,2],[41,87,67,64,0],[29,87,65,74,0]];
+const m2=(x,y)=>[x*1.05,(100-y)*.68];
+SCENES.celta={cropY:[0,50],alt:"Cancelo's nine jump-length passes",crop:[0,105],lanes:1,P:{},ball:null,marks:[]};
+CAN.forEach(c=>{const a=m2(c[0],c[1]),b=m2(c[2],c[3]);SCENES.celta.marks.push({k:'line',a,b,c:c[4]===2?'solid-v thick':c[4]===1?'solid-k':'dash-g',h:c[4]===2?'v':c[4]===1?'k':'g'});if(!c[4])SCENES.celta.marks.push({k:'x',p:b})});
+SCENES.celta.marks.push({k:'zone',r:[65,11,9,15],c:'core'},{k:'text',p:[69.5,30],pp:[80,30],s:"Four tries at the same spot,\none completed",c:''},{k:'text',p:[85,6.5],pp:[89.5,9],s:"57' Gordon goal",c:'v'});
+
+const G=(x,y)=>m2(x,y);
+
+SCENES.c57={tab:"v Celta, 57'",alt:"Real pass sequence for the 57th-minute goal v Celta Vigo",T:11,crop:[0,105],cropY:[0,56],
+ P:{'4':G(22.5,34.7),'1':G(13.4,50.5),'6':G(24.1,65),'5':G(35.5,88.1),'3':G(39.8,95.6),'11':[62,11],'9':[63,33],o2:[65.5,13],o4:[66,32],oB:[70,42],oGK:[100,34]},hi:['3','9','11'],tags:{'4':["Cubarsí",1],'1':["García",1],'6':["Rodri",1],'5':["Eric García",1],'3':["Cancelo",-1,-1],'11':["Gordon",1],'9':["Striker",1]},
+ moves:[['9',3.4,5.4,54,23,1],['o4',3.6,5.6,57,25,1],['11',5.0,7.9,...G(81.2,85.3),1],['o2',5.8,8.2,80,14],['oB',6,8.6,82,26],['11',8,9.7,...G(86.2,66),1],['o2',8.3,9.9,86.5,20]],
+ ball:{at:'4',passes:[{t:[.4,1.3],to:'1'},{t:[1.7,2.5],to:'6'},{t:[2.9,3.7],to:'5'},{t:[4.2,4.8],to:'3'},{t:[5.9,7.8],to:'11',c:'jump'},{t:[9.8,10.4],p:[105.6,36.8]}]},marks:[],
+ cap:[[0,"<b>Barcelona 4-1 Celta Vigo, 5 Dec 2026.</b> The goal began with a pass back to the goalkeeper."],[1.7,"Through goalkeeper Joan García, Rodri and Eric García, the ball moves wide."],[4.9,"<b>Cancelo's jump pass.</b> This is route C: about 44 m, straight to the winger."],[8,"Gordon cuts inside and finishes into the far corner."]]};
+SCENES.city={cropY:[0,52],tab:"v Man City, 10'",alt:"Reconstruction of Barcelona v Manchester City, 10:34",T:7,crop:[15,95],
+ P:{'3':[35,5],'11':[70,9],'10':[48,36],'9':[66,37],'6':[36,30],'5':[27,20],o7:[43,2.8],o6:[40,31],o5:[51,36],o4:[71,14],oB:[69,38],oGK:[99,34],o9:[31,23]},hi:['3','11','10'],tags:{'3':["Martín",-1,1],'11':["Gordon",-1,1],'10':["Olmo",1,-1],o4:["Guéhi",1,-1]},
+ moves:[['11',.4,2.3,53,10,1],['o4',.6,2.5,55.2,14,1],['o7',.4,2.2,38.6,2.8],['10',2.0,5.4,71,19,1],['o5',3.2,5.6,66,23]],
+ ball:{at:'3',passes:[{t:[2.3,3.2],to:'11',c:'jump'},{t:[3.8,5.3],to:'10',q:-.08}]},marks:[{k:'zone',r:[62,8,20,18],t:[2]}],
+ cap:[[0,"<b>Barcelona 2-1 Manchester City, 8 Dec 2026.</b> City pressed high, man for man."],[2.3,"This time it is Gordon, a winger, who drops. Guéhi follows him out."],[3.8,"<b>Olmo runs into the space.</b> Every actor has changed. The sequence has not."]]};
+(function(){
+const NS='http://www.w3.org/2000/svg';
+const E=(n,a,p,t)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;if(p)p.appendChild(e);return e};
+const ease=u=>u<=0?0:u>=1?1:u*u*(3-2*u);
+const CLK=window.__tpClock={t0:performance.now(),paused:false,at:0};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function posFn(sc){
+  const mv={};(sc.moves||[]).forEach(m=>{(mv[m[0]]=mv[m[0]]||[]).push(m)});
+  Object.values(mv).forEach(a=>a.sort((x,y)=>x[1]-y[1]));
+  return (id,t)=>{let p=sc.P[id].slice();for(const m of mv[id]||[]){if(t<=m[1])break;const u=ease((t-m[1])/(m[2]-m[1]));p=[p[0]+(m[3]-p[0])*u,p[1]+(m[4]-p[1])*u];if(t<m[2])break}return p}
+}
+function q(a,c,b,u){const v=1-u;return [v*v*a[0]+2*v*u*c[0]+u*u*b[0],v*v*a[1]+2*v*u*c[1]+u*u*b[1]]}
+function ctrl(a,b,k){const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,dx=b[0]-a[0],dy=b[1]-a[1];return [mx-dy*k,my+dx*k]}
+function mount(root,scenes,opt){
+  let cur=0,t=0,playing=false,last=0,raf=0,inview=false,userPaused=false,R=null,port=null;
+  root.classList.add('tp');
+  const multi=scenes.length>1;let tabs=null;
+  if(multi){tabs=document.createElement('div');tabs.className='tp-tabs';tabs.setAttribute('role','tablist');
+    scenes.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.textContent=s.tab;b.onclick=()=>{cur=i;userPaused=false;load();t=0;play()};tabs.appendChild(b)});root.appendChild(tabs)}
+  const stage=document.createElement('div');stage.className='tp-stage';root.appendChild(stage);
+  const cap=document.createElement('div');cap.className='tp-cap';
+  const bar=document.createElement('div');bar.className='tp-bar';
+  const isStatic=()=>!scenes[cur].T;
+  const bPlay=document.createElement('button');bPlay.type='button';
+  const steps=document.createElement('div');steps.className='tp-steps';
+  const prog=document.createElement('div');prog.className='tp-prog';const pi=document.createElement('i');prog.appendChild(pi);
+  prog.onclick=e=>{const r=prog.getBoundingClientRect();t=(e.clientX-r.left)/r.width*scenes[cur].T;draw()};
+  bar.append(bPlay,steps,prog);
+  if(!opt.still&&!opt.sync){root.appendChild(bar)} root.appendChild(cap);
+  bPlay.onclick=()=>{if(playing){pause();userPaused=true}else{userPaused=false;if(t>=scenes[cur].T)t=0;play()}};
+  const isP=()=>root.clientWidth<600&&!(opt.sync&&innerWidth>760);
+  function M(p){return port?[p[1]*10,(105-p[0])*10]:[p[0]*10,p[1]*10]}
+  function load(){
+    const sc=scenes[cur];port=isP();
+    if(tabs)[...tabs.children].forEach((b,i)=>b.setAttribute('aria-selected',i===cur));
+    stage.innerHTML='';steps.innerHTML='';
+    const c=sc.crop||[0,105],cy=sc.cropY||[0,68],pad=14;
+    const vb=port?[cy[0]*10-pad,(105-c[1])*10-pad,(cy[1]-cy[0])*10+2*pad,(c[1]-c[0])*10+2*pad]:[c[0]*10-pad,cy[0]*10-pad,(c[1]-c[0])*10+2*pad,(cy[1]-cy[0])*10+2*pad];
+    const svg=E('svg',{viewBox:vb.join(' '),role:'img','aria-label':sc.alt||sc.tab||'Tactical diagram'},stage);
+    svg.classList.toggle('port',port);
+    const defs=E('defs',{},svg);
+    const id='m'+Math.random().toString(36).slice(2,7);
+    [['v','var(--void)'],['k','var(--char)'],['g','var(--opp)']].forEach(([k,f])=>{const m=E('marker',{id:id+k,viewBox:'0 0 10 10',refX:8,refY:5,markerWidth:port?6:5.5,markerHeight:port?6:5.5,orient:'auto-start-reverse'},defs);E('path',{d:'M0,0L10,5L0,10z',style:'fill:'+f},m)});
+    const rect=(x,y,w,h,cls,par)=>{const a=M([x,y]),b=M([x+w,y+h]);return E('rect',{x:Math.min(a[0],b[0]),y:Math.min(a[1],b[1]),width:Math.abs(a[0]-b[0]),height:Math.abs(a[1]-b[1]),class:cls},par)};
+    const line=(x1,y1,x2,y2,cls,par)=>{const a=M([x1,y1]),b=M([x2,y2]);return E('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],class:cls},par)};
+    const gp=E('g',{},svg);
+    rect(0,0,105,68,'ln',gp);line(52.5,0,52.5,68,'ln',gp);const cc=M([52.5,34]);E('circle',{cx:cc[0],cy:cc[1],r:91.5,class:'ln'},gp);
+    rect(0,13.84,16.5,40.32,'ln',gp);rect(0,24.84,5.5,18.32,'ln',gp);rect(88.5,13.84,16.5,40.32,'ln',gp);rect(99.5,24.84,5.5,18.32,'ln',gp);
+    rect(-1.2,30.34,1.2,7.32,'ln',gp);rect(105,30.34,1.2,7.32,'ln',gp);
+    if(sc.lanes)[13.84,24.84,43.16,54.16].forEach(y=>line(0,y,105,y,'lane',gp));
+    if(sc.thirds)[35,70].forEach(x=>line(x,0,x,68,'lane',gp));
+    const gz=E('g',{},svg),gl=E('g',{},svg),go=E('g',{},svg),gpl=E('g',{},svg),gb=E('g',{},svg),gtag=E('g',{},svg),gt=E('g',{},svg);
+    const pos=posFn(sc);const marks=[];
+    const pt=(p,tt)=>Array.isArray(p)?p:pos(p,tt);
+    (sc.marks||[]).forEach(m=>{if(port&&m.np)return;const g=E('g',{},m.k==='text'?gt:(m.k==='zone'||m.k==='circ'||m.k==='cone')?gz:gl);let upd=null;
+      if(m.k==='zone'){rect(m.r[0],m.r[1],m.r[2],m.r[3],m.c||'void',g)}
+      if(m.k==='circ'){const a=M(m.p);E('circle',{cx:a[0],cy:a[1],r:m.r*10,class:m.c||'void'},g)}
+      if(m.k==='line'){const pth=E('path',{class:'mk '+(m.c||'dash-v'),'marker-end':m.noarrow?'':'url(#'+id+(m.h||'v')+')'},g);upd=tt=>{const a=pt(m.a,tt),b=pt(m.b,tt),c=ctrl(a,b,m.q||0),A=M(a),B=M(b),C=M(c);pth.setAttribute('d',`M${A}Q${C} ${B}`)}}
+      if(m.k==='cone'){const w=(m.w||24)*Math.PI/180,D=(m.dir||0)*Math.PI/180,len=m.len||34;
+        const rs=[1,.72,.46].map(()=>E('path',{class:'cone'},g)),ed=[-1,1].map(()=>E('path',{class:'blink'},g));
+        upd=tt=>{const c=pos(m.id,tt),at=(r,a)=>M([c[0]+r*Math.cos(a),c[1]+r*Math.sin(a)]);
+          rs.forEach((p,i)=>{const r=len*[1,.72,.46][i];let s='M'+M(c);for(let k=0;k<=10;k++)s+='L'+at(r,D-w+2*w*k/10);p.setAttribute('d',s+'Z')});
+          ed.forEach((p,i)=>{const a=D+(i?w:-w);p.setAttribute('d','M'+at(2.3,a)+'L'+at(7,a))})}}
+      if(m.k==='x'){const a=M(m.p);E('path',{d:`M${a[0]-11},${a[1]-11}l22,22M${a[0]+11},${a[1]-11}l-22,22`,class:'xx'},g)}
+      if(m.k==='ring'){const c=E('circle',{r:27,class:'ring'},g);upd=tt=>{const a=M(pos(m.id,tt));c.setAttribute('cx',a[0]);c.setAttribute('cy',a[1])}}
+      if(m.k==='text'){const a=M(m.p),pp=port&&m.pp?M(m.pp):a;const lines=String(m.s).split('\n');const tx=E('text',{x:pp[0],y:pp[1],class:'tt '+(m.c||''),'text-anchor':(port&&m.pa)||m.an||'middle'},g);lines.forEach((l,i)=>E('tspan',{x:pp[0],dy:i?'1.25em':0},tx,l))}
+      marks.push({m,g,upd})});
+    const trails=(sc.moves||[]).filter(m=>m[5]).map(m=>{const pth=E('path',{class:'trail '+(m[0][0]==='o'?'to':'tu')},gl);return {m,pth}});
+    const passes=(sc.ball?.passes||[]).map(p=>{const pth=E('path',{class:'pass '+(p.c||'')},gl);return {p,pth}});
+    const pl={},tl={};Object.keys(sc.P).forEach(k=>{const o=k[0]==='o',g=E('g',{},o?go:gpl);const r=port?19:17;
+      E('circle',{r,class:o?'opp':'us'+(sc.hi&&sc.hi.includes(k)?' hi':'')},g);if(!o)E('text',{class:'us-t'},g,k);else if(k==='oGK')E('text',{class:'op-t'},g,'GK');
+      const tg=sc.tags&&sc.tags[k];if(tg)tl[k]=E('g',{},gtag),E('text',{class:'tag-t','text-anchor':'middle',y:((port&&tg[2])||tg[1]||-1)>0?(port?46:40):(port?-28:-25)},tl[k],tg[0]);pl[k]=g});
+    const ball=sc.ball?E('circle',{r:port?9.5:8.5,class:'ball'},gb):null;
+    R={sc,pos,marks,trails,passes,pl,tl,ball,pt};
+    if(!opt.still&&sc.T){bar.style.display='';(sc.cap||[]).forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.textContent=i+1;b.setAttribute('aria-label','Step '+(i+1));b.onclick=()=>{t=c[0]+.001;userPaused=false;play()};steps.appendChild(b)})}else bar.style.display='none';
+    draw();
+  }
+  function draw(){
+    const {sc,pos,marks,trails,passes,pl,tl,ball}=R;const tt=sc.T?Math.min(t,sc.T):0;
+    for(const k in pl){const a=M(pos(k,tt));pl[k].setAttribute('transform',`translate(${a[0]},${a[1]})`);if(tl[k])tl[k].setAttribute('transform',`translate(${a[0]},${a[1]})`)}
+    trails.forEach(({m,pth})=>{if(tt<=m[1]){pth.setAttribute('d','');return}const a=M(pos(m[0],m[1])),b=M(pos(m[0],Math.min(tt,m[2])));pth.setAttribute('d',`M${a}L${b}`);pth.style.opacity=tt>m[2]+1.2?.22:1});
+    marks.forEach(({m,g,upd})=>{const a=m.t?m.t[0]:-1,b=m.t?(m.t[1]??1e9):1e9;const o=Math.max(0,Math.min(1,(tt-a)/.35,(b-tt)/.35));g.style.opacity=sc.T&&m.t?o:1;if(upd)upd(tt)});
+    if(ball){let hold=sc.ball.at,bp=null;passes.forEach(o=>o.pth.setAttribute('d',''));for(const {p,pth} of passes){if(tt<=p.t[0]){pth.setAttribute('d','');continue}
+        const a=Array.isArray(hold)?hold:pos(hold,p.t[0]),b=p.p||pos(p.to,p.t[1]),c=ctrl(a,b,p.q||0),u=Math.min(1,(tt-p.t[0])/(p.t[1]-p.t[0])),e=u*(1.25-.25*u);
+        const m1=[a[0]+(c[0]-a[0])*e,a[1]+(c[1]-a[1])*e],end=q(a,c,b,e);pth.setAttribute('d',`M${M(a)}Q${M(m1)} ${M(end)}`);pth.style.opacity=u<1?1:.55;
+        if(u<1){bp=end;hold=p.to||p.p;break}hold=p.to||p.p}
+      if(!bp)bp=Array.isArray(hold)?hold:(h=>[h[0]+1.5,h[1]+1.3])(pos(hold,tt));
+      const s=M(bp);ball.setAttribute('cx',s[0]);ball.setAttribute('cy',s[1])}
+    const cs=sc.cap||[];let ci=0;cs.forEach((c,i)=>{if(tt>=c[0])ci=i});
+    if(cs.length){const h=(sc.T&&cs.length>1?`<span class="n">${ci+1}/${cs.length}</span>`:'')+cs[ci][1];if(cap.innerHTML!==h)cap.innerHTML=h;cap.style.display=''}else cap.style.display='none';
+    [...steps.children].forEach((b,i)=>b.setAttribute('aria-current',i===ci));
+    if(sc.T)pi.style.width=(tt/sc.T*100)+'%';
+    bPlay.textContent=playing?'Pause':'Play';
+  }
+  function tick(ts){if(!playing)return;if(opt.sync){const T=scenes[cur].T;t=CLK.paused?t:((ts-CLK.t0)/1000)%(T+2);draw();raf=requestAnimationFrame(tick);return}const dt=Math.min(.05,(ts-last)/1000);last=ts;t+=dt*(opt.speed||1);const T=scenes[cur].T;if(t>T+2)t=0;draw();raf=requestAnimationFrame(tick)}
+  function play(){if(isStatic()||playing){draw();return}playing=true;last=performance.now();raf=requestAnimationFrame(tick);draw()}
+  function pause(){playing=false;cancelAnimationFrame(raf);draw()}
+  load();if(reduce&&!isStatic()){t=scenes[cur].T;userPaused=true;draw()}
+  new IntersectionObserver(es=>{inview=es[0].isIntersecting;if(inview){if(!userPaused)play()}else if(playing)pause()},{threshold:.35}).observe(stage);
+  addEventListener('resize',()=>{if(isP()!==port)load()});
+  root._tp={seek:(i,x)=>{cur=i;userPaused=true;playing=false;load();t=x;draw()},n:scenes.length,T:i=>scenes[i].T};
+}
+document.querySelectorAll('[data-scenes]').forEach(el=>mount(el,el.dataset.scenes.split(',').map(k=>SCENES[k]),{still:el.hasAttribute('data-still'),sync:el.hasAttribute('data-sync'),speed:1}));
+document.querySelectorAll('[data-syncbtn]').forEach(b=>{b.onclick=()=>{const n=performance.now();if(CLK.paused){CLK.t0+=n-CLK.at;CLK.paused=false;b.textContent='Pause'}else{CLK.paused=true;CLK.at=n;b.textContent='Play'}};if(reduce)b.style.display='none'});
+})();
+</script></body></html>

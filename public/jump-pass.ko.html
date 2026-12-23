@@ -1,0 +1,556 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>점프 패스: 맨마킹 압박을 벗어나는 방법 | Jin</title><meta name="description" content="맨마킹 전방 압박을 벗어나는 방법, 점프 패스. 센터백에게 선택을 강요하고 그 반대를 한다."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"><style>:root{color-scheme:light;--stage:#fff;--stage-2:#f5f7f6;--ink:#14181a;--ink-2:rgba(20,24,26,.76);--ink-3:rgba(20,24,26,.6);--ink-4:rgba(20,24,26,.40);--edge:rgba(20,24,26,.09);--edge-2:rgba(20,24,26,.16);--char:#171512;--void:#d2462b;--void-t:#b93a21;--void-soft:rgba(210,70,43,.13);--opp:#5f6f7e;--pitch:#f2f5f3;--pitch-line:rgba(20,24,26,.20);
+--f-display:"Space Grotesk","Noto Sans KR",-apple-system,sans-serif;--f-body:"Inter","Noto Sans KR",-apple-system,"Apple SD Gothic Neo",sans-serif;--f-mono:"JetBrains Mono","Noto Sans KR",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+body{background:var(--stage);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.78;margin:0;word-break:keep-all;overflow-wrap:break-word}
+.band{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.band.raised{background:var(--stage-2)}.band.signal{background:var(--char);color:#fff}
+.inner{max-width:1080px;margin:0 auto;padding-block:72px}
+.col{max-width:680px}
+h1,h2,h3{font-family:var(--f-display);font-weight:600;letter-spacing:-.022em;line-height:1.24;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.3rem,6.2vw,4.1rem);font-weight:700}
+h2{font-size:clamp(1.55rem,3.4vw,2.15rem);margin-bottom:18px}
+h3{font-size:1.15rem;margin:0 0 6px}
+p{margin:0 0 14px;color:var(--ink-2)}p strong,td strong,li strong{color:var(--ink);font-weight:600}
+.kicker,.secno,.back,.meta,.k{font-family:var(--f-mono)}
+.kicker{font-size:.76rem;color:var(--ink-3);margin-bottom:18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.draft{font-size:.72rem;color:var(--void-t);border:1px solid var(--void);border-radius:3px;padding:1px 7px}
+.back{font-size:.76rem;color:var(--ink-3);text-decoration:none;display:inline-block;margin-bottom:28px}.back:hover{color:var(--ink)}
+.en{font-family:var(--f-mono);color:var(--ink-3);margin-top:12px;font-size:.96rem}
+.thesis{font-family:var(--f-display);font-size:clamp(1.15rem,2.5vw,1.5rem);font-weight:500;color:var(--ink);line-height:1.55;margin:26px 0 0;max-width:760px}
+.meta{font-size:.8rem;color:var(--ink-3);margin-top:18px}
+.secno{font-size:.8rem;color:var(--ink-3);display:block;margin-bottom:8px}
+.signal p{color:rgba(255,255,255,.84)}.signal strong{color:#fff}.signal .secno{color:rgba(255,255,255,.66)}
+.note{font-size:.86rem;color:var(--ink-3)}
+.fig{margin:34px 0 0}
+.fig>figcaption{font-size:.88rem;color:var(--ink-3);margin-top:10px;max-width:680px}
+figure{margin:34px 0 0}
+/* player */
+.tp{background:var(--stage);border:1px solid var(--edge-2);border-radius:6px;overflow:hidden}
+.tp-tabs{display:flex;border-bottom:1px solid var(--edge-2)}
+.tp-tabs button{flex:1 1 0;font:500 .86rem var(--f-body);background:transparent;border:0;border-right:1px solid var(--edge);padding:12px 8px;color:var(--ink-3);cursor:pointer;min-height:44px}
+.tp-tabs button:last-child{border-right:0}
+.tp-tabs button[aria-selected=true]{color:var(--ink);background:var(--stage-2);box-shadow:inset 0 -2px 0 var(--char);font-weight:600}
+.tp-stage{background:var(--pitch);padding:8px}.tp-stage svg{width:100%;height:auto;display:block}
+.tp-bar{display:flex;align-items:center;gap:12px;padding:8px 14px;border-top:1px solid var(--edge-2)}
+.tp-bar button{font:500 .8rem var(--f-body);border:1px solid var(--edge-2);background:var(--stage);border-radius:4px;cursor:pointer;color:var(--ink);min-height:36px;padding:0 12px}
+.tp-bar button:hover{border-color:var(--ink-3)}
+.tp-steps{display:flex;gap:4px}.tp-steps button{padding:0;width:32px;font-family:var(--f-mono)}
+.tp-steps button[aria-current=true]{background:var(--char);color:#fff;border-color:var(--char)}
+.tp-prog{flex:1;height:20px;position:relative;cursor:pointer;min-width:30px}
+.tp-prog::before{content:"";position:absolute;left:0;right:0;top:9px;height:3px;background:var(--edge-2);border-radius:2px}
+.tp-prog i{position:absolute;left:0;top:9px;height:3px;background:var(--char);border-radius:2px}
+.tp-cap{padding:14px 18px 16px;font-size:.98rem;line-height:1.6;color:var(--ink-2);min-height:5em;border-top:1px solid var(--edge)}
+.tp-cap b{color:var(--ink)}.tp-cap .n{font-family:var(--f-mono);font-size:.76rem;color:var(--ink-3);margin-right:10px}
+[data-still] .tp-cap{min-height:0}
+/* svg */
+svg .ln{fill:none;stroke:var(--pitch-line);stroke-width:1.6}svg .lane{stroke:var(--pitch-line);stroke-width:1.4;stroke-dasharray:3 6}
+svg .us{fill:var(--char)}svg .us.hi{stroke:var(--void);stroke-width:4}
+svg .us-t{fill:#fff;font:600 16px var(--f-mono);text-anchor:middle;dominant-baseline:central}
+svg .opp{fill:#fff;stroke:var(--opp);stroke-width:3.4}svg .op-t{fill:var(--opp);font:600 12px var(--f-mono);text-anchor:middle;dominant-baseline:central}
+svg .ball{fill:#fff;stroke:var(--ink);stroke-width:3}
+svg rect.void,svg circle.void{fill:var(--void-soft);stroke:var(--void);stroke-width:2;stroke-dasharray:7 6}
+svg rect.safe{fill:rgba(20,24,26,.07);stroke:var(--ink-4);stroke-width:2;stroke-dasharray:7 6}
+svg rect.core{fill:none;stroke:var(--char);stroke-width:2;stroke-dasharray:4 5}
+svg .mk{fill:none;stroke-width:3.4}svg .dash-v{stroke:var(--void);stroke-dasharray:9 7}svg .dash-g{stroke:var(--opp);stroke-dasharray:9 7}svg .dash-k{stroke:var(--char);stroke-dasharray:9 7}
+svg .solid-v{stroke:var(--void);stroke-width:4.5}svg .solid-k{stroke:var(--char);stroke-width:3.6}svg .thick{stroke-width:6}svg .thin{stroke:var(--ink-4);stroke-width:1.6;stroke-dasharray:3 5}
+svg .xx{fill:none;stroke:var(--opp);stroke-width:5;stroke-linecap:round}
+svg .trail{fill:none;stroke-width:3;stroke-dasharray:3 8;stroke-linecap:round}svg .tu{stroke:var(--char)}svg .to{stroke:var(--opp)}
+svg .pass{fill:none;stroke:var(--char);stroke-width:3.4}svg .pass.jump{stroke:var(--void);stroke-width:5.5}
+svg .tt,svg .tag-t{font:600 19px var(--f-body);fill:var(--ink);paint-order:stroke;stroke:var(--pitch);stroke-width:6;stroke-linejoin:round}
+svg .tt.v{fill:var(--void-t)}svg .tt.mut{fill:var(--opp)}svg .tt.big{font-size:23px;font-weight:700}
+svg .tag-t{font-size:17px}
+svg.port .tt{font-size:25px}svg.port .tt.big{font-size:30px}svg.port .tag-t{font-size:23px}svg.port .us-t{font-size:18px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:.84rem;color:var(--ink-3);margin-top:12px}.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--char)}.legend i.o{background:#fff;border:2.5px solid var(--opp)}.legend i.p{height:0;width:22px;border-radius:0;background:none;border-top:4px solid var(--void)}.legend i.r{height:0;width:22px;border-radius:0;background:none;border-top:3px dotted var(--char)}
+/* tables */
+.tbl{overflow-x:auto;margin:30px 0 0}table{border-collapse:collapse;width:100%;font-size:.93rem;min-width:600px;line-height:1.6}
+th,td{text-align:left;vertical-align:top;padding:12px 14px 12px 0;border-bottom:1px solid var(--edge-2);color:var(--ink-2)}
+th{font-weight:600;font-size:.84rem;color:var(--ink);border-bottom:1px solid var(--ink)}td:first-child{color:var(--ink);font-weight:600;white-space:nowrap}
+td.hl,th.hl{background:var(--void-soft);padding-left:14px}
+/* gantt */
+.gantt{margin-top:32px;border-top:1px solid var(--ink)}
+.gr{display:grid;grid-template-columns:104px repeat(5,minmax(0,1fr));align-items:stretch;border-bottom:1px solid var(--edge-2)}
+.gr>div{padding:10px 4px;min-width:0}.gr .who{font-weight:600;font-size:.92rem;align-self:center}
+.gr.head>div{font-size:.84rem;color:var(--ink-3);text-align:center}.gr.head>.jp{color:var(--void-t);font-weight:700}
+.gb{border-radius:4px;font-size:.84rem;line-height:1.35;padding:9px 8px!important;margin:8px 2px;text-align:center;background:var(--char);color:#fff;align-self:center}
+.gb.v{background:var(--void-t)}.gb.g{background:#dfe4e2;color:var(--ink)}
+@media(max-width:640px){.gr{grid-template-columns:62px repeat(5,minmax(0,1fr))}.gr .who{font-size:.8rem}.gb{font-size:.74rem;padding:7px 3px!important;margin:6px 1px}.gr.head>div{font-size:.72rem}.gr>div{padding:8px 1px}}
+/* roles */
+.roles{list-style:none;padding:0;margin:30px 0 0;border-top:1px solid var(--ink)}
+.roles li{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1fr);gap:8px 24px;padding:16px 0;border-bottom:1px solid var(--edge-2);font-size:.95rem;line-height:1.6;color:var(--ink-2)}
+.roles b{color:var(--ink)}.roles .q{color:var(--ink)}
+@media(max-width:700px){.roles li{grid-template-columns:1fr}}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}@media(max-width:860px){.two{grid-template-columns:1fr;gap:20px}.inner{padding-block:52px}}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:28px;border-top:1px solid var(--ink)}
+.stats div{padding-top:14px}.stats .v{font-family:var(--f-display);font-size:clamp(1.5rem,4vw,2.1rem);font-weight:700;line-height:1.2}.stats p{font-size:.88rem;margin:4px 0 0;line-height:1.55}
+@media(max-width:560px){.stats{gap:14px}.stats p{font-size:.8rem}}
+.src{font-size:.86rem;color:var(--ink-3)}.src li{color:var(--ink-3);margin-bottom:6px}.src a{color:var(--ink-2)}
+:focus-visible{outline:2px solid var(--char);outline-offset:2px}
+
+td.hl+td,th.hl+th{padding-left:14px}
+.tbl.fit table{min-width:0}@media(max-width:560px){.tbl.fit td:first-child{white-space:normal}.tbl.fit table{font-size:.86rem}.tbl.fit th,.tbl.fit td{padding-right:8px}}
+.bars{margin-top:32px;max-width:760px;border-top:1px solid var(--ink);padding-top:14px}.bt{font-weight:600;font-size:.98rem;margin-bottom:12px;line-height:1.5}
+.br{display:grid;grid-template-columns:150px minmax(0,1fr) 48px;gap:12px;align-items:center;margin-bottom:8px;font-size:.94rem}.bw{height:22px;background:var(--edge);display:block}.bw i{display:block;height:100%}.bw .k{background:var(--char)}.bw .v{background:var(--void)}.br b{font-family:var(--f-display);font-size:1.1rem}
+.bars .note{margin:10px 0 0}@media(max-width:560px){.br{grid-template-columns:112px minmax(0,1fr) 44px;gap:8px;font-size:.86rem}}
+
+svg .cone{fill:var(--char);opacity:.085}svg .blink{fill:none;stroke:var(--char);stroke-width:5;stroke-linecap:round}
+.bars .so{font-weight:600;color:var(--ink);margin:12px 0 0;font-size:1.02rem;line-height:1.55}.so2{font-weight:600;color:var(--ink);margin-top:14px;max-width:680px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:32px}@media(max-width:760px){.pair{grid-template-columns:1fr}}
+.pair h4{font-family:var(--f-display);font-size:1.1rem;margin:0 0 10px;font-weight:600}.pair .bad h4{color:var(--ink-3)}.pair .tp-cap{min-height:5.4em}
+.syncbtn{font:500 .84rem var(--f-body);border:1px solid var(--edge-2);background:var(--stage);border-radius:4px;cursor:pointer;color:var(--ink);min-height:40px;padding:0 16px;margin-top:12px}
+.opp{margin-top:30px;border-top:1px solid var(--ink)}
+.opp>div{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--edge-2);line-height:1.5}
+.opp .h{font-size:.86rem;color:var(--ink-3);padding:9px 0}.opp .a{color:var(--ink-2)}.opp .r{color:var(--void-t);font-weight:600}.opp svg{width:34px;height:12px;display:block}
+.signal .thx{font-family:var(--f-display);font-size:1.15rem;color:#fff}
+
+.sum{list-style:none;counter-reset:s;padding:0;margin:28px 0 30px;border-top:1px solid rgba(255,255,255,.4)}
+.sum li{display:grid;grid-template-columns:170px minmax(0,1fr);gap:6px 24px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.84);margin:0}
+.sum b{font-family:var(--f-display);font-size:1.2rem;color:#fff;font-weight:600}.sum span{max-width:640px}@media(max-width:640px){.sum li{grid-template-columns:1fr}}
+</style></head><body><section class="band"><div class="inner">
+<a class="back" href="/ko/kpi-lab/methods" target="_top">← 새로운 방법론</a>
+<div class="kicker">전방 압박을 이기는 방법</div>
+<h1>점프 패스</h1>
+<div class="en">The Jump Pass: playing over a man-to-man press</div>
+<p class="thesis">맨마킹 압박은 가까운 패스 길을 모두 막는다. 그래서 가까운 줄을 건너뛰어 스트라이커에게 준다. 압박을 벗어나는 동시에 상대 센터백에게 선택을 강요하고, 우리는 그 선택의 반대를 한다.</p>
+<figure class="fig"><div data-scenes="full"></div>
+<div class="legend"><span><i></i>우리 팀(역할 번호)</span><span><i class="o"></i>상대</span><span><i class="p"></i>점프 패스</span><span><i class="r"></i>공 없는 움직임</span></div></figure>
+<p class="meta">움직임 도식은 원리를 설명하는 개념도다. 실제 경기 좌표는 09에서만 쓴다.</p>
+</div></section>
+
+<section class="band raised"><div class="inner"><div class="col">
+<span class="secno">01 문제</span>
+<h2>가까운 패스는 압박을 풀지 못하고 넘긴다</h2>
+<p>상대가 우리 진영 끝까지 올라와 한 명씩 맡는다. 측면의 풀백에게 공이 가면 가장 가까운 6번이 보인다. 하지만 6번은 상대 골문을 등지고 있고, 등 뒤에는 이미 마크맨이 있다.</p>
+<p>이 상황의 짧은 패스를 <strong>책임전가 패스</strong>라고 부른다. 압박은 그대로인데 공을 잃을 사람만 바뀐다. 게다가 공은 앞으로 가지 못하고 가장 위험한 중앙으로 들어간다.</p>
+</div>
+<figure class="fig"><div data-scenes="trap,jump"></div><figcaption>같은 자리, 같은 압박에서 시작한 두 선택. 탭을 눌러 비교한다.</figcaption></figure>
+<p class="col" style="margin-top:28px">조건은 <strong>받는 선수까지 압박을 받을 때</strong>다. 공개 데이터 1,899경기에서 풀백이 가까운 안쪽 동료에게 준 공을 7초 안에 잃은 비율은, 받는 선수가 압박을 받으면 15%, 아니면 8%였다. 6번이 비어 있다면 짧은 패스가 맞다.</p>
+</div></section>
+
+<section class="band"><div class="inner"><div class="col">
+<span class="secno">02 정의</span>
+<h2>한 줄을 건너뛰되, 롱볼보다 짧게</h2>
+<p><strong>점프 패스</strong>는 가까운 줄을 건너뛰고 그다음 줄에 주는 패스다. 6번이 있는 줄을 건너뛰어 맨 앞줄로 곧게 보낸다. 발밑에 정확히 닿아야 하므로 롱볼보다 짧고 낮다.</p>
+<p>맨 앞줄에는 스트라이커와 윙어가 함께 있다. 높이가 같으니 윙어에게 바로 주는 것도 점프 패스다. 이 글은 스트라이커에게 주는 경우를 기본으로 설명한다.</p>
+</div>
+<figure class="fig"><div data-scenes="three" data-still></div></figure>
+<div class="tbl"><table><thead><tr><th></th><th>짧은 패스</th><th class="hl">점프 패스</th><th>롱볼</th></tr></thead><tbody>
+<tr><td>받는 선수</td><td>가까운 6번</td><td class="hl">한 줄 건너 스트라이커나 윙어</td><td>최전방 또는 뒷공간</td></tr>
+<tr><td>지나치는 압박</td><td>거의 없다</td><td class="hl">앞쪽과 중간의 압박 인원</td><td>대부분</td></tr>
+<tr><td>받은 뒤</td><td>등진 채 갇힌다</td><td class="hl">앞을 보는 동료에게 내준다</td><td>공중볼과 세컨볼 싸움</td></tr>
+<tr><td>필요한 것</td><td>개인의 탈압박</td><td class="hl">약속된 움직임과 타이밍</td><td>높이와 속도</td></tr>
+</tbody></table></div>
+<p class="note" style="margin-top:14px">수비수가 압박하러 튀어나오는 것도 흔히 점프라고 부른다. 이 글의 점프는 패스를 가리킨다.</p>
+</div></section>
+
+<section class="band raised"><div class="inner"><div class="col">
+<span class="secno">03 대형</span>
+<h2>넓게 벌려 상대가 뛸 거리를 늘린다</h2>
+<p>골키퍼가 조금 올라와 빌드업에 참여하고, 센터백 둘은 넓게 선다. 6번은 센터백보다 한 칸 위에 있다. 양 풀백은 6번과 비슷한 높이에서 터치라인까지 벌린다.</p>
+<p>상대가 우리를 한 명씩 맡으면, 우리가 벌린 만큼 상대도 벌어진다. 점프 패스가 지나갈 길은 이때 생긴다.</p>
+</div>
+<figure class="fig"><div data-scenes="shape" data-still></div></figure>
+</div></section>
+
+<section class="band"><div class="inner"><div class="col">
+<span class="secno">04 핵심</span>
+<h2>센터백이 고르게 하고, 우리는 반대를 한다</h2>
+<p>스트라이커는 중앙에 서 있다가 왼쪽 하프스페이스로 대각선으로 내려온다. 그 순간 센터백은 골라야 한다. 따라갈 것인가, 남을 것인가.</p>
+<p>우리는 미리 답을 정해 두지 않는다. 센터백의 답을 보고 그 반대를 한다. 그래서 <strong>따라와도, 남아도 손해다.</strong></p>
+</div>
+<figure class="fig"><div data-scenes="follow,stay"></div></figure>
+<div class="opp"><div class="h"><span>상대의 선택</span><span></span><span>우리가 하는 반대</span></div><div><span class="a">끝까지 따라 나온다</span><svg viewBox="0 0 34 12" aria-hidden="true"><path d="M0 6H28M23 1l6 5-6 5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="r">내주고, 비운 등 뒤로 뛴다</span></div><div><span class="a">라인에 남는다</span><svg viewBox="0 0 34 12" aria-hidden="true"><path d="M0 6H28M23 1l6 5-6 5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="r">돌아서서 몰고 간다</span></div><div><span class="a">물러선다</span><svg viewBox="0 0 34 12" aria-hidden="true"><path d="M0 6H28M23 1l6 5-6 5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="r">더 전진한다</span></div><div><span class="a">10번을 막으러 나온다</span><svg viewBox="0 0 34 12" aria-hidden="true"><path d="M0 6H28M23 1l6 5-6 5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="r">나온 자리로 스트라이커가 뛴다</span></div><div><span class="a">모두 공 쪽으로 좁힌다</span><svg viewBox="0 0 34 12" aria-hidden="true"><path d="M0 6H28M23 1l6 5-6 5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="r">반대편으로 넓힌다</span></div></div>
+<div class="col" style="margin-top:40px"><h3 style="font-size:1.4rem;margin-bottom:12px">반복은 센터백의 답을 굳힌다</h3>
+<p>같은 움직임이 되풀이되면 센터백은 한쪽 답으로 기운다. 따라오기로 굳으면 등 뒤를 치고, 남기로 굳으면 돌아선다. 바꾸는 신호는 횟수가 아니라 <strong>센터백의 반응</strong>이다.</p>
+<p>이것이 내가 말하는 변수와 변이다. 자기 자리를 떠난 스트라이커는 스스로 변수가 되고(변이), 내주기·돌아서기·다시 뛰기라는 여러 답을 쥔다(변수). 굳은 기대가 깨진 센터백은 잠깐 멈춘다. 그 짧은 버퍼링이 우리가 쓰는 시간이다.</p></div>
+
+<div class="bars"><div class="bt">따라왔을 때: 압박 속에 받은 공격수가 7초 안에 공을 잃은 비율</div><div class="br"><span class="bl">뒤로 내줬다</span><span class="bw"><i class="k" style="width:21%"></i></span><b>21%</b></div><div class="br"><span class="bl">앞으로 바로 찼다</span><span class="bw"><i class="v" style="width:38%"></i></span><b>38%</b></div><p class="so">등 뒤에 수비가 붙었다면, 내준 쪽이 공을 더 잘 지켰다.</p><p class="note">풀백의 점프 패스를 받은 공격수. 264회, 314회.</p></div><div class="col" style="margin-top:56px"><h3 style="font-size:1.4rem;margin-bottom:12px">혼자 받았을 때의 세 가지 선택</h3>
+<p>센터백이 남으면 스트라이커가 앞을 볼 수 있다. 이때는 등지고 내줄 필요가 없다. 직접 몰고 가거나, 10번에게 내주고 뒷공간으로 뛰거나, 양쪽 윙어의 침투를 쓴다.</p></div>
+<figure class="fig"><div data-scenes="drive,onetwo,wings"></div></figure>
+<div class="tbl fit"><table><thead><tr><th>선택</th><th>신호</th><th>노리는 곳</th></tr></thead><tbody>
+<tr><td>1 드리블</td><td>센터백이 물러난다</td><td>수비 라인 앞의 빈 공간</td></tr>
+<tr><td>2 내주고 침투</td><td>센터백이 10번을 보러 나온다</td><td>나온 센터백의 등 뒤</td></tr>
+<tr><td>3 윙어 침투</td><td>수비 라인이 그대로 서 있다</td><td>풀백과 센터백 사이</td></tr>
+</tbody></table></div>
+<div class="bars"><div class="bt">남았을 때: 압박 없이 받은 공격수의 팀이 15초 안에 공격 지역에 들어간 비율</div><div class="br"><span class="bl">직접 몰고 갔다</span><span class="bw"><i class="v" style="width:60%"></i></span><b>60%</b></div><div class="br"><span class="bl">뒤로 내줬다</span><span class="bw"><i class="k" style="width:39%"></i></span><b>39%</b></div><p class="so">혼자 받았다면, 몰고 간 쪽이 더 자주 앞까지 갔다.</p><p class="note">208회, 338회. 모두 관련성이며 원인을 증명하지는 않는다. 앞이 비어 있어서 몰고 갔을 수도 있다.</p></div>
+</div></section>
+
+<section class="band raised"><div class="inner"><div class="col">
+<span class="secno">05 타이밍</span>
+<h2>10번은 공이 발을 떠날 때 출발한다</h2>
+<p>같은 패스, 같은 움직임이다. 다른 것은 10번이 출발하는 순간 하나뿐이다.</p>
+</div>
+<div class="pair">
+<div><h4>공이 떠날 때 출발한다</h4><div data-scenes="early" data-sync></div></div>
+<div class="bad"><h4>공이 도착한 뒤 출발한다</h4><div data-scenes="late" data-sync></div></div>
+</div>
+<button type="button" class="syncbtn" data-syncbtn>멈춤</button>
+<p class="so2">공이 날아가는 1~2초가 10번의 시간이다. 그 시간을 쓰면 앞을 보고 받고, 흘려보내면 스트라이커가 갇힌다.</p>
+<div class="col"><p style="margin-top:14px">제3자의 신호는 그다음이다. 스트라이커가 공을 내주는 순간, 센터백이 비운 자리로 뛴다.</p></div>
+</div></section>
+
+<section class="band"><div class="inner"><div class="col">
+<span class="secno">06 마무리</span>
+<h2>빈자리를 치는 세 갈래</h2>
+<p>공을 앞으로 가져온 뒤의 길은 하나가 아니다. 센터백이 비운 자리로 뛰거나, 수비가 몰린 반대편을 쓰거나, 스트라이커를 거치지 않고 윙어에게 바로 넣는다.</p>
+</div>
+<figure class="fig"><div data-scenes="third,iso,behind"></div></figure>
+<div class="tbl fit"><table><thead><tr><th>갈래</th><th>누가</th><th>언제 고르나</th></tr></thead><tbody>
+<tr><td>A 제3자 침투</td><td>왼쪽 윙어, 8번, 다시 뛰는 스트라이커</td><td>센터백이 끝까지 따라 나왔을 때</td></tr>
+<tr><td>B 반대편 고립</td><td>1대1이 강한 오른쪽 윙어</td><td>수비가 공 쪽으로 크게 몰렸을 때</td></tr>
+<tr><td>C 바로 뒷공간</td><td>터치라인에서 출발하는 왼쪽 윙어</td><td>센터백은 끌려 나왔고 풀백의 뒤가 비었을 때</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band raised"><div class="inner"><div class="col">
+<span class="secno">07 출발점</span>
+<h2>왜 중앙이 아니라 측면에서 시작하나</h2>
+<p>실패했을 때의 대가가 다르다. 중앙에서 잃으면 상대가 곧바로 골문을 본다. 측면에서는 터치라인이 상대의 길을 줄인다. 터치라인 쪽에서 잃은 공의 약 35%는 스로인으로 다시 시작돼 정렬할 시간도 생긴다.</p>
+</div>
+<figure class="fig"><div data-scenes="loss" data-still></div></figure>
+<div class="bars"><div class="bt">자기 골문 35m 안에서 공을 잃고 15초 안에 슛을 내준 비율</div><div class="br"><span class="bl">중앙에서 잃었을 때</span><span class="bw"><i class="v" style="width:20%"></i></span><b>20%</b></div><div class="br"><span class="bl">측면에서 잃었을 때</span><span class="bw"><i class="k" style="width:8%"></i></span><b>8%</b></div><p class="so">같은 실수라도 중앙이 2.5배 위험했다. 그래서 측면에서 시작한다.</p><p class="note">경기장 폭을 셋으로 나눈 기준. 12개 대회 모두에서 중앙이 더 높았다.</p></div>
+<div class="col" style="margin-top:56px"><h3 style="font-size:1.4rem;margin-bottom:12px">왼쪽의 오른발은 궤적을 맞추는 선택이다</h3>
+<p>오른발 안쪽으로 찬 공은 안에서 바깥으로 휘며, 왼쪽으로 내려오는 스트라이커의 움직임과 만난다. 왼발 안쪽으로 차면 공이 중앙으로 휘어 스트라이커에게서 멀어진다. 그만큼 더 정확해야 한다.</p></div>
+<figure class="fig"><div data-scenes="foot" data-still></div><figcaption>발 안쪽으로 감아 찰 때의 궤적이다. 오른쪽 측면에서는 왼발이 같은 역할을 한다. 궤적을 근거로 한 설계 논리다. 압박받는 왼쪽 풀백의 안쪽 점프 성공률은 오른발 45%(112회), 왼발 41%(313회)로, 차이가 있다고 말할 만큼 크지 않았다.</figcaption></figure>
+</div></section>
+
+<section class="band"><div class="inner"><div class="col">
+<span class="secno">08 끊겼을 때</span>
+<h2>끊겨도 끝이 아니다. 모여서 되찾고, 흩어져서 나온다</h2>
+<p>점프 패스는 자주 끊긴다. 풀백이 안쪽으로 넣은 점프의 성공률은 46%였고, 풀백이 압박을 받으면 40%였다. 그래서 공이 떨어지는 곳에 미리 사람을 둔다. 도우러 가던 10번이 세컨볼의 첫 번째 사람이고, 6번, 풀백, 윙어가 나머지 방향을 막는다.</p>
+</div>
+<figure class="fig"><div data-scenes="net" data-still></div></figure>
+<div class="col" style="margin-top:56px"><h3 style="font-size:1.4rem;margin-bottom:12px">다시 빼앗으면 목적은 이룬 것이다</h3>
+<p>끊긴 자리에서 바로 되찾는 카운터 프레싱도 전진이다. 상대의 공격을 막았고, 상대의 전방 압박은 이미 공 뒤에 남았다. 그리고 되찾은 자리는 빌드업을 하던 곳보다 높다. 공은 돌아서 왔지만 압박을 넘었다는 결과는 같다.</p></div>
+<div class="stats"><div><div class="v">32%</div><p>끊긴 점프 패스를 7초 안에 되찾은 비율 (3,621회)</p></div><div><div class="v">90%</div><p>되찾은 자리가 패스를 시작한 곳보다 앞이었던 비율</p></div><div><div class="v">+15m</div><p>시작한 곳에서 되찾은 자리까지 전진한 거리 (중앙값)</p></div></div>
+<p class="so2">끊긴 점프 셋 중 하나는 금방 돌아왔고, 돌아온 공은 대부분 더 앞에 있었다.</p>
+<div class="col" style="margin-top:56px"><h3 style="font-size:1.4rem;margin-bottom:12px">되찾은 다음이 더 중요하다</h3>
+<p>모여 있었기 때문에 빼앗은 자리에는 우리 선수가 더 많다. 좁은 공간의 수적 우위를 쓰면 짧은 패스 몇 번으로 상대 압박을 벗어날 수 있다.</p>
+<p>그 우위는 오래가지 않는다. 상대도 좁혀 들어와 있다. 그래서 되찾은 순간 <strong>좁아진 경기장을 우리가 다시 넓혀야 한다.</strong> 누군가는 뒷공간으로 침투하고, 누군가는 옆으로 벌리며 상대를 끌고 간다. 그래야 공을 가진 선수에게 몰고 갈 공간이나 뒷공간 패스 길이 생긴다. 모두가 받으러 오면 스스로 좁은 공간에 다시 갇힌다.</p></div>
+<figure class="fig"><div data-scenes="cpgood,cpbad"></div></figure>
+<div class="bars"><div class="bt">되찾고 5초 동안 공을 지킨 뒤, 공격 지역까지 들어간 비율</div><div class="br"><span class="bl">15m 넘게 벗어났다</span><span class="bw"><i class="v" style="width:44%"></i></span><b>44%</b></div><div class="br"><span class="bl">15m 안에 머물렀다</span><span class="bw"><i class="k" style="width:36%"></i></span><b>36%</b></div><p class="so">좁은 곳을 벗어난 팀이 조금 더 자주 앞으로 갔다.</p><p class="note">되찾은 지 5초 뒤 공의 위치, 344회와 323회. 15초 안의 결과다. 다시 잃은 비율은 23%와 27%로 큰 차이가 없었다. 빨리 뺏긴 장면은 공이 멀리 갈 시간이 없으므로 빼고 비교했다.</p></div>
+<div class="opp"><div class="h"><span>상대의 선택</span><span></span><span>우리가 하는 반대</span></div><div><span class="a">공을 뺏고 앞으로 나오려 한다</span><svg viewBox="0 0 34 12" aria-hidden="true"><path d="M0 6H28M23 1l6 5-6 5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="r">가장 가까운 사람이 바로 붙고, 모인다</span></div><div><span class="a">되찾으려고 따라 좁혀 온다</span><svg viewBox="0 0 34 12" aria-hidden="true"><path d="M0 6H28M23 1l6 5-6 5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="r">흩어져서 경기장을 넓힌다</span></div></div>
+<p class="so2">모이는 것도, 흩어지는 것도 상대의 선택에 대한 반대다.</p>
+</div></section>
+
+<section class="band raised"><div class="inner"><div class="col">
+<span class="secno">09 사례</span>
+<h2>배우는 바뀌고 순서는 남는다</h2>
+<p>이 글의 출발점은 2026년 12월 5일 바르셀로나와 셀타 비고의 경기다. 왼쪽 풀백 칸셀루는 자기 진영에서 점프 패스 거리의 공을 아홉 번 앞으로 보냈고 여섯 번 연결했다. 그중 하나가 57분 고든의 골이 됐다. 골키퍼까지 돌아간 공이 다섯 번의 패스로 골이 된 장면이다.</p>
+</div>
+<figure class="fig"><div data-scenes="celta" data-still></div>
+<div class="legend"><span><i class="p"></i>도움</span><span><i class="p" style="border-top-color:var(--char)"></i>성공</span><span><i class="p" style="border-top:3px dashed var(--opp)"></i>실패</span></div>
+<figcaption>칸셀루가 자기 진영에서 앞으로 12m 이상, 길이 18m 이상 보낸 패스. 크로스 제외. 자료: Sofascore 좌표.</figcaption></figure>
+<p class="so2">아홉 번 중 네 번이 거의 같은 곳을 향했다. 상대 진영의 왼쪽 안쪽이다.</p>
+<div class="stats"><div><div class="v">6 / 9</div><p>칸셀루의 점프 거리 패스 성공</p></div><div><div class="v">1위</div><p>왼쪽 터치라인에서 안쪽으로 넣은 점프 수, 바르셀로나 25경기 중 (팀 9회, 다음은 5회)</p></div><div><div class="v">44m</div><p>57분 골로 이어진 칸셀루의 패스 길이</p></div></div>
+<figure class="fig"><div data-scenes="c57,city"></div><figcaption>셀타 비고전은 공을 만진 선수의 위치와 패스 순서가 실제 좌표다. 스트라이커와 상대 선수의 위치, 맨체스터 시티전은 재구성이다.</figcaption></figure>
+<div class="tbl"><table><thead><tr><th>역할</th><th>원형</th><th>맨체스터 시티전 (2026.12.08)</th><th>지난 시즌 뉴캐슬전 (2026.03.18)</th></tr></thead><tbody>
+<tr><td>점프하는 선수</td><td>왼쪽 풀백</td><td>왼쪽 풀백 마르틴</td><td>센터백 마르틴</td></tr>
+<tr><td>내려오는 선수</td><td>스트라이커</td><td>윙어 고든</td><td>레반도프스키, 당시 바르셀로나 (패스는 하피냐에게)</td></tr>
+<tr><td>끌려 나온 수비</td><td>센터백</td><td>마크 게히</td><td>댄 번</td></tr>
+<tr><td>앞으로 뛰는 선수</td><td>10번</td><td>올모</td><td>페르민 (51분 득점)</td></tr>
+</tbody></table></div>
+<p class="note col" style="margin-top:14px">셀타 비고는 경기 내내 높이 압박한 팀이 아니다. 현지 보도는 5백으로 안쪽을 닫았다고 전한다. 이 글은 전방 압박이 걸린 장면만 다룬다.</p>
+</div></section>
+
+<section class="band"><div class="inner"><div class="col">
+<span class="secno">10 적용</span>
+<h2>선수마다 약속할 것</h2>
+<p>핵심은 세 가지다. 스트라이커의 대각선 움직임, 10번이 도우러 가는 타이밍과 속도, 그리고 그 둘을 모두가 알고 있는 약속이다. 각자가 볼 것은 하나, 상대의 선택이다.</p></div>
+<ul class="roles">
+<li><b>골키퍼·센터백</b><span>공을 측면으로 옮기고 상대를 끌어들인다.</span><span class="q">상대가 한 명씩 맡고 있는가?</span></li>
+<li><b>풀백</b><span>첫 터치 전에 스트라이커를 본다. 가까운 길에 속지 않는다.</span><span class="q">내려오는 움직임이 시작됐는가?</span></li>
+<li><b>스트라이커</b><span>중앙에서 기다리다 대각선으로 내려온다. 내준 뒤 다시 뛴다.</span><span class="q">등 뒤에 센터백이 있는가, 없는가?</span></li>
+<li><b>10번</b><span>패스가 나갈 때 출발한다. 멈춰서 받지 않는다.</span><span class="q">앞을 보며 받을 수 있는 속도인가?</span></li>
+<li><b>윙어·8번</b><span>센터백이 비운 자리로 들어가거나 반대편에서 넓게 기다린다.</span><span class="q">비는 곳이 앞인가, 반대편인가?</span></li>
+<li><b>모두</b><span>끊기면 모이고, 되찾으면 흩어진다.</span><span class="q">지금은 좁힐 때인가, 넓힐 때인가?</span></li>
+</ul>
+</div></section>
+
+<section class="band raised"><div class="inner"><div class="col">
+<span class="secno">11 연결</span>
+<h2>연쇄적 포스트 플레이와 무엇이 다른가</h2>
+<p>등진 선수가 원터치로 내주고, 앞을 보는 선수가 받는다는 원리는 같다. 연쇄적 포스트 플레이는 센터백이 두 기점 중 하나를 골라 3선에게 앞을 보게 해 준다. 점프 패스는 출발점이 터치라인이고, 목표는 센터백이 비운 자리다.</p>
+</div>
+<div class="tbl fit"><table><thead><tr><th></th><th>연쇄적 포스트 플레이</th><th class="hl">점프 패스</th></tr></thead><tbody>
+<tr><td>출발</td><td>센터백</td><td class="hl">측면의 풀백</td></tr><tr><td>등지는 선수</td><td>두 기점 중 하나</td><td class="hl">내려온 스트라이커</td></tr><tr><td>앞을 보는 선수</td><td>3선 미드필더</td><td class="hl">뛰어 올라가는 10번</td></tr><tr><td>노리는 것</td><td>턴 없이 턴의 효과</td><td class="hl">끌려 나온 센터백의 뒤</td></tr></tbody></table></div>
+</div></section>
+
+<section class="band signal"><div class="inner"><div class="col">
+<span class="secno">정리</span>
+<h2>맨마킹 압박은 사람을 움직여 벗어난다</h2>
+<p>맨마킹은 공간이 아니라 사람을 따라간다. 그래서 가까운 패스로 버티는 대신, 사람을 움직이고 한 줄을 건너뛴다.</p>
+</div>
+<ol class="sum">
+<li><b>벗어난다</b><span>공을 측면으로 옮겨 상대를 끌어들인다. 6번이 있는 줄을 건너뛰어 맨 앞줄에 주고, 달려오는 10번에게 내준다. 두 번의 패스로 압박하던 상대가 공 뒤에 남는다.</span></li>
+<li><b>고르게 한다</b><span>내려오는 스트라이커를 보고 센터백은 골라야 한다. 따라오면 등 뒤로, 남으면 앞으로, 좁히면 넓게 간다.</span></li>
+<li><b>이어간다</b><span>끊겨도 모여서 되찾고, 되찾으면 흩어진다. 공은 이미 상대의 첫 압박을 지난 곳에 있다.</span></li>
+</ol>
+<div class="col"><p>누가 하느냐는 팀마다 달라도 된다. <strong>언제 움직이고 무엇을 보고 고르는지는 팀 전체가 같아야 한다.</strong></p>
+</div></div></section>
+
+<section class="band"><div class="inner"><div class="col src">
+<h3 style="color:var(--ink)">자료와 기준</h3>
+<ul>
+<li>경기 좌표: <a href="https://www.sofascore.com/football/team/barcelona/2817">Sofascore</a>, 바르셀로나 2026/27 공식 25경기. 한 출처의 값이며 직접 집계했다.</li>
+<li>08의 되찾기: 끊긴 안쪽 점프 뒤 7초 안에 우리 선수가 다시 공을 다룬 경우. 상대가 한 번이라도 공을 다룬 뒤로 좁히면 28%다.</li>
+<li>01·04·07·08의 비율: <a href="https://github.com/statsbomb/open-data">StatsBomb Open Data</a> 남자 1,899경기(2015/16 유럽 5대 리그, 2023/24 레버쿠젠, 월드컵·유로 등 6개 국가대항전)를 직접 집계했다. 맨마킹 압박만 고른 값은 아니다.</li>
+<li>점프의 기준: 자기 골문 42m 안의 측면에서 풀백이 앞으로 12m 이상, 길이 18~45m로 안쪽에 보낸 패스. 크로스와 세트피스는 제외.</li>
+<li>09의 1위 기준: 왼쪽 측면 레인에서 출발해 안쪽 레인에 도착한 같은 거리의 패스. 네 가지 기준에서 모두 1위였고, 레인을 더 넓게 잡은 한 가지에서는 공동 1위였다.</li>
+<li>맨체스터 시티전: <a href="https://thetacticsb0ard.substack.com/p/how-barcelona-picked-apart-manchester">The Tactics Board</a>. 뉴캐슬전: <a href="https://jmftbl.substack.com/p/barcelona-unravel-newcastles-man">JMftbl</a>.</li>
+<li>셀타 비고의 수비 방식: <a href="https://es-us.noticias.yahoo.com/deportes/4-1-barcelona-vence-celta-220350593.html">Yahoo Noticias</a>.</li>
+</ul></div></div></section>
+<script>// 좌표: 미터, 공격 방향 오른쪽(+x), 왼쪽 터치라인 y=0
+const US={'1':[9,34],'5':[20,22],'4':[20,46],'3':[29,5],'2':[29,63],'6':[31,35],'8':[42,48],'10':[43,38],'9':[64,34],'11':[66,7],'7':[68,61]};
+const OP={o9:[24,25],o10:[24,42],o7:[36,9],o6:[34,36],o8:[45,46],o5:[45.5,41.5],o2:[70,6.5],o4:[67,33],o3:[72,61.5],oB:[71,40],oGK:[99,34]};
+const ALL={...US,...OP};
+const TG={'3':['풀백',-1,1],'9':['스트라이커',-1,1],'10':['10번',1,-1]};
+const base=(o)=>Object.assign({P:ALL,ball:{at:'5',passes:[]},crop:[0,100]},o);
+
+const SCENES={};
+SCENES.full=base({tab:'전체 순서',alt:'점프 패스 전체 순서',T:13,hi:['3','9','10'],tags:TG,
+ moves:[['o7',.8,2.4,32.6,3.4],['o9',.8,2.6,25,18],['o6',1,2.6,34,30],['6',1,2.6,31,29],
+  ['9',3.2,5.4,53,20,1],['o4',3.4,5.6,56,21.5,1],
+  ['10',5.0,7.2,51,30,1],['o5',5.6,7.6,47,33],
+  ['10',7.6,9.2,58,29],['o5',7.8,9.4,52,33],['oB',7.4,9.2,80,35],
+  ['11',7.4,10.6,81,21,1],['o2',7.8,10.8,79,15],['9',8,10.5,62,24],['o4',8,10.5,63,26],
+  ['8',7.4,10.6,64,44,1],['o8',7.8,10.8,62,46],['7',7.6,10.6,79,62],['o3',7.8,10.8,79,56],['11',10.6,12.4,90,27],['o2',10.8,12.4,86,22]],
+ ball:{at:'5',passes:[{t:[.6,1.6],to:'3'},{t:[5.0,6.2],to:'9',q:.1,c:'jump'},{t:[6.5,7.3],to:'10'},{t:[9.4,10.6],to:'11'}]},
+ marks:[{k:'line',a:'3',b:'6',c:'dash-g',h:'g',t:[1.9,3.2]},
+  {k:'text',p:[43,23],pp:[38,30],s:'등 뒤에 마크맨',t:[1.9,3.2],c:'mut'},
+  {k:'zone',r:[60,17,20,20],t:[5.8,10.8]},{k:'text',p:[70,15],pp:[82,27],s:'비는 자리',c:'v',t:[5.8,7.6]},
+  {k:'text',p:[39,20],pp:[44,20],s:'점프',c:'v big',t:[5.3,7.4]},{k:'cone',id:'10',t:[7.1,9.9]}],
+ cap:[[0,'<b>측면으로 옮긴다.</b> 상대 압박이 공 쪽으로 따라온다.'],[1.9,'<b>가까운 길은 막혀 있다.</b> 6번에게 주면 등 뒤의 마크맨에게 걸린다.'],[3.2,'<b>스트라이커가 대각선으로 내려온다.</b> 중앙에서 왼쪽 하프스페이스로. 센터백이 따라 나온다.'],[5.0,'<b>점프 패스.</b> 발을 떠나는 순간 10번이 앞으로 뛰기 시작한다.'],[6.5,'<b>등지고 내준다.</b> 10번은 앞을 보며 달려오던 속도로 받는다. 여기서 공격이 시작된다.'],[7.6,'<b>빈자리를 친다.</b> 센터백이 비운 공간으로 윙어가 들어간다.']]});
+
+SCENES.trap=base({cropY:[0,54],tab:'짧은 패스',alt:'책임전가 패스',T:6.5,crop:[0,100],tags:{'3':['풀백',-1,1],'6':['6번',1,1]},hi:['3','6'],
+ moves:[['o7',.4,1.7,32.6,3.4],['6',.6,2.6,31,24,1],['o6',.8,2.9,33.6,25.4,1],['o9',2.2,3.7,27.4,25.2,1],['o6',3.6,4.3,30.5,26.6],['o6',4.6,6.3,19,31,1],['6',4.6,6.3,23.5,28],['o9',4.6,6.3,18,24],['5',4.6,6.3,14,26]],
+ ball:{at:'3',passes:[{t:[2.2,3.1],to:'6'},{t:[3.9,4.4],to:'o6'}]},
+ marks:[{k:'circ',p:[30.5,25],r:7.5,t:[3.1,5]},{k:'cone',id:'6',dir:162,w:26,len:18,t:[2.9,4.4]},{k:'text',p:[45,17.5],pp:[42,27],s:'등진 채로 갇힌다',c:'v',t:[3.1,5]},{k:'line',a:'o6',b:[8,34],c:'dash-g',h:'g',t:[4.8]}],
+ cap:[[0,'측면에서 가까이 있는 6번에게 짧게 준다.'],[2.2,'6번은 우리 골문을 보고 받는다. 마크맨은 이미 등 뒤에 있고 앞에서도 한 명이 덮친다.'],[3.9,'<b>압박을 푼 것이 아니라 넘긴 것이다.</b> 그리고 중앙에서 빼앗겼다. 골문이 바로 앞이다.']]});
+SCENES.jump=base({cropY:[0,54],tab:'점프 패스',alt:'점프 패스',T:8.4,tags:{'3':['풀백',-1,1],'9':['스트라이커',-1,1],'10':['10번',1,1]},hi:['3','9','10'],
+ moves:[['o7',.5,1.8,32.6,3.4],['o6',.5,2,34,29],['6',.5,2,31,28],['9',1,2.9,53,20,1],['o4',1.2,3.1,56,21.5,1],['10',2.5,4.6,51,30,1],['o5',3.2,5,46,35],['10',5.2,7.6,55.5,29.5],['o5',5.3,7.7,50,34],['11',5.0,7.8,73,14,1],['o2',5.2,7.9,75.5,12],['oB',5.2,7.8,76,38]],
+ ball:{at:'3',passes:[{t:[2.5,3.6],to:'9',q:.1,c:'jump'},{t:[3.9,4.7],to:'10'}]},
+ marks:[{k:'zone',r:[60,17,20,20],t:[3.2,5.2]},{k:'text',p:[70,15],pp:[82,27],s:'비는 자리',c:'v',t:[3.2,5.2]},
+  {k:'cone',id:'10',w:26,len:40,t:[4.7]},{k:'text',p:[80,30.5],pp:[82,30],s:'앞이 트였다',c:'big',t:[5.4]}],
+ cap:[[0,'같은 자리, 같은 압박에서 시작한다.'],[2.5,'6번이 있는 줄을 건너뛰어 스트라이커에게 준다. 공이 곧게 앞으로 간다.'],[3.9,'<b>두 번의 패스로 압박하던 여섯 명이 공 뒤에 남는다.</b>'],[5.0,'<b>10번의 앞이 트였다.</b> 이미 앞을 보고 달리는 중이고, 남은 수비는 골키퍼를 빼고 네 명이다.']]});
+
+SCENES.three=base({alt:'짧은 패스, 점프 패스, 롱볼 비교',crop:[0,100],P:{...ALL,'9':[53,20],o4:[56,21.5],o7:[32.8,3.2],o6:[34,29],'6':[31,28],},ball:null,hi:['3','9'],
+ marks:[{k:'line',a:[29,5],b:[31,26],c:'dash-g',h:'g'},{k:'line',a:[29,5],b:[51.2,19],c:'solid-v',q:.16},{k:'line',a:[29,5],b:[90,21],c:'solid-k',h:'k',q:-.12},
+ {k:'text',p:[24.5,16],s:'짧은 패스',c:'mut'},{k:'text',p:[43,21],s:'점프',c:'v big'},{k:'text',p:[80,8.5],pp:[80,25],s:'롱볼',c:'big'}]});
+
+SCENES.shape=base({alt:'시작 대형',lanes:1,crop:[0,85],P:{...ALL,oGK:[99,34],'5':[18,17],'4':[18,51],'1':[12,34],o9:[23,21],o10:[23,45],'3':[31,4.5],'2':[31,63.5],o7:[37,8],'6':[31,34],o6:[35,35]},ball:null,hi:['1','6','3','2'],
+ marks:[{k:'line',a:[18,34],b:[18,20],c:'dash-k',h:'k'},{k:'line',a:[18,34],b:[18,48],c:'dash-k',h:'k'},{k:'line',a:[5,34],b:[10,34],c:'dash-k',h:'k'},{k:'line',a:[31,7.5],b:[31,60.5],c:'thin',noarrow:1},
+ {k:'text',p:[11,14],s:'넓게',c:''},{k:'text',p:[11,56],s:'넓게',c:''},{k:'text',p:[12,40],pp:[11,44],s:'한 발 앞으로',c:''},{k:'text',p:[31,29.6],pp:[35,27],s:'한 칸 위',c:''},{k:'text',p:[31,11],pp:[26.5,10],s:'6번과 같은 높이',c:''},{k:'text',p:[31,58.5],pp:[27,57],s:'6번과 같은 높이',c:''}]});
+
+SCENES.follow=base({tab:'따라오면',alt:'센터백이 따라오면',T:7,tags:{'9':['스트라이커',-1,1],o4:['센터백',1,-1]},hi:['9','10','11'],
+ P:{...ALL,o7:[32.6,3.4],o6:[34,29],'6':[31,28]},
+ moves:[['9',.4,2.4,53,20,1],['o4',.6,2.6,56,21.5,1],['10',2.2,4.2,51,30,1],['o5',3,4.8,46,34],['11',4,6.6,82,22,1],['o2',4.4,6.8,77,17],['oB',3.8,5.2,78,36]],
+ ball:{at:'3',passes:[{t:[2.2,3.2],to:'9',q:.1,c:'jump'},{t:[3.5,4.3],to:'10'},{t:[5.2,6.6],to:'11'}]},
+ marks:[{k:'zone',r:[60,17,22,20],t:[2]},{k:'text',p:[71,14.8],pp:[84,27],s:'센터백이 비운 자리',c:'v',t:[2,5]},{k:'cone',id:'10',t:[4.3]}],
+ cap:[[0,'센터백이 등 뒤에 붙어 끝까지 따라 나온다.'],[2.2,'원터치로 내주면 센터백은 두 줄 앞에 나와 있다.'],[4.6,'<b>비운 자리가 목표가 된다.</b> 수비가 이긴 것처럼 보일 때 공간이 열린다.']]});
+const ST={...ALL,o7:[32.6,3.4],o6:[34,29],'6':[31,28]};
+SCENES.stay=base({tab:'남으면',alt:'센터백이 남으면',T:9,tags:{'9':['스트라이커',-1,1],o4:['센터백',1,-1]},hi:['9','10','11','7'],P:ST,
+ moves:[['9',.4,2.4,53,20,1],['o4',.8,2.6,66,28],['10',2.2,4.2,51,31,1],['o5',2.8,4.6,46,34.5]],
+ ball:{at:'3',passes:[{t:[2.2,3.2],to:'9',q:.1,c:'jump'}]},
+ marks:[{k:'circ',p:[53,20],r:7.5,t:[1.6,4]},{k:'text',p:[53,10.5],pp:[62,16],s:'혼자 받는다',c:'v',t:[1.6,4]},
+  {k:'line',a:[55.3,20.4],b:[64,22.5],c:'solid-v',t:[4.4]},{k:'text',p:[63.5,17.4],pp:[61,13],s:'1 드리블',c:'v',t:[4.4]},
+  {k:'line',a:[52.6,22.5],b:[51.3,28.6],c:'solid-k',h:'k',t:[5.2]},{k:'line',a:[54.5,22.2],b:[79,33],c:'dash-k',h:'k',q:-.22,t:[5.2]},{k:'text',p:[60.5,38.5],pp:[57,43],s:'2 내주고 침투',t:[5.2]},
+  {k:'line',a:[68.3,7.6],b:[84,17],c:'dash-k',h:'k',q:-.1,t:[6]},{k:'line',a:[70.3,60.4],b:[84,50],c:'dash-k',h:'k',q:.1,t:[6]},{k:'text',p:[83,10.5],pp:[88,13],s:'3 윙어 침투',t:[6]},{k:'text',p:[86,57.5],pp:[88,54],s:'3 윙어 침투',t:[6]}],
+ cap:[[0,'센터백이 라인을 지키려고 따라 나오지 않는다.'],[2.2,'스트라이커가 마크 없이 받아 바로 돌아선다.'],[4.4,'<b>이제 앞을 보고 고른다.</b> 직접 몰고 가거나, 10번에게 내주고 뛰거나, 침투하는 윙어를 쓴다.']]});
+
+const OP2={...ST,'9':[53,20],o4:[66,28],'10':[51,31],o5:[46,34.5]};delete OP2.o9;delete OP2.o10;
+const TM={cropY:[0,46],crop:[22,82],T:6.4,P:(({'1':a,'2':b,'4':c,oGK:d,o10:e,...r})=>r)({...ST,'5':[24,24],o9:[27,27]}),hi:['3','9','10'],tags:{'3':['풀백',1,1],'9':['스트라이커',-1,1],'10':['10번',1,1]}};
+delete TM.P['7'];delete TM.P.o3;delete TM.P['8'];delete TM.P.o8;TM.P['9']=[58,27];TM.P.o4=[60.5,28];
+SCENES.early=base({...TM,alt:'공이 떠날 때 출발',moves:[['9',.2,1.6,53,20],['o4',.3,1.8,55.6,21.8],['10',1.6,3.9,52,30.5,1],['o5',2.2,4.4,47.5,36],['10',4.3,6.2,57,30],['o5',4.4,6.3,51,35]],
+ ball:{at:'3',passes:[{t:[1.6,3.0],to:'9',q:.1,c:'jump'},{t:[3.2,3.9],to:'10'}]},
+ marks:[{k:'ring',id:'10',t:[1.6,2.5]},{k:'text',p:[34,40.5],pp:[34,37],s:'지금 출발',c:'v big',t:[1.6,2.9]},{k:'cone',id:'10',w:26,len:26,t:[3.9]}],
+ cap:[[0,'공이 아직 풀백에게 있다.'],[1.6,'<b>공이 떠난다. 10번도 떠난다.</b>'],[3.0,'스트라이커가 내줄 때 10번은 이미 옆에 와 있다.'],[3.9,'<b>달리면서, 앞을 보고 받는다.</b>']]});
+SCENES.late=base({...TM,alt:'공이 도착한 뒤 출발',moves:[['9',.2,1.6,53,20],['o4',.3,1.8,55.6,21.8],['o6',1.6,3.8,50.3,23],['10',3.0,4.4,45.5,35,1],['o5',3.0,4.4,48.5,33],['o4',3.8,4.2,54.6,20.6],['o4',4.5,6.2,45,19],['9',4.6,6.2,50,18]],
+ ball:{at:'3',passes:[{t:[1.6,3.0],to:'9',q:.1,c:'jump'},{t:[4.0,4.4],to:'o4'}]},
+ marks:[{k:'text',p:[34,40.5],pp:[34,37],s:'아직 서 있다',c:'mut big',t:[1.6,2.9]},{k:'text',p:[34,40.5],pp:[34,37],s:'이제 출발',c:'mut big',t:[3.0,4.2]},{k:'circ',p:[53,21],r:5.5,t:[3.4,4.8]}],
+ cap:[[0,'공이 아직 풀백에게 있다.'],[1.6,'공이 떠난다. 10번은 지켜본다.'],[3.0,'<b>공이 닿은 뒤에야 뛴다.</b> 줄 사람이 없다.'],[4.0,'<b>스트라이커가 갇혀 빼앗긴다.</b>']]});
+
+SCENES.drive=base({tab:'1 드리블',alt:'돌아서서 드리블',T:6.5,crop:[25,105],P:OP2,hi:['9','11','7'],tags:{'9':['스트라이커',-1,1],o4:['센터백',1,-1]},
+ moves:[['9',.6,3.4,68,23.5,1],['o4',.6,2.2,71,28],['o4',2.6,3.9,71.5,25.5],['11',.8,3.6,73,8.5,1],['o2',.8,3.6,75,12],['oB',.8,3.4,75,37],['o3',.8,3.4,76,53],['7',.8,3.4,74.5,61,1],['11',4.1,5.8,86,13.5,1],['o2',4.4,6,82,14.5]],
+ ball:{at:'9',passes:[{t:[4.2,5.6],to:'11',q:-.05}]},
+ marks:[{k:'line',a:[55.5,20.6],b:[70,23.8],c:'solid-v',t:[0,1.4]},{k:'line',a:'9',b:[82,30],c:'solid-v',t:[3.0,4.3]},{k:'line',a:'9',b:[83,13],c:'dash-k',h:'k',t:[3.0,4.3]},{k:'text',p:[84,33],pp:[85,34],s:'물러나면 더 전진',c:'v',t:[3.0,4.3]},{k:'text',p:[88,9.5],pp:[87,14],s:'나오면 옆으로',t:[3.0,4.3]}],
+ cap:[[0,'<b>빈 앞 공간으로 직접 몰고 간다.</b> 센터백에게 다시 선택을 강요한다.'],[3,'물러나면 더 전진하고, 막으러 나오면 그때 비는 윙어에게 준다.']]});
+SCENES.onetwo=base({tab:'2 내주고 침투',alt:'10번에게 내주고 침투',T:6.2,crop:[25,105],P:OP2,hi:['9','10'],tags:{'9':['스트라이커',-1,1],'10':['10번',1,1],o4:['센터백',1,-1]},
+ moves:[['10',.3,1.5,53,30.5],['9',1.3,4.4,79,24,1],['o4',1.4,3.2,61,33,1],['10',1.7,2.9,56,30.5,1],['o5',.6,2.6,51,35],['oB',1.6,4.4,76,33],['o2',1.6,4.4,75,14],['9',4.4,5.8,89,28]],
+ ball:{at:'9',passes:[{t:[.5,1.3],to:'10'},{t:[2.9,4.3],to:'9',q:-.06}]},
+ marks:[{k:'line',a:[54.8,18.8],b:[80,23],c:'dash-k',h:'k',q:-.12,t:[0,2.2]},{k:'text',p:[68,13.5],pp:[82,24],s:'내준 뒤 바로 뒷공간으로',t:[0,2.6]},{k:'line',a:'10',b:[78,24.5],c:'solid-v',q:-.06,t:[2.0,3.4]}],
+ cap:[[0,'<b>10번에게 내주고 바로 뛴다.</b>'],[1.4,'센터백이 공을 가진 10번에게 끌려 나오면 등 뒤가 빈다.'],[2.9,'10번이 앞을 보며 침투하는 스트라이커에게 돌려준다.']]});
+SCENES.wings=base({tab:'3 윙어 침투',alt:'양쪽 윙어 침투',T:6.2,crop:[25,105],P:OP2,hi:['9','11','7'],tags:{'9':['스트라이커',-1,1],'11':['윙어',-1,1],'7':['윙어',1,1]},
+ moves:[['9',.4,2.2,58,22.5,1],['o4',.4,2.2,67,27],['11',1.5,4.3,85,18,1],['7',1.5,4.3,85,49,1],['o2',1.9,4.6,79,14],['o3',1.9,4.6,79,53],['oB',1.6,4.2,74,38],['11',4.3,5.8,92,25]],
+ ball:{at:'9',passes:[{t:[2.3,4.2],to:'11',q:-.1,c:'jump'}]},
+ marks:[{k:'line',a:[67.5,8.2],b:[84,17],c:'dash-k',h:'k',t:[.4,2.6]},{k:'line',a:[70,60],b:[84,50],c:'dash-k',h:'k',t:[.4,2.6]},{k:'line',a:'9',b:[83,47],c:'dash-g',h:'g',t:[1.6]},{k:'text',p:[62,49],pp:[62,51],s:'반대편도 같은 약속',c:'mut',t:[1.6]}],
+ cap:[[0,'<b>스트라이커가 앞을 보는 순간이 양쪽 윙어의 출발 신호다.</b>'],[2.3,'풀백과 센터백 사이로 뛴다. 스트라이커는 더 넓게 비는 쪽을 고른다.']]});
+
+const NO=o=>{const p={...o};delete p.o9;delete p.o10;return p};
+const LAY={P:{...NO(ALL),'9':[53,20],o4:[56,21.5],'10':[51,30],o5:[46,34],o7:[32.8,3.2],o6:[34,29],'6':[31,28],'3':[29,5]},hi:['10','11','8','7'],crop:[25,105]};
+SCENES.third=base({...LAY,tab:'A 제3자 침투',alt:'제3자 침투',T:6,
+ moves:[['10',.4,2.2,58,29,1],['o5',.6,2.4,52,33],['11',.4,3.6,82,21,1],['o2',.8,3.8,78,16],['8',.4,3.8,71,41,1],['o8',.8,4,66,47],['oB',.4,2.2,79,36],['11',3.6,5.4,91,27]],
+ ball:{at:'10',passes:[{t:[2.2,3.6],to:'11'}]},marks:[{k:'zone',r:[60,17,22,20],t:[0,3.8]},{k:'text',p:[71,14.8],pp:[84,27],s:'센터백이 비운 자리',c:'v',t:[0,1.6]}],
+ cap:[[0,'10번이 전진하면 남은 센터백은 공과 공간 중 하나를 골라야 한다.'],[2.2,'<b>공을 만지지 않던 선수가 빈자리로 들어간다.</b> 왼쪽 윙어도, 8번도 될 수 있다.']]});
+SCENES.iso=base({...LAY,tab:'B 반대편 고립',alt:'반대편 고립',T:6.4,tags:{'7':['윙어',1]},
+ moves:[['10',.4,2.2,58,31,1],['o5',.6,2.4,52,34],['11',.4,3.2,80,21,1],['o2',.8,3.4,77,17],['oB',.6,2.8,70,30],['8',.4,3,54,46],['o8',.8,3.2,56,48],['7',.4,2.6,75,64.5],['o3',.2,2.2,79,54],['7',4.0,6,88,58,1],['o3',4.2,6.1,85.5,54.5]],
+ ball:{at:'10',passes:[{t:[2.3,3.8],to:'7',q:.05}]},marks:[{k:'zone',r:[70,45,26,23],t:[2.2]},{k:'text',p:[83,43],pp:[98,54],s:'1대1',c:'v big',t:[3.4]}],
+ cap:[[0,'수비가 왼쪽과 중앙으로 몰린다.'],[2.3,'10번이 반대편 윙어를 찾는다.'],[3.9,'<b>도와줄 수비가 없는 1대1.</b> 드리블이 강한 윙어가 있는 팀의 길이다.']]});
+SCENES.behind=base({tab:'C 바로 뒷공간',alt:'윙어 뒷공간',T:6,crop:[25,105],P:{...NO(ALL),o7:[36,8],o6:[35,29],'6':[33,28],'3':[33,4],'11':[64,7],o2:[66,9]},tags:{'3':['풀백',-1,1],'11':['윙어'],'9':['스트라이커',1]},hi:['3','9','11'],
+ moves:[['9',.3,2.3,53,20,1],['o4',.5,2.5,56,21.5,1],['11',1.6,4.2,84,10,1],['o2',2.1,4.5,79,12],['oB',2.2,4.6,79,27],['11',4.2,5.6,90,20]],
+ ball:{at:'3',passes:[{t:[2.3,4.1],to:'11',q:-.07,c:'jump'}]},marks:[{k:'zone',r:[70,3,22,22],t:[1.4]}],
+ cap:[[0,'시작은 같다. 스트라이커가 내려오며 센터백을 끌어낸다.'],[2.3,'<b>이번에는 스트라이커를 쓰지 않는다.</b> 커버가 사라진 풀백 뒤로 윙어가 뛴다.']]});
+
+SCENES.foot=base({alt:'오른발과 왼발의 궤적',crop:[18,80],cropY:[0,40],P:{'3':[29,5],o7:[34,7],'9':[64,34],o4:[67,31.5],o6:[36,28],'6':[33,27]},ball:null,hi:['3','9'],tags:{'3':['풀백',-1,1],'9':['스트라이커',1,-1]},
+ marks:[{k:'circ',p:[53,20],r:2.6},{k:'line',a:[62.5,32],b:[55,22.6],c:'dash-k',h:'k'},{k:'line',a:[29,5],b:[50.2,19.2],c:'solid-v',q:.24},{k:'line',a:[29,5],b:[54,31],c:'dash-g',h:'g',q:-.24},
+ {k:'text',p:[35,17],pp:[37,21],s:'오른발',c:'v big'},{k:'text',p:[51,10],pp:[48.5,10],s:'왼발',c:'mut big'},{k:'text',p:[60,19],pp:[61.5,17],s:'만나는 곳',c:'v'},{k:'text',p:[65.5,26],pp:[57,34],s:'대각선 움직임',c:''},{k:'text',p:[51,35],pp:[48,33],s:'중앙으로 휜다',c:'mut'}]});
+
+SCENES.loss=base({alt:'측면과 중앙에서 잃었을 때',crop:[0,80],P:{'1':[9,34],'5':[20,20],'4':[20,46],'3':[29,5],'2':[29,63],'6':[31,35],'8':[42,48],'10':[45,33]},ball:null,hi:[],
+ marks:[{k:'zone',r:[24,0,26,13.84],c:'safe'},{k:'zone',r:[24,24.84,26,18.32]},{k:'x',p:[42,6]},{k:'x',p:[37,34]},
+ {k:'line',a:[35,34],b:[12.5,34],c:'solid-v'},{k:'line',a:[40.5,7],b:[23.5,15],c:'dash-g',h:'g'},
+ {k:'text',p:[62,4],pp:[59,1],pa:'start',s:'측면에서 잃으면\n라인이 막아 주고\n돌아올 시간이 있다',c:'',an:'middle'},{k:'text',p:[64,32],pp:[59,42],s:'중앙에서 잃으면\n골문까지 바로 열린다',c:'v'}]});
+
+SCENES.net=base({cropY:[0,52],alt:'세컨볼 그물',crop:[15,85],P:{...ALL,'9':[53,20],o4:[55.5,21.5],'10':[49,29],'6':[43,20],'3':[36,8],'11':[62,10],o2:[65,12],o7:[40,12],o6:[45,24],o5:[47,32],'5':[27,19],o9:[30,24]},ball:null,hi:['10','6','3','11'],
+ marks:[{k:'circ',p:[53,20],r:13},{k:'line',a:[43,20],b:[49,21],c:'dash-k',h:'k'},{k:'line',a:[49,29],b:[51.5,24],c:'dash-k',h:'k'},{k:'line',a:[62,10],b:[57,16],c:'dash-k',h:'k'},{k:'line',a:[36,8],b:[45,14],c:'dash-k',h:'k'},{k:'text',p:[53,37],pp:[68.5,24],s:'떨어지는 공을 네 방향에서',c:'v'}]});
+
+const CPP={'1':[10,34],'5':[30,20],'4':[26,43],'2':[42,60],'3':[38,8],'6':[43,23],'8':[44,42],'10':[48,30],'9':[52,18.5],'11':[62,9],'7':[68,60],o4:[55,21],o2:[65,13],o5:[48.5,35],o6:[46.5,26.5],o7:[42,13],o8:[47,45],oB:[71,38],o3:[72,57],o9:[33,25],o10:[31,42],oGK:[99,34]};
+const GATHER=[['9',.4,1.8,53,17.5,1],['10',.4,1.9,51.5,25,1],['11',.4,2.0,59.5,16.5,1],['6',.4,2.0,47.5,21,1],['3',.4,2.1,48,14,1],['o5',.6,2.2,51,30.5],['o6',.6,2.2,46.5,26.5],['o7',.8,2.2,46,17.5],['8',.4,2.2,49.5,37],['o8',.6,2.4,50.5,41]];
+SCENES.cpgood=base({tab:'모이고, 흩어진다',alt:'카운터 프레싱 뒤 흩어지기',T:10,crop:[22,105],P:CPP,hi:['3','6','9','10','11'],tags:{},
+ moves:[...GATHER,['10',2.0,2.6,53.5,22.5],['6',2.8,3.6,49.5,24.5],['10',3.2,4.6,55,29.5],
+  ['11',3.4,6.0,80,12,1],['o2',3.7,6.3,79,16],['3',3.4,5.6,59,4,1],['o7',3.7,5.8,56,8],['7',3.4,5.8,79,63,1],['o3',3.7,6.0,79,55],['9',3.6,5.8,69,24.5,1],['o4',3.9,6.0,68,28],['8',3.4,5.8,60,47,1],['o8',3.7,6.0,60,43.5],['oB',3.8,6.4,84,35],['o5',3.4,5.2,53,34],
+  ['10',4.8,7.2,65,33,1],['o5',5.2,7.4,58,35],['11',7.0,9.0,92,21,1],['o2',7.3,9.2,86,19]],
+ ball:{at:'o4',passes:[{t:[2.2,2.6],to:'10'},{t:[2.9,3.4],to:'6'},{t:[3.8,4.5],to:'10'},{t:[7.4,8.8],to:'11',q:-.06,c:'jump'}]},
+ marks:[{k:'text',p:[65,22],pp:[60,28],s:'공을 뺏은 상대',c:'mut',t:[-1,1.8]},{k:'circ',p:[52.5,20.5],r:9.5,t:[1.4,3.6]},{k:'text',p:[52.5,8.2],pp:[65,20],s:'5 대 3',c:'v big',t:[1.9,3.6]},
+  {k:'cone',id:'10',w:26,len:30,t:[4.6,7.6]},{k:'text',p:[67,8],np:1,s:'침투',t:[4.6,6.8]},{k:'text',p:[72,65.5],np:1,s:'벌린다',t:[4.6,6.8]},{k:'text',p:[50.5,3.5],np:1,s:'벌린다',t:[4.6,6.8]}],
+ cap:[[0,'점프 패스가 끊겼다. 하지만 공은 이미 하프라인까지 올라와 있다.'],[.9,'<b>모인다.</b> 가장 가까운 선수가 바로 압박하고, 주변이 길을 막는다.'],[2.6,'<b>좁은 곳의 다섯 대 셋.</b> 짧은 패스 두 번이면 빠져나온다.'],[3.6,'<b>되찾은 순간 흩어진다.</b> 누군가는 침투하고, 누군가는 벌린다. 상대도 따라가며 벌어진다.'],[6.4,'<b>10번 앞에 몰고 갈 공간과 뒷공간 패스 길이 함께 열린다.</b>']]});
+SCENES.cpbad=base({tab:'모두 받으러 온다',alt:'카운터 프레싱 뒤 모두 모여 있을 때',T:7.4,crop:[22,105],P:CPP,hi:['3','6','9','10','11'],tags:{},
+ moves:[...GATHER,['10',2.0,2.6,53.5,22.5],['11',2.8,4.2,57.5,19.5,1],['3',2.8,4.2,50.5,17.5,1],['6',2.8,4.2,50,23.5,1],['8',2.8,4.4,52,29.5,1],['9',2.8,4.2,54,16.8],['o2',2.8,4.4,60.5,21.5],['o4',2.8,4.4,57,24.5],['o5',2.8,4.4,54.5,27],['o6',2.8,4.4,49.5,27.5],['o7',2.8,4.4,47,16.5],['oB',3,4.6,64,28],['o4',5.4,7,46,29]],
+ ball:{at:'o4',passes:[{t:[2.2,2.6],to:'10'},{t:[4.8,5.2],to:'o4'}]},
+ marks:[{k:'text',p:[65,22],pp:[60,28],s:'공을 뺏은 상대',c:'mut',t:[-1,1.8]},{k:'circ',p:[52.5,20.5],r:9.5,t:[1.4]},{k:'text',p:[66,12],pp:[66,20],s:'줄 곳이 없다',c:'v big',t:[4.0]}],
+ cap:[[0,'같은 장면이다. 점프 패스가 끊겼다.'],[.9,'모여서 되찾는 데까지는 같다.'],[2.8,'그런데 모두가 공을 받으러 온다. 상대도 그대로 따라 들어온다.'],[4.4,'<b>스스로 좁은 공간에 갇힌다.</b> 되찾은 공을 다시 잃는다.']]});
+
+// 실제 데이터: Sofascore, 2026-12-05 바르셀로나 4-1 셀타 비고, 칸셀루의 앞으로 12m 이상·길이 18m 이상 패스(하프라인 이전 출발, 크로스 제외)
+const CAN=[[14,94,34,87,1],[24,93,42,77,1],[29,88,67,82,0],[10,90,48,53,1],[20,92,42,70,1],[32,91,67,75,1],[40,96,81,85,2],[41,87,67,64,0],[29,87,65,74,0]];
+const m2=(x,y)=>[x*1.05,(100-y)*.68];
+SCENES.celta={cropY:[0,50],alt:'칸셀루의 점프 패스 9개',crop:[0,105],lanes:1,P:{},ball:null,marks:[]};
+CAN.forEach(c=>{const a=m2(c[0],c[1]),b=m2(c[2],c[3]);SCENES.celta.marks.push({k:'line',a,b,c:c[4]===2?'solid-v thick':c[4]===1?'solid-k':'dash-g',h:c[4]===2?'v':c[4]===1?'k':'g'});if(!c[4])SCENES.celta.marks.push({k:'x',p:b})});
+SCENES.celta.marks.push({k:'zone',r:[65,11,9,15],c:'core'},{k:'text',p:[69.5,30],pp:[80,30],s:'같은 곳을 네 번 노려\n한 번 성공했다',c:''},{k:'text',p:[85,6.5],pp:[89.5,9],s:'57분 고든 골',c:'v'});
+
+const G=(x,y)=>m2(x,y);
+// Sofascore 골 장면 순서: 쿠바르시 → 가르시아(GK) → 로드리 → 에릭 가르시아 → 칸셀루 → 고든
+SCENES.c57={tab:'셀타 비고전 57분',alt:'셀타 비고전 57분 골의 실제 패스 순서',T:11,crop:[0,105],cropY:[0,56],
+ P:{'4':G(22.5,34.7),'1':G(13.4,50.5),'6':G(24.1,65),'5':G(35.5,88.1),'3':G(39.8,95.6),'11':[62,11],'9':[63,33],o2:[65.5,13],o4:[66,32],oB:[70,42],oGK:[100,34]},hi:['3','9','11'],tags:{'4':['쿠바르시',1],'1':['가르시아',1],'6':['로드리',1],'5':['에릭 가르시아',1],'3':['칸셀루',-1,-1],'11':['고든',1],'9':['스트라이커',1]},
+ moves:[['9',3.4,5.4,54,23,1],['o4',3.6,5.6,57,25,1],['11',5.0,7.9,...G(81.2,85.3),1],['o2',5.8,8.2,80,14],['oB',6,8.6,82,26],['11',8,9.7,...G(86.2,66),1],['o2',8.3,9.9,86.5,20]],
+ ball:{at:'4',passes:[{t:[.4,1.3],to:'1'},{t:[1.7,2.5],to:'6'},{t:[2.9,3.7],to:'5'},{t:[4.2,4.8],to:'3'},{t:[5.9,7.8],to:'11',c:'jump'},{t:[9.8,10.4],p:[105.6,36.8]}]},marks:[],
+ cap:[[0,'<b>바르셀로나 4-1 셀타 비고, 2026.12.05.</b> 골은 골키퍼에게 돌린 공에서 시작했다.'],[1.7,'골키퍼 가르시아, 로드리, 에릭 가르시아를 거쳐 공을 측면으로 옮긴다.'],[4.9,'<b>칸셀루의 점프 패스.</b> 갈래 C다. 약 44m를 건너뛰어 윙어에게 바로 넣는다.'],[8,'고든이 안으로 꺾어 먼 쪽 구석으로 마무리했다.']]};
+SCENES.city={cropY:[0,52],tab:'맨체스터 시티전 10분',alt:'맨체스터 시티전 10분 34초 재구성',T:7,crop:[15,95],
+ P:{'3':[35,5],'11':[70,9],'10':[48,36],'9':[66,37],'6':[36,30],'5':[27,20],o7:[43,2.8],o6:[40,31],o5:[51,36],o4:[71,14],oB:[69,38],oGK:[99,34],o9:[31,23]},hi:['3','11','10'],tags:{'3':['마르틴',-1,1],'11':['고든',-1,1],'10':['올모',1,-1],o4:['게히',1,-1]},
+ moves:[['11',.4,2.3,53,10,1],['o4',.6,2.5,55.2,14,1],['o7',.4,2.2,38.6,2.8],['10',2.0,5.4,71,19,1],['o5',3.2,5.6,66,23]],
+ ball:{at:'3',passes:[{t:[2.3,3.2],to:'11',c:'jump'},{t:[3.8,5.3],to:'10',q:-.08}]},marks:[{k:'zone',r:[62,8,20,18],t:[2]}],
+ cap:[[0,'<b>바르셀로나 2-1 맨체스터 시티, 2026.12.08.</b> 시티는 사람을 맡아 높이 압박했다.'],[2.3,'이번에 내려온 선수는 스트라이커가 아니라 윙어 고든이다. 게히가 따라 나온다.'],[3.8,'<b>올모가 비운 자리로 뛴다.</b> 배우는 모두 바뀌었고 순서는 같다.']]};
+(function(){
+const NS='http://www.w3.org/2000/svg';
+const E=(n,a,p,t)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;if(p)p.appendChild(e);return e};
+const ease=u=>u<=0?0:u>=1?1:u*u*(3-2*u);
+const CLK=window.__tpClock={t0:performance.now(),paused:false,at:0};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function posFn(sc){
+  const mv={};(sc.moves||[]).forEach(m=>{(mv[m[0]]=mv[m[0]]||[]).push(m)});
+  Object.values(mv).forEach(a=>a.sort((x,y)=>x[1]-y[1]));
+  return (id,t)=>{let p=sc.P[id].slice();for(const m of mv[id]||[]){if(t<=m[1])break;const u=ease((t-m[1])/(m[2]-m[1]));p=[p[0]+(m[3]-p[0])*u,p[1]+(m[4]-p[1])*u];if(t<m[2])break}return p}
+}
+function q(a,c,b,u){const v=1-u;return [v*v*a[0]+2*v*u*c[0]+u*u*b[0],v*v*a[1]+2*v*u*c[1]+u*u*b[1]]}
+function ctrl(a,b,k){const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,dx=b[0]-a[0],dy=b[1]-a[1];return [mx-dy*k,my+dx*k]}
+function mount(root,scenes,opt){
+  let cur=0,t=0,playing=false,last=0,raf=0,inview=false,userPaused=false,R=null,port=null;
+  root.classList.add('tp');
+  const multi=scenes.length>1;let tabs=null;
+  if(multi){tabs=document.createElement('div');tabs.className='tp-tabs';tabs.setAttribute('role','tablist');
+    scenes.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.textContent=s.tab;b.onclick=()=>{cur=i;userPaused=false;load();t=0;play()};tabs.appendChild(b)});root.appendChild(tabs)}
+  const stage=document.createElement('div');stage.className='tp-stage';root.appendChild(stage);
+  const cap=document.createElement('div');cap.className='tp-cap';
+  const bar=document.createElement('div');bar.className='tp-bar';
+  const isStatic=()=>!scenes[cur].T;
+  const bPlay=document.createElement('button');bPlay.type='button';
+  const steps=document.createElement('div');steps.className='tp-steps';
+  const prog=document.createElement('div');prog.className='tp-prog';const pi=document.createElement('i');prog.appendChild(pi);
+  prog.onclick=e=>{const r=prog.getBoundingClientRect();t=(e.clientX-r.left)/r.width*scenes[cur].T;draw()};
+  bar.append(bPlay,steps,prog);
+  if(!opt.still&&!opt.sync){root.appendChild(bar)} root.appendChild(cap);
+  bPlay.onclick=()=>{if(playing){pause();userPaused=true}else{userPaused=false;if(t>=scenes[cur].T)t=0;play()}};
+  const isP=()=>root.clientWidth<600&&!(opt.sync&&innerWidth>760);
+  function M(p){return port?[p[1]*10,(105-p[0])*10]:[p[0]*10,p[1]*10]}
+  function load(){
+    const sc=scenes[cur];port=isP();
+    if(tabs)[...tabs.children].forEach((b,i)=>b.setAttribute('aria-selected',i===cur));
+    stage.innerHTML='';steps.innerHTML='';
+    const c=sc.crop||[0,105],cy=sc.cropY||[0,68],pad=14;
+    const vb=port?[cy[0]*10-pad,(105-c[1])*10-pad,(cy[1]-cy[0])*10+2*pad,(c[1]-c[0])*10+2*pad]:[c[0]*10-pad,cy[0]*10-pad,(c[1]-c[0])*10+2*pad,(cy[1]-cy[0])*10+2*pad];
+    const svg=E('svg',{viewBox:vb.join(' '),role:'img','aria-label':sc.alt||sc.tab||'전술 도식'},stage);
+    svg.classList.toggle('port',port);
+    const defs=E('defs',{},svg);
+    const id='m'+Math.random().toString(36).slice(2,7);
+    [['v','var(--void)'],['k','var(--char)'],['g','var(--opp)']].forEach(([k,f])=>{const m=E('marker',{id:id+k,viewBox:'0 0 10 10',refX:8,refY:5,markerWidth:port?6:5.5,markerHeight:port?6:5.5,orient:'auto-start-reverse'},defs);E('path',{d:'M0,0L10,5L0,10z',style:'fill:'+f},m)});
+    const rect=(x,y,w,h,cls,par)=>{const a=M([x,y]),b=M([x+w,y+h]);return E('rect',{x:Math.min(a[0],b[0]),y:Math.min(a[1],b[1]),width:Math.abs(a[0]-b[0]),height:Math.abs(a[1]-b[1]),class:cls},par)};
+    const line=(x1,y1,x2,y2,cls,par)=>{const a=M([x1,y1]),b=M([x2,y2]);return E('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],class:cls},par)};
+    const gp=E('g',{},svg);
+    rect(0,0,105,68,'ln',gp);line(52.5,0,52.5,68,'ln',gp);const cc=M([52.5,34]);E('circle',{cx:cc[0],cy:cc[1],r:91.5,class:'ln'},gp);
+    rect(0,13.84,16.5,40.32,'ln',gp);rect(0,24.84,5.5,18.32,'ln',gp);rect(88.5,13.84,16.5,40.32,'ln',gp);rect(99.5,24.84,5.5,18.32,'ln',gp);
+    rect(-1.2,30.34,1.2,7.32,'ln',gp);rect(105,30.34,1.2,7.32,'ln',gp);
+    if(sc.lanes)[13.84,24.84,43.16,54.16].forEach(y=>line(0,y,105,y,'lane',gp));
+    if(sc.thirds)[35,70].forEach(x=>line(x,0,x,68,'lane',gp));
+    const gz=E('g',{},svg),gl=E('g',{},svg),go=E('g',{},svg),gpl=E('g',{},svg),gb=E('g',{},svg),gtag=E('g',{},svg),gt=E('g',{},svg);
+    const pos=posFn(sc);const marks=[];
+    const pt=(p,tt)=>Array.isArray(p)?p:pos(p,tt);
+    (sc.marks||[]).forEach(m=>{if(port&&m.np)return;const g=E('g',{},m.k==='text'?gt:(m.k==='zone'||m.k==='circ'||m.k==='cone')?gz:gl);let upd=null;
+      if(m.k==='zone'){rect(m.r[0],m.r[1],m.r[2],m.r[3],m.c||'void',g)}
+      if(m.k==='circ'){const a=M(m.p);E('circle',{cx:a[0],cy:a[1],r:m.r*10,class:m.c||'void'},g)}
+      if(m.k==='line'){const pth=E('path',{class:'mk '+(m.c||'dash-v'),'marker-end':m.noarrow?'':'url(#'+id+(m.h||'v')+')'},g);upd=tt=>{const a=pt(m.a,tt),b=pt(m.b,tt),c=ctrl(a,b,m.q||0),A=M(a),B=M(b),C=M(c);pth.setAttribute('d',`M${A}Q${C} ${B}`)}}
+      if(m.k==='cone'){const w=(m.w||24)*Math.PI/180,D=(m.dir||0)*Math.PI/180,len=m.len||34;
+        const rs=[1,.72,.46].map(()=>E('path',{class:'cone'},g)),ed=[-1,1].map(()=>E('path',{class:'blink'},g));
+        upd=tt=>{const c=pos(m.id,tt),at=(r,a)=>M([c[0]+r*Math.cos(a),c[1]+r*Math.sin(a)]);
+          rs.forEach((p,i)=>{const r=len*[1,.72,.46][i];let s='M'+M(c);for(let k=0;k<=10;k++)s+='L'+at(r,D-w+2*w*k/10);p.setAttribute('d',s+'Z')});
+          ed.forEach((p,i)=>{const a=D+(i?w:-w);p.setAttribute('d','M'+at(2.3,a)+'L'+at(7,a))})}}
+      if(m.k==='x'){const a=M(m.p);E('path',{d:`M${a[0]-11},${a[1]-11}l22,22M${a[0]+11},${a[1]-11}l-22,22`,class:'xx'},g)}
+      if(m.k==='ring'){const c=E('circle',{r:27,class:'ring'},g);upd=tt=>{const a=M(pos(m.id,tt));c.setAttribute('cx',a[0]);c.setAttribute('cy',a[1])}}
+      if(m.k==='text'){const a=M(m.p),pp=port&&m.pp?M(m.pp):a;const lines=String(m.s).split('\n');const tx=E('text',{x:pp[0],y:pp[1],class:'tt '+(m.c||''),'text-anchor':(port&&m.pa)||m.an||'middle'},g);lines.forEach((l,i)=>E('tspan',{x:pp[0],dy:i?'1.25em':0},tx,l))}
+      marks.push({m,g,upd})});
+    const trails=(sc.moves||[]).filter(m=>m[5]).map(m=>{const pth=E('path',{class:'trail '+(m[0][0]==='o'?'to':'tu')},gl);return {m,pth}});
+    const passes=(sc.ball?.passes||[]).map(p=>{const pth=E('path',{class:'pass '+(p.c||'')},gl);return {p,pth}});
+    const pl={},tl={};Object.keys(sc.P).forEach(k=>{const o=k[0]==='o',g=E('g',{},o?go:gpl);const r=port?19:17;
+      E('circle',{r,class:o?'opp':'us'+(sc.hi&&sc.hi.includes(k)?' hi':'')},g);if(!o)E('text',{class:'us-t'},g,k);else if(k==='oGK')E('text',{class:'op-t'},g,'GK');
+      const tg=sc.tags&&sc.tags[k];if(tg)tl[k]=E('g',{},gtag),E('text',{class:'tag-t','text-anchor':'middle',y:((port&&tg[2])||tg[1]||-1)>0?(port?46:40):(port?-28:-25)},tl[k],tg[0]);pl[k]=g});
+    const ball=sc.ball?E('circle',{r:port?9.5:8.5,class:'ball'},gb):null;
+    R={sc,pos,marks,trails,passes,pl,tl,ball,pt};
+    if(!opt.still&&sc.T){bar.style.display='';(sc.cap||[]).forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.textContent=i+1;b.setAttribute('aria-label',(i+1)+'단계');b.onclick=()=>{t=c[0]+.001;userPaused=false;play()};steps.appendChild(b)})}else bar.style.display='none';
+    draw();
+  }
+  function draw(){
+    const {sc,pos,marks,trails,passes,pl,tl,ball}=R;const tt=sc.T?Math.min(t,sc.T):0;
+    for(const k in pl){const a=M(pos(k,tt));pl[k].setAttribute('transform',`translate(${a[0]},${a[1]})`);if(tl[k])tl[k].setAttribute('transform',`translate(${a[0]},${a[1]})`)}
+    trails.forEach(({m,pth})=>{if(tt<=m[1]){pth.setAttribute('d','');return}const a=M(pos(m[0],m[1])),b=M(pos(m[0],Math.min(tt,m[2])));pth.setAttribute('d',`M${a}L${b}`);pth.style.opacity=tt>m[2]+1.2?.22:1});
+    marks.forEach(({m,g,upd})=>{const a=m.t?m.t[0]:-1,b=m.t?(m.t[1]??1e9):1e9;const o=Math.max(0,Math.min(1,(tt-a)/.35,(b-tt)/.35));g.style.opacity=sc.T&&m.t?o:1;if(upd)upd(tt)});
+    if(ball){let hold=sc.ball.at,bp=null;passes.forEach(o=>o.pth.setAttribute('d',''));for(const {p,pth} of passes){if(tt<=p.t[0]){pth.setAttribute('d','');continue}
+        const a=Array.isArray(hold)?hold:pos(hold,p.t[0]),b=p.p||pos(p.to,p.t[1]),c=ctrl(a,b,p.q||0),u=Math.min(1,(tt-p.t[0])/(p.t[1]-p.t[0])),e=u*(1.25-.25*u);
+        const m1=[a[0]+(c[0]-a[0])*e,a[1]+(c[1]-a[1])*e],end=q(a,c,b,e);pth.setAttribute('d',`M${M(a)}Q${M(m1)} ${M(end)}`);pth.style.opacity=u<1?1:.55;
+        if(u<1){bp=end;hold=p.to||p.p;break}hold=p.to||p.p}
+      if(!bp)bp=Array.isArray(hold)?hold:(h=>[h[0]+1.5,h[1]+1.3])(pos(hold,tt));
+      const s=M(bp);ball.setAttribute('cx',s[0]);ball.setAttribute('cy',s[1])}
+    const cs=sc.cap||[];let ci=0;cs.forEach((c,i)=>{if(tt>=c[0])ci=i});
+    if(cs.length){const h=(sc.T&&cs.length>1?`<span class="n">${ci+1}/${cs.length}</span>`:'')+cs[ci][1];if(cap.innerHTML!==h)cap.innerHTML=h;cap.style.display=''}else cap.style.display='none';
+    [...steps.children].forEach((b,i)=>b.setAttribute('aria-current',i===ci));
+    if(sc.T)pi.style.width=(tt/sc.T*100)+'%';
+    bPlay.textContent=playing?'멈춤':'재생';
+  }
+  function tick(ts){if(!playing)return;if(opt.sync){const T=scenes[cur].T;t=CLK.paused?t:((ts-CLK.t0)/1000)%(T+2);draw();raf=requestAnimationFrame(tick);return}const dt=Math.min(.05,(ts-last)/1000);last=ts;t+=dt*(opt.speed||1);const T=scenes[cur].T;if(t>T+2)t=0;draw();raf=requestAnimationFrame(tick)}
+  function play(){if(isStatic()||playing){draw();return}playing=true;last=performance.now();raf=requestAnimationFrame(tick);draw()}
+  function pause(){playing=false;cancelAnimationFrame(raf);draw()}
+  load();if(reduce&&!isStatic()){t=scenes[cur].T;userPaused=true;draw()}
+  new IntersectionObserver(es=>{inview=es[0].isIntersecting;if(inview){if(!userPaused)play()}else if(playing)pause()},{threshold:.35}).observe(stage);
+  addEventListener('resize',()=>{if(isP()!==port)load()});
+  root._tp={seek:(i,x)=>{cur=i;userPaused=true;playing=false;load();t=x;draw()},n:scenes.length,T:i=>scenes[i].T};
+}
+document.querySelectorAll('[data-scenes]').forEach(el=>mount(el,el.dataset.scenes.split(',').map(k=>SCENES[k]),{still:el.hasAttribute('data-still'),sync:el.hasAttribute('data-sync'),speed:1}));
+document.querySelectorAll('[data-syncbtn]').forEach(b=>{b.onclick=()=>{const n=performance.now();if(CLK.paused){CLK.t0+=n-CLK.at;CLK.paused=false;b.textContent='멈춤'}else{CLK.paused=true;CLK.at=n;b.textContent='재생'}};if(reduce)b.style.display='none'});
+})();
+</script></body></html>

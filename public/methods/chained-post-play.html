@@ -1,0 +1,265 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Chained Post-Play | Jin</title><meta name="description" content="We create two pivots. If they close one, we play the other, and the ball comes back first time to a 6 who already faces forward. As long as it is agreed beforehand, it works under a press and against a deep block."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"><style>:root{color-scheme:light;--stage:#fff;--stage-2:#f5f7f6;--ink:#14181a;--ink-2:rgba(20,24,26,.76);--ink-3:rgba(20,24,26,.6);--ink-4:rgba(20,24,26,.40);--edge:rgba(20,24,26,.09);--edge-2:rgba(20,24,26,.16);--char:#171512;--void:#d2462b;--void-t:#b93a21;--void-soft:rgba(210,70,43,.13);--opp:#5f6f7e;--pitch:#f2f5f3;--pitch-line:rgba(20,24,26,.20);
+--f-display:"Space Grotesk","Noto Sans KR",-apple-system,sans-serif;--f-body:"Inter","Noto Sans KR",-apple-system,"Apple SD Gothic Neo",sans-serif;--f-mono:"JetBrains Mono","Noto Sans KR",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+body{background:var(--stage);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.78;margin:0;word-break:keep-all;overflow-wrap:break-word}
+.band{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.band.raised{background:var(--stage-2)}.band.signal{background:var(--char);color:#fff}
+.inner{max-width:1080px;margin:0 auto;padding-block:72px}
+.col{max-width:680px}
+h1,h2,h3{font-family:var(--f-display);font-weight:600;letter-spacing:-.022em;line-height:1.24;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.3rem,6.2vw,4.1rem);font-weight:700}
+h2{font-size:clamp(1.55rem,3.4vw,2.15rem);margin-bottom:18px}
+h3{font-size:1.15rem;margin:0 0 6px}
+p{margin:0 0 14px;color:var(--ink-2)}p strong,td strong,li strong{color:var(--ink);font-weight:600}
+.kicker,.secno,.back,.meta,.k{font-family:var(--f-mono)}
+.kicker{font-size:.76rem;color:var(--ink-3);margin-bottom:18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.draft{font-size:.72rem;color:var(--void-t);border:1px solid var(--void);border-radius:3px;padding:1px 7px}
+.back{font-size:.76rem;color:var(--ink-3);text-decoration:none;display:inline-block;margin-bottom:28px}.back:hover{color:var(--ink)}
+.en{font-family:var(--f-mono);color:var(--ink-3);margin-top:12px;font-size:.96rem}
+.thesis{font-family:var(--f-display);font-size:clamp(1.15rem,2.5vw,1.5rem);font-weight:500;color:var(--ink);line-height:1.55;margin:26px 0 0;max-width:760px}
+.meta{font-size:.8rem;color:var(--ink-3);margin-top:18px}
+.secno{font-size:.8rem;color:var(--ink-3);display:block;margin-bottom:8px}
+.signal p{color:rgba(255,255,255,.84)}.signal strong{color:#fff}.signal .secno{color:rgba(255,255,255,.66)}
+.note{font-size:.86rem;color:var(--ink-3)}
+.fig{margin:34px 0 0}
+.fig>figcaption{font-size:.88rem;color:var(--ink-3);margin-top:10px;max-width:680px}
+figure{margin:34px 0 0}
+/* player */
+.tp{background:var(--stage);border:1px solid var(--edge-2);border-radius:6px;overflow:hidden}
+.tp-tabs{display:flex;border-bottom:1px solid var(--edge-2)}
+.tp-tabs button{flex:1 1 0;font:500 .86rem var(--f-body);background:transparent;border:0;border-right:1px solid var(--edge);padding:12px 8px;color:var(--ink-3);cursor:pointer;min-height:44px}
+.tp-tabs button:last-child{border-right:0}
+.tp-tabs button[aria-selected=true]{color:var(--ink);background:var(--stage-2);box-shadow:inset 0 -2px 0 var(--char);font-weight:600}
+.tp-stage{background:var(--pitch);padding:8px}.tp-stage svg{width:100%;height:auto;display:block}
+.tp-bar{display:flex;align-items:center;gap:12px;padding:8px 14px;border-top:1px solid var(--edge-2)}
+.tp-bar button{font:500 .8rem var(--f-body);border:1px solid var(--edge-2);background:var(--stage);border-radius:4px;cursor:pointer;color:var(--ink);min-height:36px;padding:0 12px}
+.tp-bar button:hover{border-color:var(--ink-3)}
+.tp-steps{display:flex;gap:4px}.tp-steps button{padding:0;width:32px;font-family:var(--f-mono)}
+.tp-steps button[aria-current=true]{background:var(--char);color:#fff;border-color:var(--char)}
+.tp-prog{flex:1;height:20px;position:relative;cursor:pointer;min-width:30px}
+.tp-prog::before{content:"";position:absolute;left:0;right:0;top:9px;height:3px;background:var(--edge-2);border-radius:2px}
+.tp-prog i{position:absolute;left:0;top:9px;height:3px;background:var(--char);border-radius:2px}
+.tp-cap{padding:14px 18px 16px;font-size:.98rem;line-height:1.6;color:var(--ink-2);min-height:5em;border-top:1px solid var(--edge)}
+.tp-cap b{color:var(--ink)}.tp-cap .n{font-family:var(--f-mono);font-size:.76rem;color:var(--ink-3);margin-right:10px}
+[data-still] .tp-cap{min-height:0}
+/* svg */
+svg .ln{fill:none;stroke:var(--pitch-line);stroke-width:1.6}svg .lane{stroke:var(--pitch-line);stroke-width:1.4;stroke-dasharray:3 6}
+svg .us{fill:var(--char)}svg .us.hi{stroke:var(--void);stroke-width:4}
+svg .us-t{fill:#fff;font:600 16px var(--f-mono);text-anchor:middle;dominant-baseline:central}
+svg .opp{fill:#fff;stroke:var(--opp);stroke-width:3.4}svg .op-t{fill:var(--opp);font:600 12px var(--f-mono);text-anchor:middle;dominant-baseline:central}
+svg .ball{fill:#fff;stroke:var(--ink);stroke-width:3}
+svg rect.void,svg circle.void{fill:var(--void-soft);stroke:var(--void);stroke-width:2;stroke-dasharray:7 6}
+svg rect.safe{fill:rgba(20,24,26,.07);stroke:var(--ink-4);stroke-width:2;stroke-dasharray:7 6}
+svg rect.core{fill:none;stroke:var(--char);stroke-width:2;stroke-dasharray:4 5}
+svg .mk{fill:none;stroke-width:3.4}svg .dash-v{stroke:var(--void);stroke-dasharray:9 7}svg .dash-g{stroke:var(--opp);stroke-dasharray:9 7}svg .dash-k{stroke:var(--char);stroke-dasharray:9 7}
+svg .solid-v{stroke:var(--void);stroke-width:4.5}svg .solid-k{stroke:var(--char);stroke-width:3.6}svg .thick{stroke-width:6}svg .thin{stroke:var(--ink-4);stroke-width:1.6;stroke-dasharray:3 5}
+svg .xx{fill:none;stroke:var(--opp);stroke-width:5;stroke-linecap:round}
+svg .trail{fill:none;stroke-width:3;stroke-dasharray:3 8;stroke-linecap:round}svg .tu{stroke:var(--char)}svg .to{stroke:var(--opp)}
+svg .pass{fill:none;stroke:var(--char);stroke-width:3.4}svg .pass.jump{stroke:var(--void);stroke-width:5.5}
+svg .tt,svg .tag-t{font:600 19px var(--f-body);fill:var(--ink);paint-order:stroke;stroke:var(--pitch);stroke-width:6;stroke-linejoin:round}
+svg .tt.v{fill:var(--void-t)}svg .tt.mut{fill:var(--opp)}svg .tt.big{font-size:23px;font-weight:700}
+svg .tag-t{font-size:17px}
+svg.port .tt{font-size:25px}svg.port .tt.big{font-size:30px}svg.port .tag-t{font-size:23px}svg.port .us-t{font-size:18px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:.84rem;color:var(--ink-3);margin-top:12px}.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--char)}.legend i.o{background:#fff;border:2.5px solid var(--opp)}.legend i.p{height:0;width:22px;border-radius:0;background:none;border-top:4px solid var(--void)}.legend i.r{height:0;width:22px;border-radius:0;background:none;border-top:3px dotted var(--char)}
+/* tables */
+.tbl{overflow-x:auto;margin:30px 0 0}table{border-collapse:collapse;width:100%;font-size:.93rem;min-width:600px;line-height:1.6}
+th,td{text-align:left;vertical-align:top;padding:12px 14px 12px 0;border-bottom:1px solid var(--edge-2);color:var(--ink-2)}
+th{font-weight:600;font-size:.84rem;color:var(--ink);border-bottom:1px solid var(--ink)}td:first-child{color:var(--ink);font-weight:600;white-space:nowrap}
+td.hl,th.hl{background:var(--void-soft);padding-left:14px}
+/* gantt */
+.gantt{margin-top:32px;border-top:1px solid var(--ink)}
+.gr{display:grid;grid-template-columns:104px repeat(5,minmax(0,1fr));align-items:stretch;border-bottom:1px solid var(--edge-2)}
+.gr>div{padding:10px 4px;min-width:0}.gr .who{font-weight:600;font-size:.92rem;align-self:center}
+.gr.head>div{font-size:.84rem;color:var(--ink-3);text-align:center}.gr.head>.jp{color:var(--void-t);font-weight:700}
+.gb{border-radius:4px;font-size:.84rem;line-height:1.35;padding:9px 8px!important;margin:8px 2px;text-align:center;background:var(--char);color:#fff;align-self:center}
+.gb.v{background:var(--void-t)}.gb.g{background:#dfe4e2;color:var(--ink)}
+@media(max-width:640px){.gr{grid-template-columns:62px repeat(5,minmax(0,1fr))}.gr .who{font-size:.8rem}.gb{font-size:.74rem;padding:7px 3px!important;margin:6px 1px}.gr.head>div{font-size:.72rem}.gr>div{padding:8px 1px}}
+/* roles */
+.roles{list-style:none;padding:0;margin:30px 0 0;border-top:1px solid var(--ink)}
+.roles li{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1fr);gap:8px 24px;padding:16px 0;border-bottom:1px solid var(--edge-2);font-size:.95rem;line-height:1.6;color:var(--ink-2)}
+.roles b{color:var(--ink)}.roles .q{color:var(--ink)}
+@media(max-width:700px){.roles li{grid-template-columns:1fr}}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}@media(max-width:860px){.two{grid-template-columns:1fr;gap:20px}.inner{padding-block:52px}}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:28px;border-top:1px solid var(--ink)}
+.stats div{padding-top:14px}.stats .v{font-family:var(--f-display);font-size:clamp(1.5rem,4vw,2.1rem);font-weight:700;line-height:1.2}.stats p{font-size:.88rem;margin:4px 0 0;line-height:1.55}
+@media(max-width:560px){.stats{gap:14px}.stats p{font-size:.8rem}}
+.src{font-size:.86rem;color:var(--ink-3)}.src li{color:var(--ink-3);margin-bottom:6px}.src a{color:var(--ink-2)}
+:focus-visible{outline:2px solid var(--char);outline-offset:2px}
+
+td.hl+td,th.hl+th{padding-left:14px}
+.tbl.fit table{min-width:0}@media(max-width:560px){.tbl.fit td:first-child{white-space:normal}.tbl.fit table{font-size:.86rem}.tbl.fit th,.tbl.fit td{padding-right:8px}}
+.bars{margin-top:32px;max-width:760px;border-top:1px solid var(--ink);padding-top:14px}.bt{font-weight:600;font-size:.98rem;margin-bottom:12px;line-height:1.5}
+.br{display:grid;grid-template-columns:150px minmax(0,1fr) 48px;gap:12px;align-items:center;margin-bottom:8px;font-size:.94rem}.bw{height:22px;background:var(--edge);display:block}.bw i{display:block;height:100%}.bw .k{background:var(--char)}.bw .v{background:var(--void)}.br b{font-family:var(--f-display);font-size:1.1rem}
+.bars .note{margin:10px 0 0}@media(max-width:560px){.br{grid-template-columns:112px minmax(0,1fr) 44px;gap:8px;font-size:.86rem}}
+
+svg .cone{fill:var(--char);opacity:.085}svg .blink{fill:none;stroke:var(--char);stroke-width:5;stroke-linecap:round}
+.bars .so{font-weight:600;color:var(--ink);margin:12px 0 0;font-size:1.02rem;line-height:1.55}.so2{font-weight:600;color:var(--ink);margin-top:14px;max-width:680px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:32px}@media(max-width:760px){.pair{grid-template-columns:1fr}}
+.pair h4{font-family:var(--f-display);font-size:1.1rem;margin:0 0 10px;font-weight:600}.pair .bad h4{color:var(--ink-3)}.pair .tp-cap{min-height:5.4em}
+.syncbtn{font:500 .84rem var(--f-body);border:1px solid var(--edge-2);background:var(--stage);border-radius:4px;cursor:pointer;color:var(--ink);min-height:40px;padding:0 16px;margin-top:12px}
+.opp{margin-top:30px;border-top:1px solid var(--ink)}
+.opp>div{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--edge-2);line-height:1.5}
+.opp .h{font-size:.86rem;color:var(--ink-3);padding:9px 0}.opp .a{color:var(--ink-2)}.opp .r{color:var(--void-t);font-weight:600}.opp svg{width:34px;height:12px;display:block}
+.signal .thx{font-family:var(--f-display);font-size:1.15rem;color:#fff}
+
+.sum{list-style:none;counter-reset:s;padding:0;margin:28px 0 30px;border-top:1px solid rgba(255,255,255,.4)}
+.sum li{display:grid;grid-template-columns:170px minmax(0,1fr);gap:6px 24px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.84);margin:0}
+.sum b{font-family:var(--f-display);font-size:1.2rem;color:#fff;font-weight:600}.sum span{max-width:640px}@media(max-width:640px){.sum li{grid-template-columns:1fr}}
+
+.inner{padding-block:60px}h1{font-size:clamp(2.1rem,5.4vw,3.5rem)}
+.steps{list-style:none;padding:0;margin:24px 0 0;border-top:1px solid var(--ink);display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.steps li{padding:16px 22px 18px 0;font-size:.95rem;line-height:1.65;color:var(--ink-2)}
+.steps .no{font-family:var(--f-mono);font-size:.8rem;color:var(--ink-3);display:block;margin-bottom:6px}
+.steps b{display:block;font-family:var(--f-display);font-size:1.1rem;color:var(--ink);line-height:1.35;margin-bottom:6px}
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr}.steps li{border-bottom:1px solid var(--edge-2)}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}.steps li{padding:14px 0}}
+.agree{list-style:none;padding:0;margin:18px 0 0;border-top:1px solid var(--ink)}
+.agree li{padding:13px 0;border-bottom:1px solid var(--edge-2);line-height:1.6;color:var(--ink)}
+.opp{margin-top:18px}.two h2{font-size:clamp(1.35rem,2.6vw,1.7rem);margin:0}
+.limit{max-width:760px;margin:44px 0 0}.limit .note{margin-top:10px}
+.more{margin-top:34px;border-top:1px solid var(--edge-2);padding-top:16px;display:flex;flex-direction:column;gap:2px}
+.more a{color:var(--ink);font-weight:600;font-size:.96rem;text-underline-offset:4px;text-decoration-color:var(--ink-4);padding:7px 0;align-self:flex-start}.more a:hover{text-decoration-color:var(--ink)}
+.tp-cap{min-height:4.6em}
+</style></head><body><section class="band"><div class="inner">
+<a class="back" href="/en/kpi-lab/methods" target="_top">← New Approach to the Game</a>
+<div class="kicker">Against a press, and against a deep block</div>
+<h1>Chained Post-Play</h1>
+<p class="thesis">We create two pivots. If they close one, we play the other, and the ball comes back first time to a 6 who already faces forward. As long as it is agreed beforehand, it works under a press and against a deep block.</p>
+<figure class="fig"><div data-scenes="press,deep"></div><div class="legend"><span><i></i>Us (role numbers)</span><span><i class="o"></i>Opponents</span><span><i class="p"></i>Key pass</span><span><i class="r"></i>Off-the-ball run</span></div><figcaption>One agreement, two situations. Use the tabs to compare.</figcaption></figure>
+</div></section>
+<section class="band raised"><div class="inner">
+<h2>The sequence</h2>
+<ol class="steps"><li><span class="no">1</span><b>Pause</b>The centre-back or keeper holds the ball. When the press comes, a crack opens in their shape. Against a deep block, the pivots’ movement opens it.</li><li><span class="no">2</span><b>Two pivots move</b>Pivot 1 is the striker. Pivot 2 is a winger or an attacker from the second line. The centre-back picks the better one.</li><li><span class="no">3</span><b>First time to the 6</b>The 6 never turns. He receives on the move, so he faces forward from the start.</li><li><span class="no">4</span><b>Switch, support or run</b>The other pivot supports or runs in behind. The 6 sees it and chooses.</li></ol>
+</div></section>
+<section class="band"><div class="inner">
+<div class="two"><div><h2>What the players agree to</h2><ul class="agree"><li>Both pivots move at the same time.</li><li>A pivot lays it off first time.</li><li>The 6 starts forward before the pass is played.</li></ul></div>
+<div><h2>Their choice, our opposite</h2><div class="opp"><div><span class="a">The midfielder closes pivot 1</span><svg viewBox="0 0 34 12" aria-hidden="true"><path d="M0 6h26" stroke="currentColor" stroke-width="2" style="stroke:var(--void)"/><path d="M24 1l9 5-9 5z" style="fill:var(--void)"/></svg><span class="r">Play pivot 2</span></div><div><span class="a">The midfielder closes pivot 2</span><svg viewBox="0 0 34 12" aria-hidden="true"><path d="M0 6h26" stroke="currentColor" stroke-width="2" style="stroke:var(--void)"/><path d="M24 1l9 5-9 5z" style="fill:var(--void)"/></svg><span class="r">Play pivot 1</span></div><div><span class="a">A centre-back follows the pivot</span><svg viewBox="0 0 34 12" aria-hidden="true"><path d="M0 6h26" stroke="currentColor" stroke-width="2" style="stroke:var(--void)"/><path d="M24 1l9 5-9 5z" style="fill:var(--void)"/></svg><span class="r">Someone runs in behind him</span></div></div></div></div>
+<div class="limit"><h3>The condition</h3><p>The weak point is the moment we lose it. One late approach and we are countered, so the press after the loss is part of the agreement.</p></div>
+<nav class="more" aria-label="Read more"><a href="/en/match-analysis/essays/chained-post-play" target="_top">Tactical term: Chained Post-Play</a><a href="/en/kpi-lab/methods/jump-pass" target="_top">Method: The Jump Pass</a></nav>
+</div></section><script>const LANG='en';const L=(k,e)=>LANG==='ko'?k:e;
+const SCENES={};
+const GKO=[99,34];
+
+SCENES.press={tab:L('압박을 받을 때','Under a press'),alt:L('압박 속 연쇄적 포스트 플레이','Chained post-play under a press'),T:12,crop:[0,100],
+ P:{'1':[9,34],'5':[20,24],'4':[20,46],'3':[32,5],'2':[32,63],'6':[30,37],'8':[43,49],'10':[56,46],'9':[63,33],'11':[65,9],'7':[68,61],o9:[32,27],o10:[25,42],o7:[38,9],o6:[34,35],o5:[46,45],o8:[58,48],o2:[69,8],o4:[66,32],oB:[71,41],o3:[72,62],oGK:GKO},
+ hi:['5','6','9','11'],tags:{'9':[L('1기점','Pivot 1'),1,1],'11':[L('2기점','Pivot 2'),-1,-1],'6':[L('3선','The 6'),1,1]},
+ moves:[['o9',.3,2.2,23.4,27.6],['o6',1.0,2.8,28.5,29.5],['9',1.6,3.6,47,32,1],['o4',1.8,3.8,50,34.6,1],['11',1.6,3.6,48,17,1],['o2',1.8,3.9,51.2,15.6,1],
+  ['6',3.8,5.9,40.5,29,1],['o6',4.4,6.2,34,30],['6',6.2,8,47,26],['o6',6.4,8.2,40,30],['9',6,9.6,75,25,1],['o4',6.6,10,71.5,30.5],['oB',6.2,9,79,40],['3',5.6,9,58,5,1],['7',6,9,79,60,1],['o3',6.3,9.2,80,55]],
+ ball:{at:'5',passes:[{t:[3.6,4.8],to:'11',c:'jump'},{t:[5.0,5.9],to:'6'}]},
+ marks:[{k:'text',p:[20,16.5],pp:[13.5,20],s:L('멈춘다','Pause'),c:'v',t:[.4,2.6]},{k:'line',a:'5',b:'9',c:'dash-g',h:'g',t:[2.6,3.8]},{k:'line',a:'5',b:'11',c:'dash-v',t:[2.6,3.7]},{k:'cone',id:'6',w:27,len:36,t:[5.9]},{k:'line',a:'6',b:'9',c:'dash-k',h:'k',t:[8.4]},{k:'line',a:'6',b:'7',c:'dash-k',h:'k',t:[8.4]},{k:'line',a:'6',b:'3',c:'dash-k',h:'k',t:[8.4]}],
+ cap:[[0,L('<b>센터백이 멈춘다.</b> 상대가 튀어나오면 누군가의 자리가 깨진다.','<b>The centre-back pauses.</b> When they jump at him, someone leaves a crack.')],[1.6,L('<b>두 기점이 균열로 내려온다.</b> 센터백은 더 좋은 쪽을 고른다.','<b>Two pivots drop into the crack.</b> The centre-back picks the better one.')],[3.6,L('<b>기점은 원터치로 내준다.</b> 3선은 이미 앞으로 뛰고 있다.','<b>The pivot lays it off first time.</b> The 6 is already moving forward.')],[5.9,L('<b>돌지 않았는데 돌아선 것과 같다.</b> 전환, 지원, 침투를 보고 고른다.','<b>He never turned, yet he faces forward.</b> Switch, support or run: he picks.')]]};
+SCENES.deep={tab:L('딥블록을 만났을 때','Against a deep block'),alt:L('딥블록 앞 연쇄적 포스트 플레이','Chained post-play against a deep block'),T:9,crop:[40,105],
+ P:{'5':[56,25],'4':[56,45],'6':[62,38],'8':[71,49],'10':[77,24],'9':[86,33],'11':[81,8],'7':[81,60],'3':[66,7],'2':[64,61],o9:[63,31.5],o7:[78,14],o6:[76.5,28],o5:[76.5,41],o8:[78,54],o2:[90,12],oL:[89,23.5],o4:[89.5,34],oB:[89,45],o3:[90,56],oGK:[102,34]},
+ hi:['5','6','9','10'],tags:{'9':[L('1기점','Pivot 1'),1,-1],'10':[L('2기점','Pivot 2'),-1,1],'6':[L('3선','The 6'),1,1]},
+ moves:[['9',.5,2.4,79.5,35,1],['o4',.8,2.7,82.6,35,1],['10',.6,2.4,80,23],['6',2.4,4.4,70,31.5,1],['o9',2.8,4.6,66,34],['o5',2.6,4.2,77,41],['o6',2.6,4.2,76.8,27],['10',4.0,6.2,90,30,1],['oL',4.6,6.4,90.5,26],['9',5,7,85,38],['oB',4.4,6.4,89.8,41]],
+ ball:{at:'5',passes:[{t:[2.2,3.3],to:'9',c:'jump'},{t:[3.6,4.4],to:'6'},{t:[4.9,6.1],to:'10'}]},
+ marks:[{k:'zone',r:[84,27,9,13],t:[1.8,6.4]},{k:'text',p:[88.5,34],pp:[88.5,33.5],s:L('비는 자리','The gap'),c:'v',t:[1.8,4.2]},{k:'cone',id:'6',w:24,len:20,t:[4.4,6.4]}],
+ cap:[[0,L('촘촘한 블록이다. <b>스트라이커가 등지고 내려온다.</b>','A compact block. <b>The striker drops with his back to goal.</b>')],[2.2,L('센터백이 기점을 고른다. 여기서는 1기점이다.','The centre-back picks a pivot. Here it is pivot 1.')],[3.6,L('<b>원터치로 앞을 보는 3선에게.</b>','<b>First time to the 6, who faces forward.</b>')],[4.9,L('<b>따라 나온 센터백의 자리로 2기점이 뛴다.</b>','<b>Pivot 2 runs into the space the centre-back left.</b>')]]};
+
+(function(){
+const NS='http://www.w3.org/2000/svg';
+const E=(n,a,p,t)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;if(p)p.appendChild(e);return e};
+const ease=u=>u<=0?0:u>=1?1:u*u*(3-2*u);
+const CLK=window.__tpClock={t0:performance.now(),paused:false,at:0};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function posFn(sc){
+  const mv={};(sc.moves||[]).forEach(m=>{(mv[m[0]]=mv[m[0]]||[]).push(m)});
+  Object.values(mv).forEach(a=>a.sort((x,y)=>x[1]-y[1]));
+  return (id,t)=>{let p=sc.P[id].slice();for(const m of mv[id]||[]){if(t<=m[1])break;const u=ease((t-m[1])/(m[2]-m[1]));p=[p[0]+(m[3]-p[0])*u,p[1]+(m[4]-p[1])*u];if(t<m[2])break}return p}
+}
+function q(a,c,b,u){const v=1-u;return [v*v*a[0]+2*v*u*c[0]+u*u*b[0],v*v*a[1]+2*v*u*c[1]+u*u*b[1]]}
+function ctrl(a,b,k){const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,dx=b[0]-a[0],dy=b[1]-a[1];return [mx-dy*k,my+dx*k]}
+function mount(root,scenes,opt){
+  let cur=0,t=0,playing=false,last=0,raf=0,inview=false,userPaused=false,R=null,port=null;
+  root.classList.add('tp');
+  const multi=scenes.length>1;let tabs=null;
+  if(multi){tabs=document.createElement('div');tabs.className='tp-tabs';tabs.setAttribute('role','tablist');
+    scenes.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.textContent=s.tab;b.onclick=()=>{cur=i;userPaused=false;load();t=0;play()};tabs.appendChild(b)});root.appendChild(tabs)}
+  const stage=document.createElement('div');stage.className='tp-stage';root.appendChild(stage);
+  const cap=document.createElement('div');cap.className='tp-cap';
+  const bar=document.createElement('div');bar.className='tp-bar';
+  const isStatic=()=>!scenes[cur].T;
+  const bPlay=document.createElement('button');bPlay.type='button';
+  const steps=document.createElement('div');steps.className='tp-steps';
+  const prog=document.createElement('div');prog.className='tp-prog';const pi=document.createElement('i');prog.appendChild(pi);
+  prog.onclick=e=>{const r=prog.getBoundingClientRect();t=(e.clientX-r.left)/r.width*scenes[cur].T;draw()};
+  bar.append(bPlay,steps,prog);
+  if(!opt.still&&!opt.sync){root.appendChild(bar)} root.appendChild(cap);
+  bPlay.onclick=()=>{if(playing){pause();userPaused=true}else{userPaused=false;if(t>=scenes[cur].T)t=0;play()}};
+  const isP=()=>root.clientWidth<600&&!(opt.sync&&innerWidth>760);
+  function M(p){return port?[p[1]*10,(105-p[0])*10]:[p[0]*10,p[1]*10]}
+  function load(){
+    const sc=scenes[cur];port=isP();
+    if(tabs)[...tabs.children].forEach((b,i)=>b.setAttribute('aria-selected',i===cur));
+    stage.innerHTML='';steps.innerHTML='';
+    const c=sc.crop||[0,105],cy=sc.cropY||[0,68],pad=14;
+    const vb=port?[cy[0]*10-pad,(105-c[1])*10-pad,(cy[1]-cy[0])*10+2*pad,(c[1]-c[0])*10+2*pad]:[c[0]*10-pad,cy[0]*10-pad,(c[1]-c[0])*10+2*pad,(cy[1]-cy[0])*10+2*pad];
+    const svg=E('svg',{viewBox:vb.join(' '),role:'img','aria-label':sc.alt||sc.tab||'Tactical diagram'},stage);
+    svg.classList.toggle('port',port);
+    const defs=E('defs',{},svg);
+    const id='m'+Math.random().toString(36).slice(2,7);
+    [['v','var(--void)'],['k','var(--char)'],['g','var(--opp)']].forEach(([k,f])=>{const m=E('marker',{id:id+k,viewBox:'0 0 10 10',refX:8,refY:5,markerWidth:port?6:5.5,markerHeight:port?6:5.5,orient:'auto-start-reverse'},defs);E('path',{d:'M0,0L10,5L0,10z',style:'fill:'+f},m)});
+    const rect=(x,y,w,h,cls,par)=>{const a=M([x,y]),b=M([x+w,y+h]);return E('rect',{x:Math.min(a[0],b[0]),y:Math.min(a[1],b[1]),width:Math.abs(a[0]-b[0]),height:Math.abs(a[1]-b[1]),class:cls},par)};
+    const line=(x1,y1,x2,y2,cls,par)=>{const a=M([x1,y1]),b=M([x2,y2]);return E('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],class:cls},par)};
+    const gp=E('g',{},svg);
+    rect(0,0,105,68,'ln',gp);line(52.5,0,52.5,68,'ln',gp);const cc=M([52.5,34]);E('circle',{cx:cc[0],cy:cc[1],r:91.5,class:'ln'},gp);
+    rect(0,13.84,16.5,40.32,'ln',gp);rect(0,24.84,5.5,18.32,'ln',gp);rect(88.5,13.84,16.5,40.32,'ln',gp);rect(99.5,24.84,5.5,18.32,'ln',gp);
+    rect(-1.2,30.34,1.2,7.32,'ln',gp);rect(105,30.34,1.2,7.32,'ln',gp);
+    if(sc.lanes)[13.84,24.84,43.16,54.16].forEach(y=>line(0,y,105,y,'lane',gp));
+    if(sc.thirds)[35,70].forEach(x=>line(x,0,x,68,'lane',gp));
+    const gz=E('g',{},svg),gl=E('g',{},svg),go=E('g',{},svg),gpl=E('g',{},svg),gb=E('g',{},svg),gtag=E('g',{},svg),gt=E('g',{},svg);
+    const pos=posFn(sc);const marks=[];
+    const pt=(p,tt)=>Array.isArray(p)?p:pos(p,tt);
+    (sc.marks||[]).forEach(m=>{if(port&&m.np)return;const g=E('g',{},m.k==='text'?gt:(m.k==='zone'||m.k==='circ'||m.k==='cone')?gz:gl);let upd=null;
+      if(m.k==='zone'){rect(m.r[0],m.r[1],m.r[2],m.r[3],m.c||'void',g)}
+      if(m.k==='circ'){const a=M(m.p);E('circle',{cx:a[0],cy:a[1],r:m.r*10,class:m.c||'void'},g)}
+      if(m.k==='line'){const pth=E('path',{class:'mk '+(m.c||'dash-v'),'marker-end':m.noarrow?'':'url(#'+id+(m.h||'v')+')'},g);upd=tt=>{const a=pt(m.a,tt),b=pt(m.b,tt),c=ctrl(a,b,m.q||0),A=M(a),B=M(b),C=M(c);pth.setAttribute('d',`M${A}Q${C} ${B}`)}}
+      if(m.k==='cone'){const w=(m.w||24)*Math.PI/180,D=(m.dir||0)*Math.PI/180,len=m.len||34;
+        const rs=[1,.72,.46].map(()=>E('path',{class:'cone'},g)),ed=[-1,1].map(()=>E('path',{class:'blink'},g));
+        upd=tt=>{const c=pos(m.id,tt),at=(r,a)=>M([c[0]+r*Math.cos(a),c[1]+r*Math.sin(a)]);
+          rs.forEach((p,i)=>{const r=len*[1,.72,.46][i];let s='M'+M(c);for(let k=0;k<=10;k++)s+='L'+at(r,D-w+2*w*k/10);p.setAttribute('d',s+'Z')});
+          ed.forEach((p,i)=>{const a=D+(i?w:-w);p.setAttribute('d','M'+at(2.3,a)+'L'+at(7,a))})}}
+      if(m.k==='x'){const a=M(m.p);E('path',{d:`M${a[0]-11},${a[1]-11}l22,22M${a[0]+11},${a[1]-11}l-22,22`,class:'xx'},g)}
+      if(m.k==='ring'){const c=E('circle',{r:27,class:'ring'},g);upd=tt=>{const a=M(pos(m.id,tt));c.setAttribute('cx',a[0]);c.setAttribute('cy',a[1])}}
+      if(m.k==='text'){const a=M(m.p),pp=port&&m.pp?M(m.pp):a;const lines=String(m.s).split('\n');const tx=E('text',{x:pp[0],y:pp[1],class:'tt '+(m.c||''),'text-anchor':(port&&m.pa)||m.an||'middle'},g);lines.forEach((l,i)=>E('tspan',{x:pp[0],dy:i?'1.25em':0},tx,l))}
+      marks.push({m,g,upd})});
+    const trails=(sc.moves||[]).filter(m=>m[5]).map(m=>{const pth=E('path',{class:'trail '+(m[0][0]==='o'?'to':'tu')},gl);return {m,pth}});
+    const passes=(sc.ball?.passes||[]).map(p=>{const pth=E('path',{class:'pass '+(p.c||'')},gl);return {p,pth}});
+    const pl={},tl={};Object.keys(sc.P).forEach(k=>{const o=k[0]==='o',g=E('g',{},o?go:gpl);const r=port?19:17;
+      E('circle',{r,class:o?'opp':'us'+(sc.hi&&sc.hi.includes(k)?' hi':'')},g);if(!o)E('text',{class:'us-t'},g,k);else if(k==='oGK')E('text',{class:'op-t'},g,'GK');
+      const tg=sc.tags&&sc.tags[k];if(tg)tl[k]=E('g',{},gtag),E('text',{class:'tag-t','text-anchor':'middle',y:((port&&tg[2])||tg[1]||-1)>0?(port?46:40):(port?-28:-25)},tl[k],tg[0]);pl[k]=g});
+    const ball=sc.ball?E('circle',{r:port?9.5:8.5,class:'ball'},gb):null;
+    R={sc,pos,marks,trails,passes,pl,tl,ball,pt};
+    if(!opt.still&&sc.T){bar.style.display='';(sc.cap||[]).forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.textContent=i+1;b.setAttribute('aria-label','Step '+(i+1));b.onclick=()=>{t=c[0]+.001;userPaused=false;play()};steps.appendChild(b)})}else bar.style.display='none';
+    draw();
+  }
+  function draw(){
+    const {sc,pos,marks,trails,passes,pl,tl,ball}=R;const tt=sc.T?Math.min(t,sc.T):0;
+    for(const k in pl){const a=M(pos(k,tt));pl[k].setAttribute('transform',`translate(${a[0]},${a[1]})`);if(tl[k])tl[k].setAttribute('transform',`translate(${a[0]},${a[1]})`)}
+    trails.forEach(({m,pth})=>{if(tt<=m[1]){pth.setAttribute('d','');return}const a=M(pos(m[0],m[1])),b=M(pos(m[0],Math.min(tt,m[2])));pth.setAttribute('d',`M${a}L${b}`);pth.style.opacity=tt>m[2]+1.2?.22:1});
+    marks.forEach(({m,g,upd})=>{const a=m.t?m.t[0]:-1,b=m.t?(m.t[1]??1e9):1e9;const o=Math.max(0,Math.min(1,(tt-a)/.35,(b-tt)/.35));g.style.opacity=sc.T&&m.t?o:1;if(upd)upd(tt)});
+    if(ball){let hold=sc.ball.at,bp=null;passes.forEach(o=>o.pth.setAttribute('d',''));for(const {p,pth} of passes){if(tt<=p.t[0]){pth.setAttribute('d','');continue}
+        const a=Array.isArray(hold)?hold:pos(hold,p.t[0]),b=p.p||pos(p.to,p.t[1]),c=ctrl(a,b,p.q||0),u=Math.min(1,(tt-p.t[0])/(p.t[1]-p.t[0])),e=u*(1.25-.25*u);
+        const m1=[a[0]+(c[0]-a[0])*e,a[1]+(c[1]-a[1])*e],end=q(a,c,b,e);pth.setAttribute('d',`M${M(a)}Q${M(m1)} ${M(end)}`);pth.style.opacity=u<1?1:.55;
+        if(u<1){bp=end;hold=p.to||p.p;break}hold=p.to||p.p}
+      if(!bp)bp=Array.isArray(hold)?hold:(h=>[h[0]+1.5,h[1]+1.3])(pos(hold,tt));
+      const s=M(bp);ball.setAttribute('cx',s[0]);ball.setAttribute('cy',s[1])}
+    const cs=sc.cap||[];let ci=0;cs.forEach((c,i)=>{if(tt>=c[0])ci=i});
+    if(cs.length){const h=(sc.T&&cs.length>1?`<span class="n">${ci+1}/${cs.length}</span>`:'')+cs[ci][1];if(cap.innerHTML!==h)cap.innerHTML=h;cap.style.display=''}else cap.style.display='none';
+    [...steps.children].forEach((b,i)=>b.setAttribute('aria-current',i===ci));
+    if(sc.T)pi.style.width=(tt/sc.T*100)+'%';
+    bPlay.textContent=playing?'Pause':'Play';
+  }
+  function tick(ts){if(!playing)return;if(opt.sync){const T=scenes[cur].T;t=CLK.paused?t:((ts-CLK.t0)/1000)%(T+2);draw();raf=requestAnimationFrame(tick);return}const dt=Math.min(.05,(ts-last)/1000);last=ts;t+=dt*(opt.speed||1);const T=scenes[cur].T;if(t>T+2)t=0;draw();raf=requestAnimationFrame(tick)}
+  function play(){if(isStatic()||playing){draw();return}playing=true;last=performance.now();raf=requestAnimationFrame(tick);draw()}
+  function pause(){playing=false;cancelAnimationFrame(raf);draw()}
+  load();if(reduce&&!isStatic()){t=scenes[cur].T;userPaused=true;draw()}
+  new IntersectionObserver(es=>{inview=es[0].isIntersecting;if(inview){if(!userPaused)play()}else if(playing)pause()},{threshold:.35}).observe(stage);
+  addEventListener('resize',()=>{if(isP()!==port)load()});
+  root._tp={seek:(i,x)=>{cur=i;userPaused=true;playing=false;load();t=x;draw()},n:scenes.length,T:i=>scenes[i].T};
+}
+document.querySelectorAll('[data-scenes]').forEach(el=>mount(el,el.dataset.scenes.split(',').map(k=>SCENES[k]),{still:el.hasAttribute('data-still'),sync:el.hasAttribute('data-sync'),speed:1}));
+document.querySelectorAll('[data-syncbtn]').forEach(b=>{b.onclick=()=>{const n=performance.now();if(CLK.paused){CLK.t0+=n-CLK.at;CLK.paused=false;b.textContent='Pause'}else{CLK.paused=true;CLK.at=n;b.textContent='Play'}};if(reduce)b.style.display='none'});
+})();
+</script></body></html>
